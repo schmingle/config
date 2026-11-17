@@ -1,7 +1,7 @@
 name = "pr-risk"
 description = "Assess a PR's initial or authorized refreshed merge/deployment risk and return the report to the coordinator for reviewer routing. Reuse an applicable prior assessment; do not publish, conduct correctness/approach review, or grant merge sign-off."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.

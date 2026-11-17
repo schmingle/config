@@ -1,7 +1,7 @@
 name = "pr-review-approach"
 description = "Default analysis-only Approach reviewer. Compare the submitted design with credible alternatives for either primary reviewer. Route consequential cross-layer design questions to pr-review-approach-high."
-model = "gpt-6.1-terra"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md and ~/.codex/agents/pr-review-approach.md before starting.

@@ -1,7 +1,7 @@
 name = "pr-update"
 description = "Use for unresolved PR review findings: implement bounded fixes or evidence-backed rebuttals and verify resolutions. Use a reviewer for independent sign-off."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.

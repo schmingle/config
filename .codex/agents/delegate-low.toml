@@ -1,7 +1,7 @@
 name = "delegate-low"
 description = "Mechanical noncoding work with a prescribed method and cheap verification, such as extraction or repetitive metadata actions. Use operations for browser workflows, existing test execution, and bounded operational troubleshooting; use coding roles for source edits."
 model = "gpt-6.1-terra"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.

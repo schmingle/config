@@ -1,7 +1,7 @@
 name = "port-to-claude"
 description = "Explicitly requested porter: obtains Claude recommendations for keeping .claude/ faithful to the current .codex/ configuration. Returns a proposal without editing repository files."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "low"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md and ~/.codex/agents/claude.md. Follow the shared launcher contract referenced there. Use --role port-to-claude and ~/.codex/agents/scripts/claude-review.toml; native fields configure the wrapper only.

@@ -1,7 +1,7 @@
 name = "coding-low"
 description = "Prescribed source edits, codemods, boilerplate, and deterministic regeneration. Use coding-medium for bounded frontend changes or test implementation requiring judgment; use operations for executing existing browser or test workflows. Use PR specialists for review and queue repair."
 model = "gpt-6.1-terra"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.
