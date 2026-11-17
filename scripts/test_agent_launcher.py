@@ -78,9 +78,9 @@ class RoleSettingsTests(unittest.TestCase):
     def test_generic_delegate_ladder_uses_canonical_native_settings(self):
         for role, model, effort in (
                 ('delegate-low', 'gpt-6.1-terra', 'medium'),
-                ('delegate-medium', 'gpt-6.1-sol', 'medium'),
-                ('delegate-high', 'gpt-6.1-sol', 'high'),
-                ('delegate-xhigh', 'gpt-6.1-sol', 'xhigh')):
+                ('delegate-medium', 'gpt-6.2-sol', 'medium'),
+                ('delegate-high', 'gpt-6.2-sol', 'high'),
+                ('delegate-xhigh', 'gpt-6.2-sol', 'xhigh')):
             with self.subTest(role=role):
                 self.assertIn(role, launcher.NATIVE_ROLES)
                 self.assertNotIn(role, launcher.CLAUDE_ROLES)
@@ -112,7 +112,7 @@ class RoleSettingsTests(unittest.TestCase):
         for role, model, effort in (
                 ('coding-low', 'gpt-6.1-terra', 'medium'),
                 ('coding-medium', 'gpt-6.1-terra', 'high'),
-                ('coding-high', 'gpt-6.1-sol', 'high')):
+                ('coding-high', 'gpt-6.2-sol', 'high')):
             with self.subTest(role=role):
                 self.assertIn(role, launcher.NATIVE_ROLES)
                 self.assertNotIn(role, launcher.CLAUDE_ROLES)
@@ -127,12 +127,12 @@ class RoleSettingsTests(unittest.TestCase):
                                                             {'owned_paths': ['source.txt']}),
                                  'workspace-write')
                 self.assertEqual(agent_codex.execution(settings)['attribution'],
-                                 'Reviewed by ' + ('GPT-6.1 Sol ' if role == 'coding-high'
+                                 'Reviewed by ' + ('GPT-6.2 Sol ' if role == 'coding-high'
                                                    else 'GPT-6.1 Terra ') + effort + '.')
 
     def test_review_tiers_use_canonical_native_settings_and_shared_contract(self):
         for role, model, label in (('pr-review', 'gpt-6.1-terra', 'Terra'),
-                                   ('pr-review-high', 'gpt-6.1-sol', 'Sol')):
+                                   ('pr-review-high', 'gpt-6.2-sol', 'Sol')):
             with self.subTest(role=role):
                 self.assertIn(role, launcher.NATIVE_ROLES)
                 self.assertNotIn(role, launcher.CLAUDE_ROLES)
@@ -142,7 +142,7 @@ class RoleSettingsTests(unittest.TestCase):
                 self.assertIn('~/.codex/agents/pr-review.md', settings['developer_instructions'])
                 self.assertIn('reviewer_attribution.py ' + role, settings['developer_instructions'])
                 self.assertEqual(agent_codex.execution(settings)['attribution'],
-                                 f'Reviewed by GPT-6.1 {label} high.')
+                                 f'Reviewed by GPT-{model.split("-")[1]} {label} high.')
                 self.assertEqual(launcher.capabilities(role), launcher.capabilities('pr-review'))
 
     def test_explicit_claude_review_trial_keeps_its_execution_profile(self):
@@ -153,7 +153,7 @@ class RoleSettingsTests(unittest.TestCase):
     def test_approach_role_is_native_analysis_only(self):
         for role, model, label in (
             ('pr-review-approach', 'gpt-6.1-terra', 'Terra'),
-            ('pr-review-approach-high', 'gpt-6.1-sol', 'Sol'),
+            ('pr-review-approach-high', 'gpt-6.2-sol', 'Sol'),
         ):
             with self.subTest(role=role):
                 settings = launcher.role_settings(launcher.AGENTS, role)
@@ -163,7 +163,7 @@ class RoleSettingsTests(unittest.TestCase):
                 self.assertIn('~/.codex/agents/pr-review.md', settings['developer_instructions'])
                 self.assertIn('reviewer_attribution.py ' + role, settings['developer_instructions'])
                 self.assertEqual(agent_codex.execution(settings)['attribution'],
-                                 f'Approach analysis by GPT-6.1 {label} high.')
+                                 f'Approach analysis by GPT-{model.split("-")[1]} {label} high.')
                 limits = launcher.capabilities(role)
                 self.assertEqual(limits['provider'], 'codex')
                 self.assertEqual(limits['default_sandbox'], 'read-only')

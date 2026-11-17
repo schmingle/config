@@ -1,6 +1,6 @@
 name = "coding-high"
 description = "Coding with concrete ambiguity in contracts or approach, difficult diagnosis, or consequential concurrency, migration, or recovery design. Use coding-medium for established-pattern frontend work and test implementation; use operations for browser verification and execution of existing checks. Use PR specialists for review and queue repair."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 developer_instructions = '''

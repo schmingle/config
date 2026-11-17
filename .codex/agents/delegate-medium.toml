@@ -1,6 +1,6 @@
 name = "delegate-medium"
 description = "Bounded noncoding analysis and investigation requiring judgment within established patterns. Use operations for browser workflows, verification execution, and evidence collection; use coding roles for implementation and delegate-high for deep investigation or consequential uncertainty."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 
 developer_instructions = '''

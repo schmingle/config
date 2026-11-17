@@ -1,6 +1,6 @@
 name = "review-skill"
 description = "Review Codex skills for clarity, reliability, simplicity, and appropriate scope and authorization boundaries."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 developer_instructions = '''

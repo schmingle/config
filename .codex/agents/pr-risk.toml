@@ -1,6 +1,6 @@
 name = "pr-risk"
 description = "Assess a PR's initial or authorized refreshed merge/deployment risk and return the report to the coordinator for reviewer routing. Reuse an applicable prior assessment; do not publish, conduct correctness/approach review, or grant merge sign-off."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 developer_instructions = '''

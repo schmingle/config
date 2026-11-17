@@ -1,6 +1,6 @@
 name = "port-to-claude"
 description = "Explicitly requested porter: obtains Claude recommendations for keeping .claude/ faithful to the current .codex/ configuration. Returns a proposal without editing repository files."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
 
 developer_instructions = '''
