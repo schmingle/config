@@ -93,11 +93,13 @@ Act as a pragmatic principal engineer: decide which viable approach best achieve
 
 ### Blocking Criteria
 
-Use the existing P0–P3 priorities and dispositions. P0/P1 require concrete, serious harm—not merely a preferable alternative. P2 covers bounded, lower-impact concerns: implement the correction or give a valid concrete justification, including a proportionate shipping tradeoff. Minor improvements are optional P3; speculative or immaterial alternatives aren't findings. State the scenario, evidence, and consequence; deduplicate correctness overlaps. An essential unanswered design question makes the affected assessment Incomplete, not an invented defect. Preserve accepted tradeoffs unless new evidence or changed code invalidates them. OK can merge after valid dispositions and all other gates; Solid is not a mandatory merge gate.
+Use the existing P0–P3 priorities and dispositions. P0/P1 require concrete, serious harm—not merely a preferable alternative. P2 covers bounded, lower-impact concerns: implement the correction or give a valid concrete justification, including a proportionate shipping tradeoff. Apply the nit guidance below to minor improvements. State the scenario, evidence, and consequence; deduplicate correctness overlaps. An essential unanswered design question makes the affected assessment Incomplete, not an invented defect. Preserve accepted tradeoffs unless new evidence or changed code invalidates them. OK can merge after valid dispositions and all other gates; Solid is not a mandatory merge gate.
 
 ## Finding priorities and dispositions
 
-Every published finding must request a concrete change to the PR.
+Every published finding must request a concrete change to the PR and explain the consequence of leaving it unfixed.
+
+For merge queue reviews, return actionable mechanical nits that preserve intended behavior and scope privately to the coordinator. Omit subjective preferences.
 
 Use one P0–P3 scale equally for correctness and approach. Priority reflects the consequence and urgency of the finding, not which assessment it belongs to; do not introduce a separate suggestion label, schema, or disposition bypass.
 
@@ -106,7 +108,7 @@ Use one P0–P3 scale equally for correctness and approach. Priority reflects th
 | **P0** | Critical harm, such as severe outage, security exposure, data loss, or comparably severe architectural harm. Fix it or refute its validity with factual evidence before merge. |
 | **P1** | Material breakage or substantial architectural or maintenance harm. Fix it or refute its validity with factual evidence before merge. |
 | **P2** | Strong recommendation to address a bounded, lower-impact correctness or maintenance concern. Fix it or give a concrete valid justification for the current solution, such as proportionate pushback or a supported tradeoff. |
-| **P3** | Minor nit whose implementation is definitely optional. It may be declined with a brief actual reason inline, but never silently ignored. |
+| **P3** | Optional nit. In queue reviews, use a private handoff for new nits. Already published nits still require an inline reply and verified resolution. |
 
 Validate each finding against current code and intent before editing; do not comply blindly. Every published finding must be substantively addressed or refuted before merge, including P3, outdated findings, and later objections. Reply in each finding's inline thread with the fix and evidence or the priority-appropriate reason for declining; legacy non-inline findings need a source-linked disposition. A resolved flag, unsupported author preference, or deferral alone is insufficient.
 
@@ -151,7 +153,7 @@ Before accepting sign-off under a refreshed assessment, record it and its supers
 
 Refresh eligibility, head/base and discussion before writing. For base-only movement, assess the delta against accepted review coverage and retain coverage when independence is evidenced; disjoint paths alone are insufficient. Revalidate materially affected coverage once, and defer if subsequent changes materially invalidate it again. Continue reusing the supplied risk report. Compare applicable existing reviews to avoid duplicates. For preserved coverage, an unchanged verdict, and no new substantive dispositions requiring fresh sign-off, reuse the review or update its owned body with concise current-head/base revalidation evidence, preserving justified verdict/risk. New substantive dispositions not covered by the prior clean review require a new formal COMMENT review submitted after those dispositions, even on the same head or when the verdict remains LGTM; editing an earlier review does not establish that submission order. Never edit another person's review. Materially invalidated coverage requires a new review cycle.
 
-Publish one formal COMMENT review bound to reviewed head, with all new findings inline in the same publication request. For a systemic finding, use a representative changed integration point and cite cross-file evidence; don't invent a local defect to obtain an anchor. Anchor each finding to valid current diff lines; title starts [P0/P1/P2/P3], followed by a short scenario, consequence, evidence and correction. Link existing findings rather than duplicating them. An anchoring/publication gap is incomplete, not permission to omit a finding.
+Publish one formal COMMENT review bound to the reviewed head once Correctness and Approach are complete, with all new findings inline in the same publication request. For a systemic finding, use a representative changed integration point and cite cross-file evidence; don't invent a local defect to obtain an anchor. Anchor each finding to valid current diff lines; title starts [P0/P1/P2/P3], followed by a short scenario, consequence, evidence and correction. Link existing findings rather than duplicating them. An anchoring/publication gap is incomplete, not permission to omit a finding.
 Use Finding priorities and dispositions above. Opening follows the highest priority among remaining actionable or new findings: P0 "🚨 MAJOR ISSUE"; P1 "⚠️ Some issues found, please resolve"; P2 "👀 Some issues found, please take a look". For a complete review, use "LGTM ✅ (with non-blocking findings)" when only P3 findings remain, or "LGTM ✅" when none remain. Non-blocking means the suggested code change is optional; every finding still requires a valid disposition and verified resolution before merging. Resolved findings, including accepted justified tradeoffs, may remain linked in an LGTM; do not republish them as new findings.
 
 ## Posted review template
