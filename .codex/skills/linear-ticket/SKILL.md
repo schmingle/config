@@ -222,11 +222,15 @@ explicit human keep-open direction prevents repeat cancellation without new evid
 
 #### Approach and Size
 
-Identify the issue, intended outcome, constraints, and evidence, including reproduction
-steps when available. Investigate independently and choose the implementation best supported by
-the evidence. Verify and use an estimate set or explicitly approved by the user. Independently
-size implementation candidates only when they lack such an estimate. If the verified scope
-exceeds the ceiling, hold implementation and preserve the user's estimate pending approval. Obtain approval for changes to approved scope or behavior.
+Ignore proposed fixes and any estimates tied to them, including in the ticket description,
+comments, or agent notes. Investigate the reported problem independently using the expected
+behavior, approved constraints, reproduction steps, and verified evidence. Choose the
+implementation supported by that investigation.
+
+Verify and use a separate issue estimate set or explicitly approved by the user. Otherwise,
+size the complete outcome from the independently chosen approach. If the verified scope
+exceeds the ceiling, hold implementation and preserve any user-approved issue estimate
+pending approval. Obtain approval for changes to approved scope or behavior.
 
 The complete outcome must fit **`size` and one or two coherent PRs**. Don't omit essential
 behavior, compatibility, permissions, or test protection to fit. Compare the applicable size directly with `size` using the workflow order. Preserve its assignee.
