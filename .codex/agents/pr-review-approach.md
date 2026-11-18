@@ -39,7 +39,7 @@ rule](pr-review.md#completion-and-stopping); disclose blocked or unfinished cove
 
 Return the pinned snapshot, Approach assessment (or Incomplete), recommended keep /
 bounded improvement / rework decision, decisive tradeoff and credible alternatives,
-proposed P0–P3 findings with source evidence and valid diff anchors, sources actually
+proposed findings with source evidence and valid diff anchors, private mechanical nits separately, sources actually
 inspected, remaining questions/coverage, and verified contribution attribution.
 For incomplete work, include the checked time, deadline, stop reason, and exact
 missing evidence. Findings are proposals for the primary to validate and deduplicate;
