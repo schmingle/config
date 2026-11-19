@@ -156,14 +156,11 @@ Use this concise final format:
 1. **Summary:** elapsed time, local start/end/timezone, admitted/discovered/excluded counts, verified merges versus limit, repair/risk/review totals, and stop reason.
 2. **Needs Your Intervention:** linked PR/finding, verified diagnosis versus unknowns, why automation cannot finish within its current scope/capabilities, recommended action, exact user decision/action, and evidence needed to resume. Use “Needs focused investigation” where appropriate. Ordinary CI waits, parent dependencies, untouched work, and cutoffs alone do not qualify. Do not repackage inconclusive attempts as new repairs.
 3. **Merged PRs:** linked bullets, distinguishing this run's merges from concurrent merges.
-4. **Remaining PRs:** use a Markdown table with one row per remaining PR, intervention cases first. Columns: PR, Parent PR, Unresolved Findings, GH Merge Block, Review, and Risk. The Risk cell contains only the risk level or `Unknown`, with no commentary or review links.
+4. **Remaining PRs:** use a Markdown table with one row per remaining PR, intervention cases first. Columns: PR, Parent PR, Unresolved Findings, GitHub Merge Status, LGTM, and Risk. The Risk cell contains only the risk level or `Unknown`, with no commentary or review links.
 
-   Show every applicable blocker with short cells and verified links/counts/ratings. Put needed risk explanations and final review links outside the Risk cell. Missing/incomplete or contradictory risk is a review blocker; optional failed checks are not merge blocks. Use `Unknown` for unverified state outside Review and `—` only for verified absence. In Review, show the first applicable status below. Do not review an otherwise blocked PR solely to populate the report. Identify skipped/unreached/base-reconciliation work in the PR cell. Keep intervention PRs here too, referencing their callout. Explain rows with no populated blocker. Merged and remaining counts must reconcile.
-   - **Findings open** when verified review findings remain unresolved.
-   - **✅ LGTM** when a published passing review covers current code and integration. Link the review from this cell.
-   - **Needs recheck** when a known change or finding disposition requires fresh sign-off.
-   - **Needs review** when no complete review has been published, including when the review is ready to post.
-   - **Unverified** when available evidence cannot establish the review status or whether a prior passing review still applies.
+   In GitHub Merge Status, show GitHub’s reported state and any verified blocking reason. Use `Unknown` when GitHub’s status is unavailable. In LGTM, show a linked **✅ LGTM** for a verified published passing review on the current PR head, or leave the cell blank. Keep unresolved findings and risk in their own columns. Apply the merge gates above when deciding whether to merge.
+
+   Keep cells short. Use `Unknown` for unverified findings and `—` for verified absence. Put risk explanations outside the Risk cell. Note skipped, unreached, or base-reconciliation work in the PR cell and cross-reference intervention items. Merged and remaining counts must reconcile.
 
    Show outstanding handoffs with linked evidence, owning chat, and next action. Keep successfully routed decisions here until resolved. List routing blockers under Needs Your Intervention.
 5. **Work Completed:** meaningful repairs, dispositions, and reviews not already clear; avoid duplicate decision callouts.
