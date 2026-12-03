@@ -117,11 +117,22 @@ Use exactly two unnumbered Markdown headings:
   pending asks and unfinished cleanup visible across discovery gaps. Distinguish
   merged, deployed and verified work.
 - **Blockers.** Continue numbering. Give each outstanding human action its own
-  item labeled **Decision**, **Approval**, or **Other blocker**. State the exact
-  request, reason, what it unblocks, and evidence link. Include unchanged pending
-  items. Omit resolved items and internal waits. For a plan amendment, label it
-  **PLAN CHANGE PROPOSAL** and state the change, reasoning, material impact and exact
-  approval. If none needs human action, write plain “No blockers.”
+  item labeled **Decision**, **Approval**, or **Other blocker**. Name who can
+  resolve it, the smallest action the user can take now, what that action
+  unblocks, and the evidence. Say when the user has no action. Include a useful
+  optional nudge or introduction only when it could materially help. Keep
+  expected waits and future approval gates in Status.
+  Include unchanged pending items and omit resolved items. For a plan amendment,
+  label it **PLAN CHANGE PROPOSAL** and state the change, reasoning, material
+  impact and exact approval. If none needs human action, write plain “No blockers.”
+
+Prepare blocker requests before reporting them in either supervision mode. Do
+the authorized work that can reduce the user's burden. Provide the most direct
+way to act: a ready-to-copy draft with the verified recipient and destination,
+short steps with direct links for a manual action, or an approval-ready proposal
+with the recommended option, exact scope, and material consequences. State what
+still needs checking if preparation is incomplete. Follow existing authorization
+and outbound confirmation requirements when acting on the request.
 
 ## Rules
 
