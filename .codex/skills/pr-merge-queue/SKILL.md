@@ -37,6 +37,13 @@ Discover directly in this coordinator before loading specialists or deeper queue
 3. **Exit When Empty.** After complete successful discovery, report no open or eligible PRs, with distinct counts and exclusion reasons as applicable. Disclose unverified stack paths separately from verified exclusions. End without agent definitions, memory, agents, or writes.
 4. **Admit Candidates.** Only if candidates remain, require a nonempty verified `DEFAULT_BRANCH`, with no assumed fallback, and read `~/.codex/agents/pr-{green,resolve,update,risk,review,review-high}.toml` once. A null default branch is acceptable only on the successful empty path.
 
+Use [GitHub stack metadata](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests-apis-and-webhooks)
+to verify native membership or confirm a PR can use the individual merge path.
+For native stacks, verify the complete ordered membership and target. Include
+every open member in merge eligibility checks, even outside ordinary discovery.
+Discovery does not extend review or repair scope. Hold affected merges if stack
+membership is unknown.
+
 If automation memory is supplied, read only its compact current note after admission. Start from live GitHub state and the current invocation, not old supervisor state or historical approval lookups. Retrieve older history only for a specific unresolved decision; memory cannot create or clear authorization, user stops, findings, or risk. Replace the note after settlement with the latest concise outcome and unresolved holds or decisions rather than appending run history. Keep memory and definition reads separate.
 
 Ambiguous identity/target, CLI/auth/network failure, malformed output, incomplete pagination, or deadline before complete discovery is an error, never an empty queue. Report the exact blocker; follow sandbox escalation guidance for denied harmless checks.
@@ -130,17 +137,45 @@ Follow the canonical [risk guide](../../agents/pr-risk.md) and [review guide](..
 
 If auto-review denies authorization, stop that action and report the exact reason. Retry only with material new authorization evidence or explicit user reapproval, never merely reword the justification or switch execution paths. Skill eligibility does not override runtime approval.
 
-Merge promptly only when all gates hold: positive remaining count, no `noautomerge` label, GitHub permits a normal merge, the latest applicable independent review is LGTM on the current PR head, every published finding has a verified disposition and resolution under Resolve Findings, risk is Medium or below, actual base is the verified `DEFAULT_BRANCH`, prerequisites landed, and current eligibility/ownership is verified. Apply only explicitly authorized scoped exceptions.
+Merge promptly only when all gates hold: positive remaining count, no `noautomerge` label, GitHub permits a normal merge, the latest applicable independent review is LGTM on the current PR head, every published finding has a verified disposition and resolution under Resolve Findings, risk is Medium or below, target is the verified `DEFAULT_BRANCH`, prerequisites outside the merge have landed, and current eligibility/ownership is verified. For an individual PR, its actual base must be that branch. Apply only explicitly authorized scoped exceptions. Native stacks follow the all-member gate below.
 
 Review findings that block merge must request a concrete code change. Apply the merge gates above independently of Linear ticket closure and external follow-up work.
 
 Refresh the repository default branch before merging; a changed/unverifiable default holds merging until reconciled. Movement of the same base branch alone does not invalidate an applicable LGTM on an unchanged PR head. Let GitHub determine whether a branch update is required. Revalidate when a head change, retargeting, or concrete new evidence invalidates prior coverage. GitHub owns checks/protections: do not additionally require every check green or `mergeStateStatus=CLEAN`; `MERGEABLE` alone is not permission.
 
-Use `gh pr merge NUMBER --repo HOST/OWNER/REPO --squash --match-head-commit SHA`, never `--admin` or `--auto`. Verify merged state and landing before counting. Retry definite rejection only after relevant state changes; reconcile ambiguous outcomes before further merges.
+For individual PRs, use `gh pr merge NUMBER --repo HOST/OWNER/REPO --squash --match-head-commit SHA`, never `--admin` or `--auto`. Verify merged state and landing before counting. Retry definite rejection only after relevant state changes; reconcile ambiguous outcomes before further merges.
 
 Preserve deduplicated `Co-authored-by` trailers from every commit at the verified head in the squash body (`--body-file` when supplying it). Review, coordination, or merging alone earns no Codex attribution. Verify landed trailers; report loss without rewriting history.
 
-Never merge into an unmerged parent. Follow the shared [stacking policy](../../AGENTS.md#pr-independence-and-dependency-stacking); do not convert ready PRs into new integration stacks without scoped approval. After a parent squash lands, distinguish missing ancestry from missing behavior: compare the original parent/child delta with landed content, incorporate live `main` through a history-preserving merge, and verify the intended remaining diff/base/ancestry before retargeting to `main`. Give the independent reviewer the prior reviewed snapshot, parent landing, resulting diff, and conflict-resolution changes; reuse coverage under the review guide. Missing intent or unsafe history holds that component only.
+Never merge into an unmerged parent. Follow the shared [stacking policy](../../AGENTS.md#pr-independence-and-dependency-stacking); do not convert ready PRs into new integration stacks without scoped approval. For ordinary branch stacks, after a parent squash lands, distinguish missing ancestry from missing behavior: compare the original parent/child delta with landed content, incorporate live `main` through a history-preserving merge, and verify the intended remaining diff/base/ancestry before retargeting to `main`. Give the independent reviewer the prior reviewed snapshot, parent landing, resulting diff, and conflict-resolution changes; reuse coverage under the review guide. Missing intent or unsafe history holds that component only.
+
+#### Merge GitHub-Native Stacks
+
+- Merge all open members together only if each passes the merge gates at its
+  current reviewed head, including **Medium or below**, with no partial fallback.
+  The verified stack base must be `main` and `DEFAULT_BRANCH`. A prerequisite
+  inside the same atomic merge may land with its dependents. Count every open
+  member against the remaining limit.
+- Before submission, refresh ordered membership, every head and gate, and verify
+  linear ancestry through the reviewed top head. Hold on active or uncertain
+  competing writes or any change requiring revalidation. Preserve and verify
+  required co-author trailers per squash commit. Hold if preservation cannot
+  be verified before submission.
+- Target the verified top PR with GitHub's [asynchronous merge API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously),
+  using `merge_method=squash`, `merge_action=direct_merge`, and the reviewed top
+  head as `sha`. Verify GitHub can bind execution to the verified membership and
+  reviewed heads for the entire group. The documented top-head SHA alone does
+  not provide that guarantee. Hold if the group cannot be bound or another merge
+  path is required. Never bypass protections or fall back to a subset.
+- Record the repository, stack, ordered members and heads, submission time, and
+  request ID or unknown response in the run outcome and existing automation note
+  when supplied. Before overlapping merges or writes, check recent queue outcomes
+  for unresolved submissions, including from settled runs. Reconcile via GitHub
+  request status and live PRs, including preexisting requests, missing IDs or
+  expired status. While unresolved, reserve its member count, hold affected writes
+  and re-submission, and continue independent work. Count each member against
+  the originating run only after verifying the entire intended group landed
+  on `main`. Report concurrent merges separately.
 
 ### Settle and Report
 
@@ -161,7 +196,7 @@ Use this concise final format:
 
    In GitHub Merge Status, show GitHub’s reported state and any verified blocking reason. Use `Unknown` when GitHub’s status is unavailable. In LGTM, show a linked **✅ LGTM** for a verified published passing review on the current PR head, or leave the cell blank. Keep unresolved findings and risk in their own columns. Apply the merge gates above when deciding whether to merge.
 
-   Keep cells short. Use `Unknown` for unverified findings and `—` for verified absence. Put risk explanations outside the Risk cell. Link the verified authoring chat in the PR cell when an author recommendation is pending or the chat supplies context for a decision. Note `noautomerge` as a queue merge hold and any skipped, unreached, or base-reconciliation work in the PR cell and cross-reference intervention items. Merged and remaining counts must reconcile.
+   Keep cells short. Use `Unknown` for unverified findings and `—` for verified absence. Put risk explanations outside the Risk cell. Link the verified authoring chat in the PR cell when an author recommendation is pending or the chat supplies context for a decision. Note `noautomerge` as a queue merge hold and any skipped, unreached, or base-reconciliation work in the PR cell and cross-reference intervention items. Name the native stack member and condition holding the stack, or the stack-wide limit or pending request. Merged and remaining counts must reconcile.
 
    Account for every unresolved finding before ending the run. Finish available fixes, refutations, replies, and resolutions within the run limits. If blocked or out of time, keep the finding outstanding and report its link, owner, blocker or limit, and next action. Recheck it on the next run while the PR remains eligible. List decisions requiring the user under Needs Your Intervention.
 5. **Work Completed:** meaningful repairs, dispositions, and reviews not already clear; avoid duplicate decision callouts.
@@ -172,7 +207,7 @@ If a delay materially affects the run, add a brief **What Slowed the Queue** not
 ## Rules
 
 - Use the current chat, direct `gh`/git, Markdown instructions, and native chat/subagent tools. GitHub holds cross-run evidence; assignments/snapshots stay here. No custom queue scripts, schemas, validators, registries, persistent queue state, or locks. Temporary review-body files and existing runtime artifacts are allowed.
-- Review and repair verified stacks against their actual base. Merge only into `main` after verifying it is `DEFAULT_BRANCH` and prerequisites have landed. Never enable auto-merge, bypass protections, deploy, or force-push.
+- Review and repair verified stacks against their actual base. Merge only into verified `main` under Merge and Reconcile Dependencies. Never enable auto-merge, bypass protections, deploy, or force-push.
 - Follow repository/domain/testing guidance without invoking repository PR skills. Specialists do not merge or delegate, except a primary reviewer's one native Approach child under the canonical review guide; that child never delegates further.
 - For automated runs, require managed worktrees for review and repair checkouts: reuse a suitable settled managed checkout or use `create_worktree`, and give workers its verified path. After the owner settles, use `archive_worktree` where supported, preserving needed ignored files first. Report unavailable managed creation or cleanup; keep active, primary, shared, protected, and otherwise unarchivable checkouts intact rather than bypassing native protection. Isolate writers, inspect checkout/branch/dirty state and ownership, and preserve others' work. Never reset/stash/delete unrelated or unpublished changes, shallow-fetch shared worktrees, or merge unrelated histories to conceal missing ancestry.
 - CI executes tests/builds. Do not install dependencies, repair environments, download browsers, or run local suites. Workers return after pushing; only the coordinator may perform bounded CI waits within the existing time and idle limits. Add focused regression coverage when useful; inspect diffs/conflict markers and run `git diff --check`. Preserve protected tests and their approval requirements. Follow the routing criteria in Repairs.
