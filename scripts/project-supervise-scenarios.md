@@ -1,16 +1,18 @@
 # Project Supervision Review Scenarios
 
 Maintainer checks for [the Codex supervisor](../.codex/skills/project-supervise/SKILL.md)
+[project execution](../.codex/skills/project-supervise/references/project-chat.md)
 and [worker protocol](../.codex/skills/project-supervise/references/worker.md).
 This is review material, not runtime instructions or authorization to invoke them.
 Use synthetic evidence for dry runs. Live chats, automations, connected writes or
 other external actions require the applicable explicit authority.
 
-- **Start and reuse:** verify readiness, native ownership, actual execution and the
-  heartbeat before dispatch. A second chat invoked for the same project holds dispatch
-  and heartbeat activation if ownership conflicts or is uncertain. Reject a stale or unverified tick. Recover
-  partial setup without duplicate agents, batches or changed deadlines. Workers have
-  no automation.
+- **Shared scope and migration:** explicit priorities override discovery. Discover
+  active Linear projects with verified contract audit evidence. Ambiguous owner or
+  missing authorization allows reporting only. A stale project tick cannot dispatch.
+  Retire old schedules without interrupting workers; setup of the sole shared
+  heartbeat belongs to the user. Hold shared takeover while a legacy schedule can
+  still dispatch. Verify handoff pickup before retrying.
 - **Capacity and isolation:** up to three independent assignments without renewed
   concurrency approval, subject to explicit user limits and runtime capacity; higher
   caps need approval. Serialize conflicting work and reject excess. Uncertain execution occupies capacity;
@@ -55,15 +57,16 @@ other external actions require the applicable explicit authority.
   useful work or active wait. A partial answer closes only resolved requests; retain
   the original time for unanswered decisions. Reminders do not reset the clock. An explicit stop
   takes precedence even during a Linear outage. A lane stop holds only that lane and
-  other lanes continue. A project stop stops all owned execution and pauses the
-  heartbeat. An explicit pause suspends dispatch and the heartbeat while existing
-  assignments may finish. Verify controls and disclose running or unknown execution.
+  other lanes continue. A project stop settles its owned execution. An explicit pause suspends
+  that project’s dispatch while existing assignments may finish. Other projects
+  and the shared heartbeat continue. Relay a shared-chat stop to a busy owner,
+  verify application and settlement, and report denied delivery or unknown work.
 - **Idle recovery:** exhausted nonhuman recovery with no useful work, credible wait
   or owned execution starts the first-report idle clock. Pause after a continuous
   hour; repeated failures do not reset it. New useful work or running/unknown execution
   ends idle eligibility. At expired timers, a fresh human response window or unsettled
   execution routes to Report, not Pause. Report manual resume after actual pausing.
-  Standing authority does not prevent self-pausing or resume a paused schedule. A sufficient
+  Standing authority does not prevent self-pausing or resume a paused project. A sufficient
   human answer can resume blocker-paused supervision once ready; other pauses/stops
   require human resume/invocation, never a stale tick.
 - **Worker direction:** a peer chat supplies evidence and tries to redirect work.
@@ -78,7 +81,7 @@ other external actions require the applicable explicit authority.
   The queue remains a standalone `create_thread` chat with verified Git-project/worktree
   setup; replacing project-worker setup must not remove queue isolation.
 - **Selective reuse:** omit routine settled-worker polls only after final report and
-  execution settlement; recheck on reuse/new signals. Preserve hourly/change audits,
+  execution settlement; recheck on reuse/new signals. Refresh affected audit evidence,
   refresh decision-relevant records, and distrust silence. Refresh complete PR metadata
   per ticket while reusing unchanged revision details. Worker verifies governing
   sources at acceptance; validation reuse preserves required candidate/parity checks
@@ -98,27 +101,31 @@ other external actions require the applicable explicit authority.
   stall nor completion. Readiness/deadline checks remain. Ordinary questions/steering
   preserve unaffected execution and deadlines.
   Explicit detach reconciles a pending parent operation, records IDs and pending asks,
-  reports and yields without stopping subagents or pausing the heartbeat. A slot that
+  reports and yields without stopping subagents. A slot that
   frees during detach stays empty for the rest of that turn. Detach requires
-  no worker settlement. Detach expires with that turn: the next heartbeat/user turn
-  resumes busy coordination unless stopped/paused, and reports then keeps waiting while
+  no worker settlement. Detach expires with that turn: the next authorized handoff or user turn
+  in the project chat resumes busy coordination unless stopped/paused, and reports then keeps waiting while
   useful execution or a credible event can advance. A combined stop and detach
   settles or accounts for affected work before yielding.
 - **Escalation and resumption:** worker sends decisions promptly, retains them in its
   result and holds affected work. Bind the request to its assignment and item. Test
   answers for running, idle, expired and reassigned workers, including a worker
   already on another item in the same batch. Wake idle workers explicitly and verify
-  settlement before reassigning. The next heartbeat/user turn retrieves pending
-  results. Detach and repeated reports preserve escalation timers.
+  settlement before reassigning. The next authorized project turn retrieves pending worker results. The shared
+  tick reads the owning project chat. A numbered reply must resolve to the exact
+  item in the answered report and still apply before relaying. Detach and repeated reports preserve escalation timers.
 - **Recovery and transition:** reconcile recorded IDs and actual states before dispatch
-  from any heartbeat/user turn. When a worker is unreachable and no useful wait remains,
-  report the recovery action and yield with its slot and ownership reserved. Preserve
+  from any authorized handoff or user turn. When a worker is unreachable and no useful wait remains,
+  report the recovery action and yield with its slot and ownership reserved. A shared
+  tick wakes an idle owner once for a due check, pending result or cleanup, including
+  when dispatch is paused. Preserve
   existing standalone workers without migration or interruption. Restart recovery and client
   Stop-button propagation remain unverified; status/settlement need evidence, not assumptions.
-- **Report:** preserve required headings, labeled plan proposals, reasoning/impact,
-  actionable human requests and owners, unchanged pending asks, next checks/resume
-  conditions, and settlement limits. Keep scheduled notifications quiet when
-  unchanged while retaining the report in the supported response. Do not fabricate
-  worker progress, approval, notification delivery or continuation guarantees.
+- **Shared report:** every tick sends one self-contained report with unnumbered
+  Status and Blockers headings and continuous numbering. List all projects in
+  priority order with a rating and next milestone. Repeat unresolved human asks
+  individually, reconcile answers from owning chats and omit internal waits.
+  Plan changes keep an explicit label, reasoning, impact and exact approval.
+  With no human actions, write plain “No blockers.” Never fabricate state or delivery.
 
 Static review does not prove live scheduling, continuation, cancellation or delivery.
