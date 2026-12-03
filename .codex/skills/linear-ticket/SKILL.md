@@ -220,6 +220,27 @@ cancellation evidence. Reopens/substantive replies renew assessment, not impleme
 permission. Recheck eligibility/readiness; silence isn't resolution. Renewed demand or
 explicit human keep-open direction prevents repeat cancellation without new evidence.
 
+#### Verify Reported Bugs
+
+Follow [Verify Before Implementing](../../AGENTS.md#verify-before-implementing)
+before choosing an implementation for a reported bug.
+
+1. **Establish behavior.** Trace the affected code path. Reproduce or verify the
+   reported scenario on the current baseline and establish the expected outcome.
+2. **Check for a regression.** Find recent PRs that could affect that path around
+   the first known failure. Inspect what they actually changed, then compare the
+   same scenario before and after plausible changes using focused reproduction,
+   tests, or reliable historical evidence. A related PR alone is not proof.
+3. **Check intent.** Read relevant docs, comments, tests and the original ticket
+   or PR decisions. Establish how long the exact behavior has existed and whether
+   a change deliberately introduced it or it arose as a side effect. Age, existing
+   behavior and test coverage alone do not establish intent.
+4. **Decide.** Record whether the behavior is a bug, intended, or unconfirmed,
+   and separately whether a regression was confirmed, ruled out, or unverified.
+   A confirmed bug can proceed without a proven regression. If the fix depends
+   on unresolved intent, finish obtainable checks, then hold affected work and
+   ask for the specific confirmation needed.
+
 #### Approach and Size
 
 Ignore proposed fixes and any estimates tied to them, including in the ticket description,
@@ -385,7 +406,7 @@ Before ending the turn, check your work against these criteria.
   - Apply the sizing and estimate verification rules.
   - Verify the review-ready handoff, the blocker or reached limit, or why no candidate qualified.
 - **Great**
-  - Back the selection and dispositions with evidence.
+  - Back the selection and dispositions with evidence, including bug and regression findings where applicable.
   - For each gap, name the blocker or limit, next action, and owner.
   - Keep investigation with the automation. Ask people only for facts or decisions they can provide.
 
@@ -433,6 +454,9 @@ Retry up to 2 times.
   Keep comments within 100 words, lead with important requests in bold, and address recipients
   using verified native mentions: `@person: question`. Consolidate related information into
   the applicable comment; technical detail belongs in specifications/PRs.
+  In a permitted comment about a bug disposition or clarification, summarize the
+  findings that justify proceeding or the specific uncertainty that needs
+  confirmation. Cite the strongest evidence and link it when recipients have access.
 - Keep settings/checkpoints private. Checkpoints at
   `~/.codex/private/linear-ticket-workflow-state/<verified-issue-uuid>.json` are caches, not
   authority (directory 0700/files 0600). Preserve sources, approval scope/completion,
