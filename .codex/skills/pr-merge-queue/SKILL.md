@@ -137,7 +137,7 @@ Follow the canonical [risk guide](../../agents/pr-risk.md) and [review guide](..
 
 If auto-review denies authorization, stop that action and report the exact reason. Retry only with material new authorization evidence or explicit user reapproval, never merely reword the justification or switch execution paths. Skill eligibility does not override runtime approval.
 
-Merge promptly only when all gates hold: positive remaining count, no `noautomerge` label, GitHub permits a normal merge, the latest applicable independent review is LGTM on the current PR head, every published finding has a verified disposition and resolution under Resolve Findings, risk is Medium or below, target is the verified `DEFAULT_BRANCH`, prerequisites outside the merge have landed, and current eligibility/ownership is verified. For an individual PR, its actual base must be that branch. Apply only explicitly authorized scoped exceptions. Native stacks follow the all-member gate below.
+Merge promptly only when all gates hold: positive remaining count, no `noautomerge` label, GitHub permits a normal merge, the latest applicable independent review is LGTM on the current PR head, every published finding has a verified disposition and resolution under Resolve Findings, risk is Medium or below, target is the verified `DEFAULT_BRANCH`, prerequisites outside the merge have landed, and current eligibility/ownership is verified. For an individual PR, its actual base must be that branch. Native stacks follow the all-member gate below. Apply only explicitly authorized scoped exceptions to other gates. The queue never merges above the risk ceiling or asks for approval to do so.
 
 Review findings that block merge must request a concrete code change. Apply the merge gates above independently of Linear ticket closure and external follow-up work.
 
@@ -183,7 +183,7 @@ Collect results, interrupt only owned overdue workers, reconcile uncertain write
 
 Every manual/scheduled run ends with a user-visible final reply, even on error/interruption; commentary or automation memory is insufficient. Empty discovery uses its short reply above. After admission, inventory every candidate exactly once, even with zero merges.
 
-Progress updates show PR, action, outcome/blocker, and remaining time. Keep decision requests in Codex chats. Above-ceiling risk alone does not request an exception.
+Progress updates show PR, action, outcome/blocker, and remaining time. Keep decision requests in Codex chats. For above-ceiling risk, notify the user in Remaining PRs with the linked PR and risk level. Mark the PR cell **Manual merge only** and keep the hold out of approval requests. For a native stack, identify the above-ceiling member holding the stack.
 
 For decisions the queue owns or could not route, present the change, evidence, exposure, recommendation, and exact requested action or authority. Finish obtainable agent preparation first. Routine merges and CI waits remain progress status.
 
