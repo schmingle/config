@@ -96,14 +96,26 @@ Send a concise, self-contained shared report every scheduled tick, even unchange
 Use the supported heartbeat **NOTIFY** outcome for this reporting preference.
 Use exactly two unnumbered Markdown headings:
 
-- **Status.** One numbered line per supervised project in priority order. Link
-  the verified project chat or Linear project. Keep pending asks and unfinished
-  cleanup visible if discovery or owner verification drops out. Give the current
-  state and next milestone or condition. Distinguish merged, deployed and verified
-  work. Use **On track** for planned
-  progress or expected waits, **At risk** for a material milestone threat while
-  useful work can continue, and **Blocked** when the next meaningful step cannot
-  proceed. Disclose uncertain state.
+- **Status.** One numbered entry per project in priority order. Link the verified
+  project chat or Linear project. Explain the rating with a concrete outcome, wait
+  or impediment and name the next meaningful step. Use the agreed timeline when
+  one exists. Otherwise judge how effectively the project chat and supervision are
+  turning approved work into progress. Activity alone does not establish progress.
+  Report verified completion and any pending cleanup directly. Rate unfinished work:
+  - **On track.** Meaningful work is moving or a verified process or pending
+    event has a concrete next check, with no material threat.
+  - **At risk.** A material threat to the timeline or continued progress exists
+    while useful work can still advance. Name the threat and its effect. Routine
+    review, deployment or verification alone is insufficient.
+  - **Blocked.** An impediment or deliberate hold prevents any meaningful
+    authorized work from advancing beyond an expected wait. Name the cause and
+    what would restart progress. Identify deliberate holds as such.
+  For a negative rating, name the owner's recovery step. When user intervention
+  could materially improve the outcome, recommend the smallest useful change,
+  such as clarifying the plan, making a decision, or pausing to regroup. Put any
+  exact request in Blockers. Explain uncertainty and what would resolve it. Keep
+  pending asks and unfinished cleanup visible across discovery gaps. Distinguish
+  merged, deployed and verified work.
 - **Blockers.** Continue numbering. Give each outstanding human action its own
   item labeled **Decision**, **Approval**, or **Other blocker**. State the exact
   request, reason, what it unblocks, and evidence link. Include unchanged pending

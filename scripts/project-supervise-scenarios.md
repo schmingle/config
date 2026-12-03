@@ -127,9 +127,17 @@ other external actions require the applicable explicit authority.
   Stop-button propagation remain unverified; status/settlement need evidence, not assumptions.
 - **Shared report:** every tick sends one self-contained report with unnumbered
   Status and Blockers headings and continuous numbering. List all projects in
-  priority order with a rating and next milestone. Repeat unresolved human asks
+  priority order and give unfinished projects a rating and next meaningful step.
+  Repeat unresolved human asks
   individually, reconcile answers from owning chats and omit internal waits.
   Plan changes keep an explicit label, reasoning, impact and exact approval.
   With no human actions, write plain “No blockers.” Never fabricate state or delivery.
+- **Status ratings:** an undated project progressing through ordinary review or
+  a scheduled verification is On track. Repeated handoff failure or rework that
+  materially threatens progress while useful work continues is At risk. Exhausted
+  paths with no meaningful authorized next step are Blocked. Cite evidence and
+  the recovery step, and surface a specific user decision only when it can help.
+  Report verified completion and pending cleanup without rating the project Blocked
+  merely because implementation is done.
 
 Static review does not prove live scheduling, continuation, cancellation or delivery.
