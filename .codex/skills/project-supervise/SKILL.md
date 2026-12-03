@@ -9,6 +9,16 @@ disable-model-invocation: true
 One shared supervisor keeps multiple projects moving. Each existing project chat
 owns its context, worker coordination and execution.
 
+## Parameters
+
+For shared supervision, omitted options reuse saved values or the defaults on
+first setup. Validate overrides before changing the schedule.
+
+- `interval=15`: Positive whole minutes between check-ins.
+- `projects=auto`: Discover eligible projects. Supply an ordered list of Linear
+  project or Codex chat links to supervise only those projects. Set `projects=auto`
+  explicitly to clear a saved list.
+
 ## Flow
 
 1. **Resolve Scope.** Immediately hold affected shared dispatch on stop or pause.
@@ -16,14 +26,11 @@ owns its context, worker coordination and execution.
    authorized, even during a Linear outage. Verify application and settlement for
    stops, and report failed delivery or unknown work. Keep the stated scope held
    until authorized resumption. Do this before routine discovery or audits.
-   In the designated shared supervisor chat, use the user's
-   project/chat list in priority order. Otherwise discover active Linear projects
-   with verified contract audit evidence and match them to existing chats by Linear
-   links and recorded ownership. Verify a tick's binding to the current shared
-   schedule. The user sets up the shared schedule. Project chats have no heartbeat.
-   Before taking over follow-up, verify legacy schedules are inactive and reconcile
-   existing work without interruption. Surface any active legacy schedule so the
-   user can retire it, or use supported controls with explicit authorization.
+   In the designated shared supervisor chat, resolve effective parameters through
+   [Shared Heartbeat](#shared-heartbeat) before selecting projects. Use the ordered
+   list or, in discovery mode, find active Linear projects with verified contract
+   audit evidence and match them to existing chats by Linear links and recorded
+   ownership. Project chats have no heartbeat.
    For explicit execution in an owning project chat or a verified handoff to it,
    follow [Project Chat Execution](references/project-chat.md).
 2. **Verify Readiness.** Apply stops and pauses first. Verify contract, readiness,
@@ -33,6 +40,23 @@ owns its context, worker coordination and execution.
    apparent completion against approved criteria and evidence of independent
    challenge, required acceptance and settlement or authorized monitoring handoff.
 4. **Report.** Send one self-contained report for the shared check-in.
+
+### Shared Heartbeat
+
+Resolve each setting from current overrides, then the verified saved heartbeat,
+then defaults on first setup. A direct user invocation in the verified shared
+supervisor chat creates its single heartbeat or reuses it by ID through the
+supported automation control. Hold setup and affected shared dispatch if ownership
+is ambiguous or a competing schedule can still dispatch. Report the competing
+schedule and reconcile existing work without interruption.
+Preserve explicit pauses unless the user directs resumption. Save only the current
+skill invocation and effective parameters in the prompt. Verify binding, cadence,
+settings and state. A tick verifies its active binding and settings before
+dispatch and leaves the schedule alone.
+
+Reuse direct human authorization for scoped coordination and decision relays to
+verified owning chats. If cross-chat authority cannot be verified for a target,
+report it and continue independent authorized work.
 
 ### Verify Readiness
 

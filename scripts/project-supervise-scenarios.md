@@ -10,9 +10,13 @@ other external actions require the applicable explicit authority.
 - **Shared scope and migration:** explicit priorities override discovery. Discover
   active Linear projects with verified contract audit evidence. Ambiguous owner or
   missing authorization allows reporting only. A stale project tick cannot dispatch.
-  Retire old schedules without interrupting workers; setup of the sole shared
-  heartbeat belongs to the user. Hold shared takeover while a legacy schedule can
-  still dispatch. Verify handoff pickup before retrying.
+  A bare user invocation in the verified shared chat creates one 15-minute heartbeat
+  or reuses a saved nondefault interval and list for scheduling and dispatch. An
+  interval-only override preserves the saved list and pause. Test list overrides,
+  resetting discovery with `projects=auto`, invalid overrides, an ambiguous shared
+  owner, an existing paused schedule, and a project-chat invocation
+  that creates no schedule. Hold shared takeover while a legacy schedule can still
+  dispatch. Verify handoff pickup before retrying.
 - **Capacity and isolation:** up to three independent assignments without renewed
   concurrency approval, subject to explicit user limits and runtime capacity; higher
   caps need approval. Serialize conflicting work and reject excess. Uncertain execution occupies capacity;
