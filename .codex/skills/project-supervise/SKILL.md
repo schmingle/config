@@ -40,7 +40,7 @@ first setup. Validate overrides before changing the schedule.
    evidence. Steer stalled or misaligned projects and reconcile handoffs. Verify
    apparent completion against approved criteria and evidence of independent
    challenge, required acceptance and settlement or authorized monitoring handoff.
-4. **Report.** Send one self-contained report for the shared check-in.
+4. **Pause and Report.** Check whether to pause the shared heartbeat, then report.
 
 ### Shared Heartbeat
 
@@ -53,7 +53,7 @@ schedule and reconcile existing work without interruption.
 Preserve explicit pauses unless the user directs resumption. Save only the current
 skill invocation and effective parameters in the prompt. Verify binding, cadence,
 settings and state. A tick verifies its active binding and settings before
-dispatch and leaves the schedule alone.
+dispatch. Only the [pause rules](#pause-and-report) can change it on a tick.
 
 Run scheduled supervision Monday through Friday, from 6 a.m. inclusive to
 10 p.m. exclusive in `America/Chicago`. When setting up or updating a heartbeat,
@@ -99,7 +99,25 @@ ready verdict alone grants no execution authority.
   from either chat. Relay the exact decision, source and limits to the verified owner
   and confirm delivery. Ambiguous or superseded approvals hold affected action.
 
-### Report
+### Pause and Report
+
+Pause the single shared heartbeat through the supported automation control when:
+
+- **Done.** Completion is verified across the supervised set, and remaining
+  execution or monitoring is settled or has a verified handoff. Empty discovery
+  alone does not establish completion.
+- **Blocked.** No supervised work can advance after bounded recovery for more than
+  one continuous hour. Start the clock at the first report establishing that
+  condition across the set. Keep each actionable human request's own one-hour
+  window. Repeated reports do not reset these clocks. Useful work, credible
+  pending events, running or unknown execution, and incomplete scope verification
+  prevent a blocked pause. Reset the shared clock when useful work can advance.
+
+Verify the heartbeat is paused. In the final report, state why, what remains,
+and how to resume. If the control fails, report that state. A human answer that
+unblocks ready work can resume a blocker-paused heartbeat. Otherwise, require
+direct human resumption. The weekday window and stale ticks cannot lift a pause.
+
 
 Send a concise, self-contained shared report every in-window scheduled tick, even unchanged.
 Use the supported heartbeat **NOTIFY** outcome for this reporting preference.

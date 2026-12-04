@@ -54,7 +54,7 @@ reconciliation/reopening; change records only with scoped user authority.
   read-only preparation; it authorizes no dependent implementation or amendment.
   Hold affected paths while independent ready work continues.
 - For user-only blockers, bind the request to its assignment, item and decision. Retain
-  its first Report timestamp for the one-hour wait. Finish agent preparation first.
+  its first actionable request timestamp for the shared supervisor. Finish agent preparation first.
   Verify the current owner and deadline before relaying the user's actual answer.
   Message a running worker on that item or start an eligible idle worker's turn
   with `followup_task`. If the assignment expired or the worker moved on, preserve
@@ -64,9 +64,8 @@ reconciliation/reopening; change records only with scoped user authority.
 - Monitor identified active owners/processes or concrete pending events. An assignee
   or Todo/Backlog status alone establishes no active wait.
 - When bounded recovery is exhausted without useful human intervention or a credible
-  active wait, report the recovery owner/action and uncertainty. Start the idle clock
-  only when no useful authorized work can proceed and no owned execution is running
-  or unknown. Follow the controls below; never invent a wait or approval ask.
+  active wait, report the recovery owner/action, when the block began, and any
+  uncertainty. Yield when no supported action or wait can advance.
 
 ### Steer Worker Back to the Approved Plan
 
@@ -178,12 +177,8 @@ queue automation, schedule or limits. The queue remains responsible for its pipe
   unaffected lanes running. Detach records assignments and questions and ends this turn without
   stopping workers or altering deadlines. Ordinary steering leaves unaffected work
   running. Old project heartbeats cannot dispatch or resume work.
-- Pause new project dispatch after more than one hour of continuous user-only
-  blockage or exhausted idle recovery. Start idle recovery time at its first
-  report after bounded recovery is exhausted. Repeated reports do not reset it. Respect each pending request's full
-  response window. Useful work, a credible active wait, or running/unknown work
-  prevents automatic pausing. A sufficient human answer can resume a blocker
-  pause once ready. Other pauses and stops need explicit human resumption.
+- The shared supervisor owns [automatic pausing](../SKILL.md#pause-and-report).
+  Project chats preserve scoped user holds and keep independent approved work moving.
 - Record status, next milestone/action, audit coverage, holds, evidence and each
   pending ask with its first request time in this chat. Capture worker results
   before reuse. Surface actionable escalations and completion promptly. On a shared

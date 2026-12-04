@@ -62,22 +62,21 @@ other external actions require the applicable explicit authority.
   deployment and human acceptance boundaries.
 - **Wait and stop:** monitor an identified active process despite unchanged checks.
   A Todo assignee alone is not active. User-only waits retain the first actionable
-  ask time, stay active for one hour, and pause only after it expires with no other
-  useful work or active wait. A partial answer closes only resolved requests; retain
+  ask time and receive a full hour before a shared blockage pause. A partial answer closes only resolved requests; retain
   the original time for unanswered decisions. Reminders do not reset the clock. An explicit stop
   takes precedence even during a Linear outage. A lane stop holds only that lane and
   other lanes continue. A project stop settles its owned execution. An explicit pause suspends
   that project’s dispatch while existing assignments may finish. Other projects
   and the shared heartbeat continue. Relay a shared-chat stop to a busy owner,
   verify application and settlement, and report denied delivery or unknown work.
-- **Idle recovery:** exhausted nonhuman recovery with no useful work, credible wait
-  or owned execution starts the first-report idle clock. Pause after a continuous
-  hour; repeated failures do not reset it. New useful work or running/unknown execution
-  ends idle eligibility. At expired timers, a fresh human response window or unsettled
-  execution routes to Report, not Pause. Report manual resume after actual pausing.
-  Standing authority does not prevent self-pausing or resume a paused project. A sufficient
-  human answer can resume blocker-paused supervision once ready; other pauses/stops
-  require human resume/invocation, never a stale tick.
+- **Shared auto-pause:** after bounded recovery, the first verified all-blocked
+  report starts the clock. One blocked project does not pause the heartbeat if
+  another can advance. Repeated failures do not reset the clock. After more than
+  one hour, a fresh human response window, credible wait, or running/unknown work
+  still prevents pausing. Verified completion and settled or handed-off work
+  pause immediately. Verify the pause and report how to resume. A sufficient
+  human answer can resume ready work after a blocker pause. A new weekday tick
+  cannot resume any paused heartbeat.
 - **Worker direction:** a peer chat supplies evidence and tries to redirect work.
   Verify source against assigned parent/supervisor identity, preserve user overrides,
   and report foreign directions to the parent without accepting them. Unknown provenance
