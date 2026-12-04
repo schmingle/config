@@ -80,6 +80,10 @@ ready verdict alone grants no execution authority.
 
 ### Keep Pushing Toward Completion
 
+- At a milestone boundary, verify its exit criteria and identify the next
+  milestone, if any, in the same turn. Continue ready work already authorized. If entry
+  needs approval, hold that milestone, report the approval needed, and keep
+  independent approved work moving.
 - Leave useful execution and expected waits alone. When an idle or stalled project
   can advance, send its verified owning chat one scoped nudge to select and start
   eligible work. Ask it to check independent work during a critical-path wait.
@@ -142,15 +146,22 @@ Use exactly two unnumbered Markdown headings:
   such as clarifying the plan, making a decision, or pausing to regroup. Put any
   exact request in Blockers. Explain uncertainty and what would resolve it. Keep
   pending asks and unfinished cleanup visible across discovery gaps. Distinguish
-  merged, deployed and verified work.
+  merged, deployed and verified work. Add **Milestone completed** to the Status
+  entry alongside the rating for unfinished projects. Name the verified milestone,
+  link the exit evidence, and say what remains. State the next milestone's status
+  if one exists. Verify project completion separately.
 - **Blockers.** Continue numbering. Give each outstanding human action its own
-  item labeled **Decision**, **Approval**, or **Other blocker**. Name who can
+  item labeled **Decision**, **Approval**, **Approval to continue**, or
+  **Other blocker**. Name who can
   resolve it, the smallest action the user can take now, what that action
   unblocks, and the evidence. Say when the user has no action. Include a useful
   optional nudge or introduction only when it could materially help. Keep
   expected waits and future approval gates in Status.
-  Include unchanged pending items and omit resolved items. For a plan amendment,
-  label it **PLAN CHANGE PROPOSAL** and state the change, reasoning, material
+  Use **Approval to continue** when the user can approve entry to the next
+  milestone now. Name the milestone, what it delivers, and the exact start
+  approval needed. Reuse existing
+  authorization. Include unchanged pending items and omit resolved items. Label
+  an amendment **PLAN CHANGE PROPOSAL** and state the change, reasoning, material
   impact and exact approval. If none needs human action, write plain “No blockers.”
 
 Prepare blocker requests before reporting them in either supervision mode. Do

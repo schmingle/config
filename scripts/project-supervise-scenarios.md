@@ -37,6 +37,11 @@ other external actions require the applicable explicit authority.
   dispatch the next ready approved tickets without renewed permission. Cite original
   execution authority separately from narrower exception approvals; preserve actual
   milestone gates. A phase boundary neither expands scope nor invents an approval gate.
+- **Milestone boundary:** verify the exit evidence before reporting **Milestone
+  completed** alongside the unfinished project's rating. Continue ready, authorized
+  work. At an applicable entry gate, report **Approval to continue** with the next
+  milestone's outcome and exact request. The final milestone triggers a separate
+  project completion check.
 - **Authorization rejection:** recover the human source and address the stated concern
   through supported review controls before retrying. A continuing denial holds affected
   dispatch without transport bypass; independent authorized work continues.
