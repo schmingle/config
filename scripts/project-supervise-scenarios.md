@@ -17,6 +17,11 @@ other external actions require the applicable explicit authority.
   owner, an existing paused schedule, and a project-chat invocation
   that creates no schedule. Hold shared takeover while a legacy schedule can still
   dispatch. Verify handoff pickup before retrying.
+- **Weekday window:** Friday 9:59 p.m. Central is active; 10 p.m. and weekend
+  ticks stay quiet without discovery, new dispatch or interruption of existing
+  work. Monday 6 a.m. is active in either daylight or standard time. A turn that
+  crosses closing time stops routine dispatch and notifications. The next
+  in-window tick respects unchanged manual holds and settles pending results.
 - **Capacity and isolation:** up to three independent assignments without renewed
   concurrency approval, subject to explicit user limits and runtime capacity; higher
   caps need approval. Serialize conflicting work and reject excess. Uncertain execution occupies capacity;
@@ -125,7 +130,7 @@ other external actions require the applicable explicit authority.
   when dispatch is paused. Preserve
   existing standalone workers without migration or interruption. Restart recovery and client
   Stop-button propagation remain unverified; status/settlement need evidence, not assumptions.
-- **Shared report:** every tick sends one self-contained report with unnumbered
+- **Shared report:** every in-window tick sends one self-contained report with unnumbered
   Status and Blockers headings and continuous numbering. List all projects in
   priority order and give unfinished projects a rating and next meaningful step.
   Repeat unresolved human asks

@@ -27,7 +27,8 @@ first setup. Validate overrides before changing the schedule.
    stops, and report failed delivery or unknown work. Keep the stated scope held
    until authorized resumption. Do this before routine discovery or audits.
    In the designated shared supervisor chat, resolve effective parameters through
-   [Shared Heartbeat](#shared-heartbeat) before selecting projects. Use the ordered
+   [Shared Heartbeat](#shared-heartbeat) and check the active window before selecting
+   projects. Use the ordered
    list or, in discovery mode, find active Linear projects with verified contract
    audit evidence and match them to existing chats by Linear links and recorded
    ownership. Project chats have no heartbeat.
@@ -53,6 +54,14 @@ Preserve explicit pauses unless the user directs resumption. Save only the curre
 skill invocation and effective parameters in the prompt. Verify binding, cadence,
 settings and state. A tick verifies its active binding and settings before
 dispatch and leaves the schedule alone.
+
+Run scheduled supervision Monday through Friday, from 6 a.m. inclusive to
+10 p.m. exclusive in `America/Chicago`. When setting up or updating a heartbeat,
+use a recurrence that respects this window when supported. On every tick, check
+local time before discovery and again before dispatch or notification. Outside
+the window, skip routine supervision and use the quiet heartbeat outcome. Leave
+the heartbeat enabled so the next in-window tick can resume. Preserve existing
+work, explicit pauses and stops. Direct user instructions still apply.
 
 Reuse direct human authorization for scoped coordination and decision relays to
 verified owning chats. If cross-chat authority cannot be verified for a target,
@@ -92,7 +101,7 @@ ready verdict alone grants no execution authority.
 
 ### Report
 
-Send a concise, self-contained shared report every scheduled tick, even unchanged.
+Send a concise, self-contained shared report every in-window scheduled tick, even unchanged.
 Use the supported heartbeat **NOTIFY** outcome for this reporting preference.
 Use exactly two unnumbered Markdown headings:
 
