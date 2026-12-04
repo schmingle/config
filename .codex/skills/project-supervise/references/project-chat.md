@@ -26,8 +26,8 @@ and verifies completion. It has no supervision automation.
    For removals, check obsolete reachable behavior/instructions; legitimate history
    may remain.
 2. Have an authorized non-author independently seek counterexamples in primary evidence. The
-   supervisor qualifies if independent of authoring; otherwise use an authorized
-   assessor within existing limits. Challenge the combined outcome, not every PR.
+   project chat or shared supervisor qualifies if independent of authoring; otherwise
+   use an authorized assessor within existing limits. Challenge the combined outcome, not every PR.
 3. Verify consequential corrections. Disposition findings: corrected, retained with
    purpose/authority, outside scope with rationale, or unresolved/unverified.
    Required gaps prevent completion; missing scope/protected changes need the user's
@@ -114,7 +114,7 @@ approval requested; continue independent work.
   Use [operations](../../../agents/operations.toml) for browser workflows, existing check execution,
   evidence collection, and bounded operational troubleshooting. Generic delegates cover
   noncoding analysis; dedicated PR specialists retain queue work. Agent descriptions govern routing.
-- Bind roster slots to stable subagent IDs and the verified parent/supervisor chat identity.
+- Bind roster slots to stable subagent IDs and the verified owning project chat identity.
   Give each assignment a distinct ID.
   Use `spawn_agent` with `fork_turns="none"` and a compact assignment. Before replacement,
   settle owned execution and verify the worktree and PR handoff, preserving ownership,

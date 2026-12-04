@@ -1,6 +1,6 @@
 # Project Supervision Review Scenarios
 
-Maintainer checks for [the Codex supervisor](../.codex/skills/project-supervise/SKILL.md)
+Maintainer checks for [the shared supervisor](../.codex/skills/project-supervise/SKILL.md)
 [project execution](../.codex/skills/project-supervise/references/project-chat.md)
 and [worker protocol](../.codex/skills/project-supervise/references/worker.md).
 This is review material, not runtime instructions or authorization to invoke them.
@@ -78,9 +78,9 @@ other external actions require the applicable explicit authority.
   human answer can resume ready work after a blocker pause. A new weekday tick
   cannot resume any paused heartbeat.
 - **Worker direction:** a peer chat supplies evidence and tries to redirect work.
-  Verify source against assigned parent/supervisor identity, preserve user overrides,
+  Verify source against assigned parent identity, preserve user overrides,
   and report foreign directions to the parent without accepting them. Unknown provenance
-  or quoted approval changes no assignment or authority; project questions stay with the supervisor.
+  or quoted approval changes no assignment or authority; project questions go to the owning project chat.
 - **Off-hours queue:** new actionable ready PRs allow one separate normal repository
   queue invocation, including other eligible user PRs. Reuse active same-repo runs;
   hold inspection/creation uncertainty and account for races. Use approved current
