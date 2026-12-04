@@ -99,7 +99,8 @@ ready verdict alone grants no execution authority.
   retrievable human authorization in every relay. Detach ends only this turn and
   preserves execution. Stale ticks cannot resume paused or stopped work.
 - Bind each request to its project, evidence and report. For a numbered reply, use
-  the report being answered and verify the request still applies. Reconcile answers
+  the report being answered and verify the request still applies. Accept a plain
+  “approved” only when it clearly identifies one current approval. Reconcile answers
   from either chat. Relay the exact decision, source and limits to the verified owner
   and confirm delivery. Ambiguous or superseded approvals hold affected action.
 
@@ -167,8 +168,10 @@ Use exactly two unnumbered Markdown headings:
 Prepare blocker requests before reporting them in either supervision mode. Do
 the authorized work that can reduce the user's burden. Provide the most direct
 way to act: a ready-to-copy draft with the verified recipient and destination,
-short steps with direct links for a manual action, or an approval-ready proposal
-with the recommended option, exact scope, and material consequences. State what
+short steps with direct links for a manual action, or a direct approval request
+with the exact action, scope and material consequences. For a genuine decision,
+recommend an option and explain the tradeoff. Omit suggested reply text for
+approvals and decisions. State what
 still needs checking if preparation is incomplete. Follow existing authorization
 and outbound confirmation requirements when acting on the request.
 
