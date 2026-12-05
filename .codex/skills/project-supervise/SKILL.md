@@ -108,8 +108,8 @@ shared supervisor checks primary sources before endorsing the result.
 - Before reporting an unfinished project, verify the next useful step. If it is
   ready, authorized and idle, have the owning chat start it and confirm pickup.
   If the critical path is blocked, test a plausible in-scope alternative or find
-  independent approved work. Mark the project Blocked only after bounded recovery
-  leaves no useful path. Name the evidence, attempts, owner and resume condition.
+  independent approved work. Say that work cannot advance only after bounded
+  recovery leaves no useful path. Name the evidence, attempts, owner and resume condition.
   An expected wait needs a verified event and next check. Ask the user only
   for a specific action or decision that changes what can proceed.
 - At a milestone boundary, verify its exit criteria and identify the next
@@ -160,29 +160,17 @@ Send a concise, self-contained shared report every in-window scheduled tick, eve
 Use the supported heartbeat **NOTIFY** outcome for this reporting preference.
 Use exactly two unnumbered Markdown headings:
 
-- **Status.** One numbered entry per project in priority order. Link the verified
-  project chat or Linear project. Explain the rating with a concrete outcome, wait
-  or impediment and name the next meaningful step. Use the agreed timeline when
-  one exists. Otherwise judge how effectively the project chat and supervision are
-  turning approved work into progress. Activity alone does not establish progress.
-  Report verified completion and any pending cleanup directly. Rate unfinished work:
-  - **On track.** Meaningful work is moving or a verified process or pending
-    event has a concrete next check, with no material threat.
-  - **At risk.** A material threat to the timeline or continued progress exists
-    while useful work can still advance. Name the threat and its effect. Routine
-    review, deployment or verification alone is insufficient.
-  - **Blocked.** An impediment or deliberate hold prevents any meaningful
-    authorized work from advancing beyond an expected wait. Name the cause and
-    what would restart progress. Identify deliberate holds as such.
-  For a negative rating, name the owner's recovery step. When user intervention
-  could materially improve the outcome, recommend the smallest useful change,
-  such as clarifying the plan, making a decision, or pausing to regroup. Put any
-  exact request in Blockers. Explain uncertainty and what would resolve it. Keep
-  pending asks and unfinished cleanup visible across discovery gaps. Distinguish
-  merged, deployed and verified work. Add **Milestone completed** to the Status
-  entry alongside the rating for unfinished projects. Name the verified milestone,
-  link the exit evidence, and say what remains. State the next milestone's status
-  if one exists. Verify project completion separately.
+- **Status.** One numbered entry per project in priority order. Lead with the
+  progress percentage and link the verified project chat or Linear project. Use
+  live Linear project progress when available. Otherwise use verified completed
+  milestones or outcomes divided by their approved total and show the counts.
+  If the total or completed count cannot be verified, write **Progress unknown**.
+  A percentage alone does not establish completion. State what advanced, the
+  next meaningful step, and any material impediment or expected wait. Name the
+  owner's recovery step when progress stalls. Keep pending asks and cleanup
+  visible across discovery gaps. Distinguish merged, deployed and verified work.
+  Add **Milestone completed** when verified, link the exit evidence, and say what
+  remains or what comes next. Verify project completion separately.
 - **Blockers.** Continue numbering. Give each outstanding human action its own
   item labeled **Decision**, **Approval**, **Approval to continue**, or
   **Other blocker**. Name who can

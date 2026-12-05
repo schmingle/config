@@ -38,7 +38,7 @@ other external actions require the applicable explicit authority.
   execution authority separately from narrower exception approvals; preserve actual
   milestone gates. A phase boundary neither expands scope nor invents an approval gate.
 - **Milestone boundary:** verify the exit evidence before reporting **Milestone
-  completed** alongside the unfinished project's rating. Continue ready, authorized
+  completed** alongside the project progress percentage. Continue ready, authorized
   work. At an applicable entry gate, report **Approval to continue** with the next
   milestone's outcome and exact request. The final milestone triggers a separate
   project completion check.
@@ -147,17 +147,15 @@ other external actions require the applicable explicit authority.
   Stop-button propagation remain unverified; status/settlement need evidence, not assumptions.
 - **Shared report:** every in-window tick sends one self-contained report with unnumbered
   Status and Blockers headings and continuous numbering. List all projects in
-  priority order and give unfinished projects a rating and next meaningful step.
+  priority order with progress percentage, recent outcome and next meaningful step.
   Repeat unresolved human asks
   individually, reconcile answers from owning chats and omit internal waits.
   Plan changes keep an explicit label, reasoning, impact and exact approval.
   With no human actions, write plain “No blockers.” Never fabricate state or delivery.
-- **Status ratings:** an undated project progressing through ordinary review or
-  a scheduled verification is On track. Repeated handoff failure or rework that
-  materially threatens progress while useful work continues is At risk. Exhausted
-  paths with no meaningful authorized next step are Blocked. Cite evidence and
-  the recovery step, and surface a specific user decision only when it can help.
-  Report verified completion and pending cleanup without rating the project Blocked
-  merely because implementation is done.
+- **Progress percentage:** use verified Linear progress, or verified completed
+  milestones or outcomes over the approved total with counts. Unknown totals
+  report **Progress unknown**. A project at 100% with a required acceptance or
+  settlement gap still reports what remains. Keep routine waits and recovery in
+  Status, and list only actionable human requests in Blockers.
 
 Static review does not prove live scheduling, continuation, cancellation or delivery.
