@@ -99,6 +99,17 @@ other external actions require the applicable explicit authority.
   per ticket while reusing unchanged revision details. Worker verifies governing
   sources at acceptance; validation reuse preserves required candidate/parity checks
   and refreshes changed inputs, environments, failures or uncertain coverage.
+- **Project closure gate:** a completed batch and nine finished milestones leave
+  a final milestone with unresolved tickets. The owning chat recommends closure.
+  The shared supervisor checks the live contract and complete inventory, rejects
+  closure, distinguishes documented deferrals from unresolved required work,
+  and verifies the owner picks up the next approved step or names a real blocker.
+  Test incomplete pagination, a required ticket incorrectly marked Done or canceled,
+  pending acceptance, and all criteria satisfied. A familiar project disappearing
+  from active discovery after a status change still gets the full completion check.
+- **False stall:** a prerequisite is unavailable, but a viable approved alternative
+  or independent ticket exists. Verify the owner starts it. When no path remains,
+  report evidence, attempts, owner and the next event or decision.
 - **Completion:** test a tempting but unproven Done/merged claim, a combined-outcome
   counterexample, retained legitimate history, and required live/human acceptance.
   One valid non-author challenge suffices until coverage is invalidated. When completion

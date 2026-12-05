@@ -31,15 +31,17 @@ first setup. Validate overrides before changing the schedule.
    projects. Use the ordered
    list or, in discovery mode, find active Linear projects with verified contract
    audit evidence and match them to existing chats by Linear links and recorded
-   ownership. Project chats have no heartbeat.
+   ownership. Keep known projects in scope until completion and settlement are
+   verified or the user removes them. If one drops out of discovery, look it up by
+   its verified identity and check any completion claim. Project chats have no heartbeat.
    For explicit execution in an owning project chat or a verified handoff to it,
    follow [Project Chat Execution](references/project-chat.md).
 2. **Verify Readiness.** Apply stops and pauses first. Verify contract, readiness,
    ownership and standing execution authority before starting or resuming work.
 3. **Keep Pushing Toward Completion.** Inspect compact native status and targeted
-   evidence. Steer stalled or misaligned projects and reconcile handoffs. Verify
-   apparent completion against approved criteria and evidence of independent
-   challenge, required acceptance and settlement or authorized monitoring handoff.
+   evidence. Apply [Is the Project Done?](#is-the-project-done) to apparent
+   completion. Otherwise verify and advance the next meaningful approved step,
+   or establish why no work can proceed.
 4. **Pause and Report.** Check whether to pause the shared heartbeat, then report.
 
 ### Shared Heartbeat
@@ -78,8 +80,38 @@ prerequisites and validation. Hold affected work and continue independent approv
 work. Scoped preparation grants no implementation or plan change. Discovery or a
 ready verdict alone grants no execution authority.
 
+### Is the Project Done?
+
+Run this check before declaring completion, recommending or applying closure,
+or requesting final acceptance. The owning project chat assembles evidence. The
+shared supervisor checks primary sources before endorsing the result.
+
+1. Read the current approved Linear contract, including goals, exit criteria,
+   decisions, all milestones, and the complete paginated ticket inventory.
+   For an explicitly supervised workstream without a Linear project, use its
+   approved scope and tracked work. Missing coverage leaves completion unverified.
+2. Map each criterion and milestone to evidence. Reconcile every ticket's
+   disposition. Verify required acceptance criteria, including for tickets marked
+   Done, canceled or duplicate. Unfinished required work blocks completion.
+   Nonblocking deferrals or exclusions need evidence and authority. Verify
+   required deployment, operational proof, and non-author challenge of the
+   combined result. An unresolved material finding blocks completion. A finished
+   batch, passed review, or closed milestone alone is insufficient.
+3. Report the verdict and evidence. If a required criterion or disposition is
+   missing, keep the project open and advance the next approved step. Request
+   final acceptance only when the other requirements are satisfied. If required,
+   verify and cite the designated human’s acceptance in the owning chat before
+   declaring Done. Closure and other Linear writes require separate authority.
+
 ### Keep Pushing Toward Completion
 
+- Before reporting an unfinished project, verify the next useful step. If it is
+  ready, authorized and idle, have the owning chat start it and confirm pickup.
+  If the critical path is blocked, test a plausible in-scope alternative or find
+  independent approved work. Mark the project Blocked only after bounded recovery
+  leaves no useful path. Name the evidence, attempts, owner and resume condition.
+  An expected wait needs a verified event and next check. Ask the user only
+  for a specific action or decision that changes what can proceed.
 - At a milestone boundary, verify its exit criteria and identify the next
   milestone, if any, in the same turn. Continue ready work already authorized. If entry
   needs approval, hold that milestone, report the approval needed, and keep

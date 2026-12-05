@@ -21,34 +21,22 @@ and verifies completion. It has no supervision automation.
 
 ### Verify Completion
 
-1. Map approved goals/phase exits to evidence. Inspect the combined merged revision,
-   affected consumers, interfaces, runtime/configuration and maintained instructions.
-   For removals, check obsolete reachable behavior/instructions; legitimate history
-   may remain.
-2. Have an authorized non-author independently seek counterexamples in primary evidence. The
-   project chat or shared supervisor qualifies if independent of authoring; otherwise
-   use an authorized assessor within existing limits. Challenge the combined outcome, not every PR.
-3. Verify consequential corrections. Disposition findings: corrected, retained with
-   purpose/authority, outside scope with rationale, or unresolved/unverified.
-   Required gaps prevent completion; missing scope/protected changes need the user's
-   exact decision. Reuse valid challenge evidence until material changes or contradictions
-   invalidate it.
-4. Preserve required deployment, operational proof and designated human acceptance.
-   Once verified, stop dispatch and stop obsolete work. Settle owned execution
-   before marking the project settled, or verify an authorized monitoring handoff for useful residual
-   work or pending settlement. Until then, report **Completion verified.
-   Cleanup pending.** Keep monitoring where supported. Report criteria evidence,
-   revision, assessor/coverage, findings and remaining nonblocking obligations.
-   Route unmet completion criteria through the flow.
+Run [Is the Project Done?](../SKILL.md#is-the-project-done) and leave the verdict
+and evidence in this chat. Have an authorized non-author challenge the combined
+outcome in primary evidence. Check the merged revision, affected consumers,
+runtime/configuration and maintained instructions as relevant. Verify corrections
+and record each finding's disposition. Reuse valid evidence until changed or
+contradicted.
 
-This adds no blanket acceptance gate or Linear authority. Summarize here without
-an automatic publication question. If reported completion proves false, identify
-reconciliation/reopening; change records only with scoped user authority.
+After completion, stop dispatch and obsolete work. Settle execution or verify an
+authorized monitoring handoff. Report **Completion verified. Cleanup pending.** while
+settlement remains open. Preserve approval and publication boundaries. If evidence
+later disproves completion, report what must be reconciled or reopened.
 
 ### Attempt to Unblock
 
 - The project is blocked only when no useful independent work can proceed. Test early-stop
-  claims against the next plausible approved ticket. Distinguish required merged or deployed
+  claims against the next plausible approved ticket or in-scope alternative. Distinguish required merged or deployed
   behavior from prerequisite source permitting authoring under stacking rules.
 - Resolve routine blockers within authority. Delegate substantial approved discovery or
   read-only preparation; it authorizes no dependent implementation or amendment.
