@@ -160,11 +160,13 @@ Send a concise, self-contained shared report every in-window scheduled tick, eve
 Use the supported heartbeat **NOTIFY** outcome for this reporting preference.
 Use exactly two unnumbered Markdown headings:
 
-- **Status.** One numbered entry per project in priority order. Lead with the
-  progress percentage and link the verified project chat or Linear project. Use
-  live Linear project progress when available. Otherwise use verified completed
-  milestones or outcomes divided by their approved total and show the counts.
-  If the total or completed count cannot be verified, write **Progress unknown**.
+- **Status.** One numbered entry per project in priority order. Start each entry
+  with `<project name> · <progress>: ` and link the project name to the verified
+  project chat or Linear project. Use the live Linear progress percentage when
+  available. Otherwise calculate the percentage from verified completed milestones
+  or outcomes divided by their approved total and show the counts after the prefix.
+  If the total or completed count cannot be verified, use `Progress unknown` for
+  `<progress>`.
   A percentage alone does not establish completion. State what advanced, the
   next meaningful step, and any material impediment or expected wait. Name the
   owner's recovery step when progress stalls. Keep pending asks and cleanup
