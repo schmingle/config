@@ -118,13 +118,17 @@ For each idle owning chat in active scope:
    tasks in priority order, or all remaining tasks if fewer than five. Ask which
    can start now and, for each blocked task, what it is waiting for and whether
    the user can unblock it. Wait for the owner’s list before assigning work.
-4. Tell the owner to start every ready, approved task, respecting dependencies,
-   execution gates and worker limits. Verify actual work started. Prompt delivery,
-   queuing, and a promise to start are insufficient. If the owner goes idle
-   again, repeat the challenge. If nothing can start, test a plausible in-scope
-   alternative or look for independent approved work. After bounded recovery,
-   report the evidence, attempts, owner, exact blocker, verified resume event
-   and next check. Give the smallest action the user can take, if any.
+4. Tell the owner to start every ready, approved task up to the
+   [project concurrency limit](references/project-chat.md#keep-pushing-toward-completion).
+   Expect at least two assignments when two approved tasks can run together and
+   verified capacity permits. Ask what can proceed in parallel while a dependency
+   waits, including safely stacked PRs under the project chat rules. Verify actual
+   work started. Prompt delivery, queuing, and a promise to start are insufficient.
+   If capacity remains, ask for the next bounded set of approved candidates beyond
+   held items. Repeat while useful. If the owner goes idle again, repeat the
+   challenge. If no more work can start, test a plausible in-scope alternative.
+   After bounded recovery, report the evidence, attempts, owner, exact blocker,
+   verified resume event and next check. Give the smallest user action, if any.
 
 Use bounded native waits for each owner’s reply and execution evidence. If a
 reply is still pending, retain the open handoff and follow it at the next check.
@@ -133,6 +137,13 @@ reply is still pending, retain the open handoff and follow it at the next check.
   milestone, if any, in the same turn. Continue ready work already authorized. If entry
   needs approval, hold that milestone, report the approval needed, and keep
   independent approved work moving.
+- On each check, verify the effective cap, assignments underway, their owners,
+  start evidence, and what can fill the next slot. Reuse current evidence from
+  busy owners. Track unknown execution as occupied capacity separately from
+  confirmed running work. For any empty slot, establish the exact constraint and
+  next event or prompt the owner to fill it when actionable. Refill within
+  standing authority as assignments settle or gates clear. Preserve pauses,
+  ownership and execution gates.
 - Leave useful execution and verified waits alone until their next check or a
   material change. Silence proves neither a stall nor completion. Wake a yielded
   owner when a verified event, pending result, due check, deadline or cleanup can
@@ -184,8 +195,11 @@ Use exactly two unnumbered Markdown headings:
   `<progress>`.
   A percentage alone does not establish completion. State what advanced, the
   next meaningful step, and any material impediment or expected wait. Name the
-  owner's recovery step when progress stalls. Keep pending asks and cleanup
-  visible across discovery gaps. Distinguish merged, deployed and verified work.
+  owner's recovery step when progress stalls. For active projects, give the
+  verified number underway and effective cap, owners and start evidence, any
+  unknown occupied slots, and the next eligible work or what keeps capacity idle.
+  Keep pending asks and cleanup visible across discovery gaps. Distinguish merged,
+  deployed and verified work.
   Add **Milestone completed** when verified, link the exit evidence, and say what
   remains or what comes next. Verify project completion separately.
 - **Blockers.** Continue numbering. Give each outstanding human action its own

@@ -66,12 +66,14 @@ approval requested; continue independent work.
 
 ### Keep Pushing Toward Completion
 
-- Use up to three concurrent assignments when approved work can progress independently.
-  Choose concurrency by dependencies, ownership, collision risk and available capacity;
-  preserve explicit user limits. Each writing assignment needs its own verified worktree
-  and clear ownership. Serialize conflicts; active/unknown execution occupies capacity
-  until verified settled. Higher caps require user approval. Reductions drain batches
-  unless interruption is requested. Fill eligible idle slots without repeated permission.
+- Run at least two concurrent assignments per active project when two approved tasks
+  can run together and verified capacity permits. Fill every eligible slot up to five
+  with prioritized ready work. Preserve stricter user limits. A cap above five requires
+  user approval. Each writing assignment needs its own verified worktree and clear
+  ownership. Active or unknown execution occupies a slot until verified settled.
+  A verified settled hold frees the slot. Keep its owner, blocker and resume event
+  recorded for follow-up.
+  Reductions drain batches unless interruption is requested.
 - Assign distinct prioritized work. Respect priorities, dependencies, ownership and
   milestone review gates. Confirm each implementation ticket on the shortlist meets
   the [implementation ticket gate](../../project-audit/references/execution-readiness.md#implementation-ticket-gate)
@@ -87,13 +89,15 @@ approval requested; continue independent work.
   pending changes and runtime resources. Barrels, generated metadata, mocks and
   fixtures need one owner or serialized edits. Separate worktrees alone do not prove
   independence. Hold only collisions.
-- An open prerequisite PR alone does not block starting the next ticket. Identify which
-  step needs its source, merge, or deployment. If authoring needs the prerequisite's
-  source and the dependency can be represented safely, stack the branch on the verified
-  parent with actual branch ancestry and the matching GitHub base. Dispatch independent
-  implementation, preparation, or validation that can proceed under existing authority.
-  Preserve merge and final verification gates. For steps that must wait, record the
-  blocker, its owner, and the next event to check.
+- Identify which step needs prerequisite source, merge, or deployment. If authoring
+  needs the source and the dependency can be represented safely, stack the child on
+  the verified parent using actual branch ancestry and the matching GitHub base.
+  Authors can open review-ready children while the parent is open. The queue owns
+  review timing, revalidation and merge. Follow the shared [stacking rules](../../../AGENTS.md#pr-independence-and-dependency-stacking).
+  Keep independent work in separate PRs. Give overlapping edits one owner or
+  sequence them. Dispatch approved implementation, preparation, or validation
+  while another task waits. For each held step, record the blocker, its owner and
+  the next event to check.
 - For future implementation assignments, prefer [coding-low](../../../agents/coding-low.toml)
   for prescribed edits, codemods and deterministic regeneration; [coding-medium](../../../agents/coding-medium.toml)
   for bounded judgment within established contracts; and [coding-high](../../../agents/coding-high.toml)
@@ -169,8 +173,13 @@ queue automation, schedule or limits. The queue remains responsible for its pipe
   Project chats preserve scoped user holds and keep independent approved work moving.
 - Record status, next milestone/action, audit coverage, holds, evidence and each
   pending ask with its first request time in this chat. Capture worker results
-  before reuse. Surface actionable escalations and completion promptly. On a shared
-  follow-up for a pending result or due check, reconcile it and report status.
+  before reuse. On each shared check, report the effective cap, assignments
+  actually underway, their owners and start evidence, and any occupied slots with
+  unknown execution. For any unfilled capacity, identify ready work or the exact
+  constraint and next event that would release it. Refill eligible slots within
+  standing authority as assignments settle or gates clear. Surface actionable
+  escalations and completion promptly. On a shared follow-up for a pending result
+  or due check, reconcile it and report status.
   A monitoring or settlement request does not resume dispatch. An idle shared
   supervisor may learn of changes on its next tick.
 
