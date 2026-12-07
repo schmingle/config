@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: "Independent correctness and architectural review, including revalidation, for PRs with assessed risk Medium or below. Use pr-review-high for Medium high or High, or an explicit deep-review request. Reuse the coordinator-supplied risk report."
+description: "Independent correctness review and final sign-off with delegated Approach, including revalidation, for PRs with assessed risk Medium or below. Use pr-review-high for Medium high or High, or an explicit deep-review request. Reuse the coordinator-supplied risk report."
 model: haiku
 effort: low
 disallowedTools: Agent, Edit, Write, NotebookEdit

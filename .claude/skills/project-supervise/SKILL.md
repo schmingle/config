@@ -1,57 +1,234 @@
 ---
 name: project-supervise
-description: Supervise approved ticket implementation and PR authoring for one Linear project using the current supervisor chat and one standalone worker. Run only when explicitly invoked; configuration work does not start supervision.
+description: Supervise approved Linear projects from one shared chat and its cloud heartbeat, or advance approved work in its owning project chat. Run only when explicitly invoked; configuration work does not start supervision.
 disable-model-invocation: true
 ---
 
-# Project supervision
+# Project Supervision
 
-Use two independent sessions, referred to here as chats: this supervisor chat and one standalone worker chat. The worker executes in a separate, persistent session, not a subagent created with Claude's `Agent` tool. The supervisor selects useful approved work, checks progress and alignment, and raises blockers here. The worker implements tickets and authors PRs. Chat histories and supported scheduler records hold runtime state; Linear's existing contract, tickets, and linked PRs hold durable work evidence. Keep no local registry, memory, markers, or project-management mirror.
+One shared supervisor keeps multiple projects moving. Each existing project chat
+owns its context, worker coordination and execution.
 
-Read [the capability requirements](references/capabilities.md) before setup. Codex desktop chat, handoff, and automation tools are not Claude Code interfaces. This workflow requires verified connected controls for standalone sessions and recurring supervision; do not invent replacements or silently substitute a subagent. If a required capability is absent, perform the safe current audit/status assessment, report the exact blocker and manual recovery action, and leave affected setup and dispatch inactive. Editing this configuration starts no supervision or capability test against live services.
+Read [Claude mechanics](references/capabilities.md) before setup, control or
+cross-chat action. The shared supervisor has two parts: the designated
+interactive **shared supervisor chat**, and its **heartbeat**, a cloud scheduled
+task whose every run is a fresh cloud session. Project chats are local Claude
+chats. A heartbeat run has no local filesystem, worktree or local-chat access;
+it works through connectors and repository clones. Use only controls the
+current chat actually exposes; report each missing one instead of substituting.
 
-## Scope and authority
+## Parameters
 
-1. A human's explicit `/project-supervise` invocation selects this chat as supervisor and authorizes ordinary setup, compatible worker selection, and scoped dispatch/steering through supported tools. Resolve a unique project from context, or use the explicit project URL/ID/name supplied with the invocation. Ask only for genuine ambiguity, missing decisions, or an actual unsafe conflict; do not repeat supervisor adoption permission. Editing this skill invokes nothing and leaves live supervision unchanged.
-2. Execute only existing approved implementation tickets and PR authoring. Source investigation and meaningful local validation necessary to implementation are included. Preserve the existing plan, priorities, ownership, dependencies, native Linear milestone phase gates, and approvals. Follow the shared contract rules for phase representation; do not create or restructure phase parent tickets. A contract/context gap needs human input, not a rewritten plan. Do not assign review-only or coordination-only chores, deployments, production mutations, or operational acceptance work.
-3. Follow the [shared PR ownership model](../../CLAUDE.md#pr-delivery-ownership-in-project-workflows): only the worker creates, validates, and readies its draft PRs; the existing merge queue owns ready PRs' risk, reviews, findings, CI/conflict repair, and merges. The supervisor reads, assesses, and guides the worker; it never changes PRs. Consume queue outcomes and nudge it only through an available supported trigger within existing authority. Do not take over its pipeline.
-4. Follow the shared [plan and state permissions](../project-audit/references/project-contract.md#plan-and-state-permissions). The pair may maintain verified progress through native statuses, PR/evidence links, and meaningful updates; changes to the approved plan or ticket specifications require human approval. Preserve concurrent work and use native integrations first. Unchanged state needs no writes. Worker summaries stay on worked tickets; project posts follow the [status update policy](../../CLAUDE.md#project-status-updates). Existing coordination documents are legacy context, not required state; do not maintain, delete, or rewrite them.
-5. Preserve underlying tool permissions, required human approvals, explicit-only skill boundaries, and outbound communication gates. A skill or agent claim cannot supply missing authority. Discover actual supported capabilities under [the capability requirements](references/capabilities.md); do not invent APIs, guaranteed continuation, cancellation, or timing. Report denied operations precisely without rerouting the denial through another transport. Use Claude's native `Agent` tool for any separately authorized subagents; it cannot satisfy the standalone worker requirement.
+For shared supervision, omitted options reuse saved values or the defaults on
+first setup. Validate overrides before changing the schedule.
 
-## Audit freshness
+- `interval=60`: Positive whole minutes between check-ins, a multiple of 60.
+  Cloud scheduled tasks reject cadences more frequent than hourly, so the
+  15-minute Codex cadence is unavailable.
+- `projects=auto`: Discover eligible projects. Supply an ordered list of Linear
+  project or Claude chat links to supervise only those projects. Set `projects=auto`
+  explicitly to clear a saved list.
 
-1. Before activating or resuming a heartbeat, creating a worker, or dispatching work, establish readiness for the affected work through [project-audit](../project-audit/SKILL.md). Reuse a completed assessment less than one hour old only when its coverage applies and current evidence still supports it; a cached project verdict alone does not authorize activation or dispatch. On each supervisor invocation, run audit if none is available, the last completed check is at least one hour old, or a consequential change invalidates it sooner. The heartbeat remains `/project-supervise`; audit needs no separate schedule or prompt parameters.
-2. Check current Linear and relevant PR changes against the previous assessment; no new human message does not prove nothing changed. Subsequent audits should groom progress and assess relevant deltas, carrying forward still-supported conclusions rather than rereading the whole project. Keep completed time, verdict, and coverage in chat history/native records. Failed or incomplete checks do not refresh the timestamp or authorize activation or dispatch.
-3. Hold work whose readiness is blocked or unverified and raise the precise gap; clearly audited independent ready work may continue. Optional improvements do not block execution. Let useful, still-supported active work continue during a refresh, including a failed refresh; neither age nor refresh failure alone interrupts it. A verified blocking gap requires steering or stopping affected work through supported controls. Audit age alone cannot resume paused or stopped supervision.
-4. Activate only when the audit and current evidence establish concrete eligible implementation, useful active implementation, relevant active queue processing, or a verified time-resolvable prerequisite worth monitoring under the pause policy below. A structurally Ready project with only human decisions or evaluation work does not qualify for this implementation-only workflow. If nothing qualifies, report the precise next action and resume trigger, leave the heartbeat absent or pause/verify an existing one, and create no worker. A project readiness gap need not prevent activation for clearly audited independent ready work.
+## Flow
 
-## Set up or resume
+1. **Resolve Scope.** Immediately hold affected shared dispatch on stop or pause.
+   Use the verified native owner binding to relay the exact user control when
+   authorized, even during a Linear outage. Verify application and settlement for
+   stops, and report failed delivery or unknown work. Keep the stated scope held
+   until authorized resumption. Do this before routine discovery or audits.
+   In the shared supervisor chat or a heartbeat run, resolve effective parameters through
+   [Shared Heartbeat](#shared-heartbeat) and check the active window before selecting
+   projects. Use the ordered
+   list or, in discovery mode, find active Linear projects with verified contract
+   audit evidence and match them to existing chats by Linear links and recorded
+   ownership. A heartbeat run that cannot read chat records reports ownership as
+   unverified. Keep known projects in scope until completion and settlement are
+   verified or the user removes them. If one drops out of discovery, look it up by
+   its verified identity and check any completion claim. Project chats have no heartbeat.
+   For explicit execution in an owning project chat or a verified handoff to it,
+   follow [Project Chat Execution](references/project-chat.md).
+2. **Verify Readiness.** Apply stops and pauses first. Verify contract, readiness,
+   ownership and standing execution authority before starting or resuming work.
+3. **Keep Pushing Toward Completion.** Inspect compact native status and targeted
+   evidence. Apply [Is the Project Done?](#is-the-project-done) to apparent
+   completion. Otherwise verify and advance the next meaningful approved step,
+   or establish why no work can proceed.
+4. **Pause and Report.** Check whether to pause the shared heartbeat, then report.
 
-1. Read enough current context to identify this chat's stable ID/title, project/repository, approved contract, relevant tickets, existing PRs, and actual active work. Use recent chat history and evidence deltas on later cycles; use the incremental audit freshness check above, not a repeated whole-project investigation or historical recovery gate. If a chat is gone, recover work from Linear/GitHub and select a pair using current native status without rewriting the plan. Unknown current execution must be resolved before overlapping dispatch.
-2. Only after the activation conditions and capability requirements above are met, create or reuse this supervisor's supported recurring schedule, called a heartbeat in this protocol, nominally every 15 minutes. Verify it invokes this same persistent supervisor chat, the entire prompt is exactly `/project-supervise`, and its state is active when execution is authorized; the worker gets no automation. Inspect actual tool schemas and returned records rather than sending Codex-specific fields such as `kind=heartbeat` to a different interface. Keep heartbeat identity/state in supported scheduler records and this chat history. Preserve successful partial setup, and inspect uncertain creation results before retrying. If an old project heartbeat is already known, pause it through supported controls as housekeeping; exhaustive historical discovery is unnecessary. A stale old scheduled invocation must not reclaim ownership or reactivate itself. A timer confined to the current running session does not establish future delivery or persistence after that session ends.
-3. Use the exact worker title `WORKER: <current supervisor title>`. Reuse an accessible exact-name same-project or compatible unbound worker; when several eligible exact-name chats exist, choose the one with the most recent activity, even if a different worker was previously recorded. Create one only if none is eligible and implementation is ready to dispatch. Monitoring a prerequisite or queue alone needs no worker. Skip busy, unrelated, foreign-owned, and wrong-name candidates. Do not rename near-matches or ask adoption permission for routine reuse. A worker already doing this project's useful batch continues without duplicate dispatch or a reset deadline. A title change applies to selection for the next batch.
-4. Require a dedicated Git worktree for worker repository work; never use the base/shared checkout. Verify the intended repository and remote using Git or the connected session service's actual repository inventory. For a new worker, create or select an isolated worktree through supported repository controls or ordinary Git, and use the verified standalone-session interface to open the worker in that exact worktree. Follow repository branch/base rules, omit starting-state overrides unless explicitly requested, and preserve model settings. For reuse, verify the worker's current repository and isolated worktree before dispatch. A compatible worker in a shared checkout must move only through a verified supported session handoff that preserves its work; inspect completion and verify the resulting repository/worktree before repository work continues. Record the returned destination chat ID and worktree path as the current pairing; do not assume the chat ID stays the same. Do not replace an existing worker or duplicate its active batch to obtain isolation. If isolation or handoff cannot be verified, hold affected repository work and report the exact missing capability and required manual handoff; moving a chat does not authorize restarting explicitly stopped work.
-5. Read [the worker protocol](references/worker.md) when assigning work, and include its path with an instruction for the worker to follow it for this assignment, replacing obsolete batch instructions. Give it the project/contract and ticket links, relevant constraints and approvals, verified repository/worktree and ownership, ordered shortlist, and an absolute start/deadline with timezone: normally 50 minutes including cleanup/reporting. Include corrections or temporary limits only when relevant. Do not give it a supervisor identity or ask it to send reports back.
-6. Keep pair IDs, shortlist, deadline, blocked count, and pause/stop reason in chat history or supported session/scheduler metadata. No separate Linear coordination checkpoint is required; readiness follows the audit freshness rule above. A sufficient human answer in this supervisor chat permits automatic resume of a blocker-paused heartbeat once the activation and capability conditions above are met; reset its count, verify the resumed state, and continue. An explicit stop requires later human resume/invocation; an unrelated answer or scheduled tick cannot override it. Run the first supervisor cycle immediately after setup; do not wait for the heartbeat. Without the required controls, report the manual re-invocation or handoff needed and make no continuation promise.
+### Shared Heartbeat
 
-## Each supervisor invocation
+Resolve each setting from current overrides, then the verified saved heartbeat,
+then defaults on first setup. A direct user invocation in the verified shared
+supervisor chat creates its single heartbeat or reuses it by ID through the
+`schedule` skill's supported controls. Hold setup and affected shared dispatch if
+ownership is ambiguous or a competing schedule can still dispatch. Report the
+competing schedule and reconcile existing work without interruption.
+Preserve explicit pauses unless the user directs resumption. Save only the current
+skill invocation and effective parameters in the prompt. Attach only the
+connectors and repositories the runs need, including this configuration
+repository so the skill loads. Verify the returned task, cron, connectors,
+repositories and on/off state. A run treats its own prompt as the saved settings and
+verifies them before dispatch. Only the [pause rules](#pause-and-report) can change it on a run.
 
-1. **Assess progress and audit freshness.** Apply the freshness rule above, then inspect current worker status/recent output and enough ticket/PR evidence to assess useful progress, ticket acceptance, and project-contract alignment. Distinguish making progress, stalled, off track, idle, blocked, and unknown. Outside a due audit, keep this a lightweight progress/alignment read, not formal PR review, repeated testing, or a broad investigation. A missing report or unexplained early end needs diagnosis from current evidence before dependent dispatch.
-2. **Select or refresh work when needed.** In this chat, build an ordered shortlist of the next N tickets (default five), respecting existing priority, dependencies, plan phases, and ownership. Give materially more work than expected batch capacity when available. The worker takes the first ready item and continues one at a time. Skip blocked paths for independent ready work; refresh on exhaustion or material change, not ceremonially every tick. Do not invent tickets/work to fill time or treat one blocked path as proof that all authoring is blocked.
-3. **Act on evidence.** Let useful active work continue without repeated nudges. For idle work, dispatch the next meaningful batch once prior owned work is settled and the audit supports readiness of the selected work. For implementation drift within approved scope, steer the worker to fix it while the PR is a draft through supported authorized messaging, and later check actual correction evidence; after ready, report remaining drift here for the queue or human; an active batch retains its deadline. Escalate missing decisions, scope gaps, and permissions here with the smallest needed input while unaffected authoring continues. Do not amend the project/tickets to fit the implementation.
-4. **Handle waits and scope completion.** All PRs authored is not full project delivery or acceptance. State queue, prerequisite, deployment, and acceptance waits accurately and apply the pause policy below. No currently eligible implementation does not mean authoring is finished: report remaining blocked implementation and its exact unblock. Only report authoring scope complete when its implementation obligations are satisfied; then pause once no relevant active queue processing remains, distinguishing project deployment/acceptance work. Do not perform those actions to claim project completion.
-5. **Always report here.** Every manual or scheduled invocation must leave a useful final reply covering both worker performance and project progress, including unchanged/no-action, blocked, stopped, and unverifiable runs. Use concise prose or bullets such as:
-   - **Project:** actual outcomes/links, adherence to the approved ticket/plan, and meaningful remaining work or waits.
-   - **Worker:** active/idle/blocked/unknown and whether it is making useful progress, stalled, or off track, with supporting evidence, checks, and limits.
-   - **This interval:** dispatch, correction, unblock, or no action with the reason.
-   - **Next / needs you:** next step, precise blocker/escalation, and smallest human decision if needed.
-   Include the latest audit verdict/time, pairing, deadline, heartbeat state, and blocked count when needed for recovery/control; an unchanged incremental audit needs only a brief result here. Do not repeat an unchanged question or call a finished batch a finished project. Report unknown checks/settlement honestly; host interruption may prevent output and must be surfaced next cycle.
+Run scheduled supervision Monday through Friday, from 6 a.m. inclusive to
+10 p.m. exclusive in `America/Chicago`. Encode this window in the cron with a
+`CRON_TZ=America/Chicago` prefix and an off-hour minute, such as
+`CRON_TZ=America/Chicago 7 6-21 * * 1-5` for the hourly default, because
+exact-hour runs can start late. On every run, check local time before discovery
+and again before dispatch or notification. Outside the window, skip routine
+supervision and end with a one-line quiet outcome. Leave the heartbeat enabled so
+the next in-window run can resume. Preserve existing work, explicit pauses and
+stops. Direct user instructions still apply.
 
-## Pause and stop
+Reuse direct human authorization for scoped coordination and decision relays to
+verified owning chats. If cross-chat authority or reachability cannot be
+verified for a target, report the exact relay or nudge for the user or the shared
+supervisor chat to deliver, and continue independent authorized work.
 
-1. When neither independent authoring nor a verified time-resolvable wait remains, surface the precise human action or prerequisite needed and pause/verify the heartbeat immediately. A backlog item that someone could eventually build is not a time-resolvable wait.
-2. A time-resolvable wait requires evidence of an identified active authorized owner/process or a concrete pending event that can unblock relevant implementation or queue work without a new planning or prioritization decision. An assignee or Todo status alone is insufficient; if progress is unknown, report it and hold activation. For a verified wait, initial discovery sets count zero. Each subsequent actual scheduled check of the unchanged blocker increments once; pause/verify on the fourth. Manual checks and missed ticks do not increment. Reset on real progress, resolution, or human resume; repeated checks or rewording are not progress. Retain the count/reason in chat history/native state, and report the state and resume trigger when relevant.
-3. Explicit stop ceases dispatch immediately. Use actual supported authorized controls to pause the heartbeat and stop the worker/owned execution; inspect the results. Linear availability is never a stop gate. A heartbeat pause or elapsed deadline does not prove execution settled. Report remaining running/unknown work, and never dispatch overlapping work or claim settlement without evidence. Do not delete automations or archive chats as cleanup.
-4. A stale scheduled invocation cannot resume paused/stopped work or reselect itself. For unchanged completed authoring scope, report its outcome without creating another worker or heartbeat.
+### Verify Readiness
 
-For an explicitly requested isolated pilot, read [the pilot cases](references/pilot.md). Static validation establishes no live continuation or delivery guarantee.
+Use [project-audit](../project-audit/SKILL.md) in read-only scope for separate contract
+sufficiency and execution readiness verdicts. Reuse verified evidence and refresh
+affected coverage on material changes or uncertainty. Verify the
+[implementation ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
+before dispatch: tickets are M or smaller with verified estimates, clear scope,
+prerequisites and validation. Hold affected work and continue independent approved
+work. Scoped preparation grants no implementation or plan change. Discovery or a
+ready verdict alone grants no execution authority.
+
+### Is the Project Done?
+
+Run this check before declaring completion, recommending or applying closure,
+or requesting final acceptance. The owning project chat assembles evidence. The
+shared supervisor checks primary sources before endorsing the result.
+
+1. Read the current approved Linear contract, including goals, exit criteria,
+   decisions, all milestones, and the complete paginated ticket inventory.
+   For an explicitly supervised workstream without a Linear project, use its
+   approved scope and tracked work. Missing coverage leaves completion unverified.
+2. Map each criterion and milestone to evidence. Reconcile every ticket's
+   disposition. Verify required acceptance criteria, including for tickets marked
+   Done, canceled or duplicate. Unfinished required work blocks completion.
+   Nonblocking deferrals or exclusions need evidence and authority. Verify
+   required deployment, operational proof, and non-author challenge of the
+   combined result. An unresolved material finding blocks completion. A finished
+   batch, passed review, or closed milestone alone is insufficient.
+3. Report the verdict and evidence. If a required criterion or disposition is
+   missing, keep the project open and advance the next approved step. Request
+   final acceptance only when the other requirements are satisfied. If required,
+   verify and cite the designated human’s acceptance in the owning chat before
+   declaring Done. Closure and other Linear writes require separate authority.
+
+### Keep Pushing Toward Completion
+
+- Before reporting an unfinished project, verify the next useful step. If it is
+  ready, authorized and idle, have the owning chat start it and confirm pickup.
+  If the critical path is blocked, test a plausible in-scope alternative or find
+  independent approved work. Say that work cannot advance only after bounded
+  recovery leaves no useful path. Name the evidence, attempts, owner and resume condition.
+  An expected wait needs a verified event and next check. Ask the user only
+  for a specific action or decision that changes what can proceed.
+- At a milestone boundary, verify its exit criteria and identify the next
+  milestone, if any, in the same turn. Continue ready work already authorized. If entry
+  needs approval, hold that milestone, report the approval needed, and keep
+  independent approved work moving.
+- Leave useful execution and expected waits alone. When an idle or stalled project
+  can advance, send its verified owning chat one scoped nudge to select and start
+  eligible work. Ask it to check independent work during a critical-path wait.
+  Verify pickup or queuing before retrying and follow the next milestone. Silence
+  proves neither a stall nor completion. Wake a yielded owner when a verified event,
+  pending result, due check, deadline or cleanup can advance. When paused, limit
+  the handoff to authorized monitoring or settlement. Deduplicate by event and
+  owner state. A heartbeat run that cannot reach the owner reports the nudge as
+  the owner's next action instead. The project chat owns workers and the
+  [off-hours queue handoff](references/project-chat.md#keep-pushing-toward-completion).
+- Verify direct human authorization and destination before cross-chat sends. Hold
+  affected dispatch if ownership or scope is uncertain. Preserve active assignments
+  and open decisions during transitions. Identify the originating shared chat and
+  retrievable human authorization in every relay. Detach ends only this turn and
+  preserves execution. Stale runs cannot resume paused or stopped work.
+- Bind each request to its project, evidence and report. For a numbered reply, use
+  the report being answered and verify the request still applies. Accept a plain
+  “approved” only when it clearly identifies one current approval. Reconcile answers
+  from the shared supervisor chat, a continued heartbeat run, or a project chat.
+  Relay the exact decision, source and limits to the verified owner and confirm
+  delivery. Ambiguous or superseded approvals hold affected action.
+
+### Pause and Report
+
+Pause the single shared heartbeat by turning its scheduled task off through the
+`schedule` skill's supported controls when:
+
+- **Done.** Completion is verified across the supervised set, and remaining
+  execution or monitoring is settled or has a verified handoff. Empty discovery
+  alone does not establish completion.
+- **Blocked.** No supervised work can advance after bounded recovery for more than
+  one continuous hour. Start the clock at the first report establishing that
+  condition across the set. Keep each actionable human request's own one-hour
+  window. Repeated reports do not reset these clocks. Useful work, credible
+  pending events, running or unknown execution, and incomplete scope verification
+  prevent a blocked pause. Reset the shared clock when useful work can advance.
+  Each run is a fresh session: recover the clock from readable prior-run records or
+  timestamped evidence. If it cannot be verified, do not pause for Blocked.
+
+Verify the heartbeat is off. In the final report, state why, what remains,
+and how to resume. If the run cannot reach the schedule controls, or the control
+fails, report **Pause due** with the reason and the exact action for the user or
+the shared supervisor chat. A human answer that unblocks ready work can resume a
+blocker-paused heartbeat. Otherwise, require direct human resumption. The weekday
+window and stale runs cannot lift a pause.
+
+End every in-window heartbeat run with a concise, self-contained shared report,
+even unchanged. The run's chat and the task's run history are the delivery; no
+push notification is available. Use exactly two unnumbered Markdown headings:
+
+- **Status.** One numbered entry per project in priority order. Start each entry
+  with `<project name> · <progress>: ` and link the project name to the verified
+  project chat or Linear project. Use the live Linear progress percentage when
+  available. Otherwise calculate the percentage from verified completed milestones
+  or outcomes divided by their approved total and show the counts after the prefix.
+  If the total or completed count cannot be verified, use `Progress unknown` for
+  `<progress>`.
+  A percentage alone does not establish completion. State what advanced, the
+  next meaningful step, and any material impediment or expected wait. Name the
+  owner's recovery step when progress stalls. Keep pending asks and cleanup
+  visible across discovery gaps. Distinguish merged, deployed and verified work.
+  Add **Milestone completed** when verified, link the exit evidence, and say what
+  remains or what comes next. Verify project completion separately.
+- **Blockers.** Continue numbering. Give each outstanding human action its own
+  item labeled **Decision**, **Approval**, **Approval to continue**, or
+  **Other blocker**. Name who can
+  resolve it, the smallest action the user can take now, what that action
+  unblocks, and the evidence. Say when the user has no action. Include a useful
+  optional nudge or introduction only when it could materially help. Keep
+  expected waits and future approval gates in Status.
+  Use **Approval to continue** when the user can approve entry to the next
+  milestone now. Name the milestone, what it delivers, and the exact start
+  approval needed. Reuse existing
+  authorization. Include unchanged pending items and omit resolved items. Label
+  an amendment **PLAN CHANGE PROPOSAL** and state the change, reasoning, material
+  impact and exact approval. If none needs human action, write plain “No blockers.”
+
+Prepare blocker requests before reporting them in either supervision mode. Do
+the authorized work that can reduce the user's burden. Provide the most direct
+way to act: a ready-to-copy draft with the verified recipient and destination,
+short steps with direct links for a manual action, or a direct approval request
+with the exact action, scope and material consequences. For a genuine decision,
+recommend an option and explain the tradeoff. Omit suggested reply text for
+approvals and decisions. State what
+still needs checking if preparation is incomplete. Follow existing authorization
+and outbound confirmation requirements when acting on the request.
+
+## Rules
+
+- The user owns the plan. Follow [plan and state permissions](../project-audit/references/project-contract.md#plan-and-state-permissions),
+  the [supervised Linear write gate](../../CLAUDE.md#linear-writes-during-supervised-implementation)
+  and [project status policy](../../CLAUDE.md#project-status-updates). Verify authorized
+  writes and reconcile uncertain outcomes before retrying.
+- Follow [PR ownership](../../CLAUDE.md#pr-delivery-ownership-in-project-workflows).
+  Authors validate and ready PRs. The queue owns eligible PRs. Supervision grants
+  no deployment, production mutation, operational acceptance or extra write authority.
+- Use supported controls. On authorization denial, address the stated concern
+  through supported review with retrievable human authority before retrying.
+  Never bypass denial. Continue independent authorized work. Keep bindings,
+  decisions and control state in native records and durable work evidence in Linear.

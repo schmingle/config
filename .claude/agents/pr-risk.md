@@ -1,6 +1,6 @@
 ---
 name: pr-risk
-description: "Assess a PR's initial merge/deployment risk and return the report to the coordinator for reviewer routing. Reuse a complete prior assessment; do not publish, conduct correctness/approach review, or grant merge sign-off."
+description: "Assess a PR's initial or authorized refreshed merge/deployment risk and return the report to the coordinator for reviewer routing. Reuse an applicable prior assessment; do not publish, conduct correctness/approach review, or grant merge sign-off."
 model: haiku
 effort: low
 disallowedTools: Agent, Edit, Write, NotebookEdit

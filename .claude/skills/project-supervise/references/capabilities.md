@@ -1,23 +1,71 @@
-# Standalone supervision capabilities
+# Claude Mechanics
 
-Check these requirements when `/project-supervise` is explicitly invoked, using the tools and connector documentation actually exposed in that Claude session. This reference is not a tool implementation, permission grant, or instruction to execute a pilot. Do not infer desktop APIs from their names in the Codex counterpart, an installed CLI, or another chat's authentication.
+How this protocol maps onto Claude controls. This reference grants no authority
+and starts nothing. Confirm each control from the tools and records the current
+chat actually exposes; a tool name, installed CLI or another chat's
+authentication does not establish it. Report a missing control as a gap rather
+than inventing a replacement.
 
-## Required controls
+## Mapping
 
-1. **Linear and repository evidence.** Read the intended Linear workspace/account, contract, milestones, tickets, relationships, and relevant updates; inspect the intended repository and current PRs through available authorized interfaces. State coverage gaps. Use permitted minimal writes only under the [shared plan and state permissions](../../project-audit/references/project-contract.md#plan-and-state-permissions).
-2. **Independent session identity and inspection.** Identify this persistent supervisor session by stable ID and current title. List and read standalone worker sessions, including identity/title, repository/worktree, current activity, recent output, and settlement. A session must retain its own history and remain distinct from the supervisor's subagent lifecycle. Unknown active execution blocks overlapping dispatch.
-3. **Standalone creation and steering.** Open an independent worker session in a verified isolated Git worktree, supply an assignment, and send authorized follow-ups to the existing worker without creating another batch or resetting its deadline. Inspect uncertain creation/dispatch outcomes before retrying. Reuse must preserve current model settings and active work. Do not assume Codex `create_thread`, `read_thread`, or `send_message_to_thread` exist in Claude.
-4. **Recurring supervisor invocation.** Create or reuse a schedule that demonstrably invokes this same persistent supervisor with exactly `/project-supervise`, nominally every 15 minutes; inspect its binding, active/paused state, and identity, and support pausing/resuming it. Verify lifetime and host requirements. A reminder to the human, a scheduled new unrelated chat, or an in-process timer that cannot survive the needed session lifetime does not meet this contract. Do not assume Codex automation fields, APIs, or automatic recovery exist.
-5. **Stop and settlement.** Pause the schedule and stop the worker's owned execution through supported authorized controls without depending on Linear availability. Inspect actual worker, agent, command, and pending-write states. Pausing a timer, issuing a stop request, or reaching a deadline does not prove settlement. Report running or unknown work accurately.
-6. **Handoff when needed.** For a compatible existing worker in a shared checkout, move its session and work to an isolated worktree only through verified supported controls. Inspect completion and the returned destination identity/path. If no safe handoff exists, hold repository work and ask for the specific manual move; do not create a duplicate worker to bypass it. Do not assume Codex `handoff_thread` or `get_handoff_status` exist.
+- **Shared supervisor chat.** The interactive Claude chat where the user directly
+  invokes `/project-supervise` for shared supervision. It owns heartbeat setup and
+  control, receives direct user controls and answers, and can reach local project
+  chats only through session messaging tools it exposes, such as `ListAgents` and
+  `SendMessage`.
+- **Heartbeat.** One cloud scheduled task created or updated through the
+  `schedule` skill (`/schedule`; the `RemoteTrigger` tool where exposed). Its prompt
+  is the skill invocation with effective parameters. Every run starts a new cloud
+  session that clones the attached repositories and uses the attached connectors.
+  A run has no local filesystem, worktree or local chat access, cannot dispatch
+  local workers, and can read Linear and GitHub only through attached connectors,
+  clones or authenticated CLIs. Pause and resume turn the task off and on; verify
+  with the task's returned state and next run time.
+- **Project chat.** A local interactive Claude chat working in its project's
+  verified repository. It has no schedule.
+- **Workers.** Subagents launched by the project chat with the `Agent` tool:
+  `coding-low`, `coding-medium` or `coding-high` for source and test changes,
+  `delegate-*` tiers for noncoding analysis and mechanical work, and PR specialists
+  only within queue ownership. Start them fresh, not forked. Follow up with
+  `SendMessage` to the returned agent ID; background subagents notify the project
+  chat on completion. A subagent is not a separate durable chat: it lives within
+  the project chat's session.
+- **Worktrees.** Give each writing worker its own checkout with the `Agent` tool's
+  `isolation: "worktree"`, or a verified `git worktree add` checkout reported as
+  unmanaged. `EnterWorktree` and `ExitWorktree` move the project chat itself and
+  change its working directory; do not use them to isolate workers.
+- **Off-hours queue.** Run the repository's saved, user-approved queue scheduled
+  task now through the `schedule` skill. That starts a separate cloud session
+  with its own clone. Check its recent runs for an active one first.
 
-Use connected session/scheduler controls only when their actual schemas and returned evidence establish the required behavior and authority. An available tool name alone is insufficient. Native Claude `Agent` creates subagents and is the interface for separately authorized subagent delegation; it is not a standalone-worker or cross-session-control API. Launching nested CLI processes or repurposing subagents does not silently replace missing session/scheduler controls.
+## Gaps
 
-## Capability gap handling
+1. **Cadence.** Cloud scheduled tasks reject cron cadences more frequent than
+   hourly, so the Codex 15-minute heartbeat becomes hourly at best. A session-bound
+   `/loop` stops with its session and does not replace the heartbeat.
+2. **Continuity.** Each run is a fresh session with no shared chat history.
+   Saved settings come from the prompt; clocks and pending asks come from readable
+   prior-run records or timestamped Linear and GitHub evidence, or stay unverified.
+3. **Self-control.** A run can pause its task, read prior runs, or check other
+   chats only when its session exposes and authorizes those controls. Otherwise it
+   reports **Pause due** or the needed action for the user or shared supervisor chat.
+4. **Reaching local chats.** A cloud run can't reach local project chats unless a
+   verified messaging path exists. Nudges and relays then become reported owner
+   actions, delivered by the user or the shared supervisor chat.
+5. **Notification.** Reports stay in the run's chat and the task's run history.
+   No push notification is documented. Do not substitute Slack, email or Linear
+   posts, which keep their own authorization and confirmation gates.
+6. **Worker lifetime and messaging.** Subagents end with the project chat's
+   session and may be unable to message the project chat before their turn ends.
+   A worker escalation may therefore arrive only in its result; the project chat
+   answers through `SendMessage` to resume it. Use no roster entry that has no
+   Claude wrapper, such as the Codex `operations` role; choose the nearest listed
+   agent whose description fits, or report the gap.
+7. **Denials and partial setup.** Report a denial separately from a missing
+   capability, and never route around it through another transport, shell cron,
+   launchd, global permission change or runtime registry. After partial setup,
+   keep known task and agent IDs, use the controls that still work, and report what
+   is active, off, running or unknown.
 
-1. **Before activation or dispatch:** when a required control is absent or unverified, leave the affected heartbeat and worker dispatch inactive. Complete a safe current audit/status assessment within available access and report the exact unsupported operation, why it blocks this workflow, and any existing work whose execution is unknown. Do not create a worker simply to test the integration.
-2. **Concrete fallback:** ask the human to connect a service that supplies the missing standalone-session/scheduler controls, or manually perform the named action and return verifiable identity/state evidence. While unavailable, the human may re-invoke this chat for another bounded audit/status check; that is manual monitoring, not active recurring supervision. A one-off implementation task or subagent workflow requires an explicit choice of that changed execution model and its own scope; do not start it automatically.
-3. **Partial setup or lost controls:** retain successful session/scheduler records, inspect uncertain outcomes, and use any still-supported stop/pause controls when required. Report exactly what is active, paused, running, or unknown and what the human must stop or verify manually. Do not claim a heartbeat is paused or execution settled without evidence; do not dispatch overlapping work.
-4. **Authorization and tool denials:** describe the actual denial separately from an unavailable capability. Do not switch transports to bypass it, create shell cron/launchd jobs, install services, change global permissions, write runtime registries, or send external messages as a workaround. Preserve explicit stop and outbound confirmation gates.
-
-Static checks of these files establish links and protocol consistency only. They do not prove that any current Claude environment supplies standalone sessions, cross-session messaging, recurring delivery, or cancellation.
+Static review of these files does not prove live scheduling, continuation,
+cancellation or delivery.

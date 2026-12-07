@@ -1,6 +1,6 @@
 ---
 name: pr-resolve
-description: "Use for PR conflicts, diagnosed CI code fixes, or verified prerequisite ancestry/base reconciliation. Use pr-update for review findings and a reviewer for independent sign-off."
+description: "Use for PR conflicts, diagnosed CI code fixes, private mechanical nits, or verified prerequisite ancestry/base reconciliation. Use pr-update for review findings and a reviewer for independent sign-off."
 model: haiku
 effort: low
 disallowedTools: Agent, Edit, Write, NotebookEdit

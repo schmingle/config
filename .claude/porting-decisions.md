@@ -11,7 +11,26 @@ public repository. Use a short approval reference rather than copying chat conte
 
 ## Active decisions
 
-None recorded yet.
+### Claude wrappers for coding roles
+- Rule: Provide Claude orchestration wrappers for `coding-low`, `coding-medium`, and `coding-high` that forward assignments unchanged to the canonical Codex roles through the shared launcher, using `--sandbox workspace-write` with owned paths for assigned source edits.
+- Scope: `.claude/agents/coding-{low,medium,high}.md`; Claude wrapper notes in `scripts/agent-launch.md`.
+- Rationale: Claude generic delegates now forward to noncoding Codex roles, so Claude coordinators need a coding route; the launcher already supports these roles.
+- Approved: 2026-12-07, User approval in Claude porting session, 2026-12-07
+- Revisit: Until superseded
+
+### Supervisor heartbeat as a Claude cloud scheduled task
+- Rule: Claude project-supervise runs the shared supervisor heartbeat as a Claude cloud scheduled task (`/schedule`) instead of Codex automations.
+- Scope: `.claude/skills/project-supervise`
+- Rationale: Codex automations are unavailable in Claude; cloud scheduled tasks are the closest native recurring mechanism. Cloud tasks lack local filesystem access, so the heartbeat must rely on remotely reachable records and services.
+- Approved: 2026-12-07, User approval in Claude porting session, 2026-12-07
+- Revisit: Until superseded
+
+### Worktree cleanup adapted to Claude worktrees
+- Rule: Port `worktree-cleanup` adapted to Claude-managed worktrees, invocable only explicitly by the user.
+- Scope: `.claude/skills/worktree-cleanup`
+- Rationale: Claude creates and tracks worktrees differently from Codex, and cleanup is destructive enough to require explicit invocation.
+- Approved: 2026-12-07, User approval in Claude porting session, 2026-12-07
+- Revisit: Until superseded
 
 ## Entry template
 

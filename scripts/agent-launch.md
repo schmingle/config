@@ -53,10 +53,11 @@ network research by generic delegates.
   only. They reject writable filesystem requests and permit no external writes.
   `pr-risk` requires live evidence and can request approval for scoped network
   reads.
-- `coding-low`, `coding-medium`, and `coding-high` are Codex-only implementation
+- `coding-low`, `coding-medium`, and `coding-high` are Codex-executed implementation
   roles following the [shared coding contract](../.codex/agents/coding.md). They
   support assigned source edits under the same capability ceilings as generic
-  delegates and have no Claude wrappers.
+  delegates. Their Claude wrappers forward to the canonical Codex role and select
+  `--sandbox workspace-write` with owned paths for assigned edits.
 - `pr-review-approach` and `pr-review-approach-high` are Codex-only, read-only analysis roles with no external
   writes or further delegation. Its normal queue entrypoint is a native child of a
   primary reviewer, not a Claude wrapper.
