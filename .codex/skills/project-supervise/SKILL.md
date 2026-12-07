@@ -122,7 +122,8 @@ For each idle owning chat in active scope:
    [project concurrency limit](references/project-chat.md#keep-pushing-toward-completion).
    Expect at least two assignments when two approved tasks can run together and
    verified capacity permits. Ask what can proceed in parallel while a dependency
-   waits, including safely stacked PRs under the project chat rules. Verify actual
+   waits. The project owner decides whether and how to stack new PRs under the
+   project chat rules. Ask for the dependency evidence when needed. Verify actual
    work started. Prompt delivery, queuing, and a promise to start are insufficient.
    If capacity remains, ask for the next bounded set of approved candidates beyond
    held items. Repeat while useful. If the owner goes idle again, repeat the

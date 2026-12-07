@@ -89,11 +89,13 @@ approval requested; continue independent work.
   pending changes and runtime resources. Barrels, generated metadata, mocks and
   fixtures need one owner or serialized edits. Separate worktrees alone do not prove
   independence. Hold only collisions.
-- Identify which step needs prerequisite source, merge, or deployment. If authoring
-  needs the source and the dependency can be represented safely, stack the child on
-  the verified parent using actual branch ancestry and the matching GitHub base.
-  Authors can open review-ready children while the parent is open. The queue owns
-  review timing, revalidation and merge. Follow the shared [stacking rules](../../../AGENTS.md#pr-independence-and-dependency-stacking).
+- The owning project chat decides whether to stack new PRs and directs the assigned
+  authors. Identify the concrete dependency and whether it requires source, merge,
+  or deployment. Apply the shared [stacking rules](../../../AGENTS.md#pr-independence-and-dependency-stacking).
+  When those rules justify a new stack, the owner can direct the assigned authors
+  to start it without separate approval. Use verified branch ancestry and the
+  matching GitHub base. Authors can open review-ready children while the parent
+  is open. The queue owns review timing, revalidation and merge.
   Keep independent work in separate PRs. Give overlapping edits one owner or
   sequence them. Dispatch approved implementation, preparation, or validation
   while another task waits. For each held step, record the blocker, its owner and
