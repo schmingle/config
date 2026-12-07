@@ -66,6 +66,10 @@ files, email, and Slack.
 Reuse approval already given for the exact proposed changes. Existing email and
 Slack send/post confirmation requirements still apply.
 
+## Secrets and configuration variables
+
+Never add a secret or configuration variable without my explicit approval for that exact addition. If it appears in an approved plan, stop and verify with me before proceeding.
+
 ## Private customization
 
 At the start of each task, read `~/.codex/AGENTS-PRIVATE.md` if present and apply its relevant preferences, account map, and local context. This local, untracked file is the canonical location for identifying details and personal customization; the reusable defaults here also work without it. Never copy private settings into tracked files or public artifacts.
