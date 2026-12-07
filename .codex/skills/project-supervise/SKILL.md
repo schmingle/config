@@ -105,23 +105,38 @@ shared supervisor checks primary sources before endorsing the result.
 
 ### Keep Pushing Toward Completion
 
-- Before reporting an unfinished project, verify the next useful step. If it is
-  ready, authorized and idle, have the owning chat start it and confirm pickup.
-  If the critical path is blocked, test a plausible in-scope alternative or find
-  independent approved work. Say that work cannot advance only after bounded
-  recovery leaves no useful path. Name the evidence, attempts, owner and resume condition.
-  An expected wait needs a verified event and next check. Ask the user only
-  for a specific action or decision that changes what can proceed.
+For each idle owning chat in active scope:
+
+1. Ask, “Are you done with the current block of work?” Wait for the owner’s
+   answer.
+2. If the owner says yes, challenge it to prove completion against every exit
+   criterion, including deployment and live verification where required. Wait
+   for the evidence and verify it. Apply [Is the Project Done?](#is-the-project-done)
+   before endorsing project completion. Treat any gap as unfinished work and send
+   the owner back to close it.
+3. If the owner says no or completion is unproven, ask for the next five concrete
+   tasks in priority order, or all remaining tasks if fewer than five. Ask which
+   can start now and, for each blocked task, what it is waiting for and whether
+   the user can unblock it. Wait for the owner’s list before assigning work.
+4. Tell the owner to start every ready, approved task, respecting dependencies,
+   execution gates and worker limits. Verify actual work started. Prompt delivery,
+   queuing, and a promise to start are insufficient. If the owner goes idle
+   again, repeat the challenge. If nothing can start, test a plausible in-scope
+   alternative or look for independent approved work. After bounded recovery,
+   report the evidence, attempts, owner, exact blocker, verified resume event
+   and next check. Give the smallest action the user can take, if any.
+
+Use bounded native waits for each owner’s reply and execution evidence. If a
+reply is still pending, retain the open handoff and follow it at the next check.
+
 - At a milestone boundary, verify its exit criteria and identify the next
   milestone, if any, in the same turn. Continue ready work already authorized. If entry
   needs approval, hold that milestone, report the approval needed, and keep
   independent approved work moving.
-- Leave useful execution and expected waits alone. When an idle or stalled project
-  can advance, send its verified owning chat one scoped nudge to select and start
-  eligible work. Ask it to check independent work during a critical-path wait.
-  Verify pickup or queuing before retrying and follow the next milestone. Silence
-  proves neither a stall nor completion. Wake a yielded owner when a verified event,
-  pending result, due check, deadline or cleanup can advance. When paused, limit
+- Leave useful execution and verified waits alone until their next check or a
+  material change. Silence proves neither a stall nor completion. Wake a yielded
+  owner when a verified event, pending result, due check, deadline or cleanup can
+  advance. When paused, limit
   the handoff to authorized monitoring or settlement. Deduplicate by event and
   owner state. The project chat owns workers and the
   [off-hours queue handoff](references/project-chat.md#keep-pushing-toward-completion).
