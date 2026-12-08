@@ -1,6 +1,6 @@
 ---
 name: pr-merge-queue
-description: Coordinate bounded repairs, independent reviews, and safe merges of the authenticated user's open PRs after explicit invocation. Configuration work does not run the queue.
+description: Coordinate bounded reviews, repairs and merges for the user's PRs, and submit explicitly authorized requested reviews. Configuration work does not run the queue.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Automate the PR pipeline to deliver high-quality code to `main` reliably, quickl
 
 ## Parameters
 
-- `count=0`: nonnegative integer merge limit. Zero authorizes repairs, finding dispositions, risk assessments, and published COMMENT reviews, but no merge or trial merge. Within a valid user-authorized invocation, a positive value also permits eligible squash merges up to that limit.
+- `count=0`: nonnegative integer merge limit. Zero authorizes repairs, finding dispositions, risk assessments, and published COMMENT reviews, but no merge or trial merge. Within a valid user-authorized invocation, a positive value also permits eligible squash merges up to that limit. Requested reviews require separate publication authority and do not consume the merge count.
 - `timeout=50`: finite positive run limit, in minutes, including discovery and settlement.
 - `timeout_idle=10`: finite positive limit, in minutes, without meaningful progress across the queue.
 
@@ -34,8 +34,13 @@ Discover directly in this coordinator before loading specialists or deeper queue
 
 1. **Verify the Target.** In the tool-run shell, locate `gh`, check version/authentication, and verify account and host. Resolve the repository from an explicit PR URL or `OWNER/REPO`, then unambiguous chat/project context, then the invocation worktree's remote. Honor explicit targets; clarify unexplained fork/remote conflicts. Never infer the target from the skill's installation, unrelated history, or username. Use `gh repo view HOST/OWNER/REPO --json nameWithOwner,defaultBranchRef` to retain the canonical repository, host, and default-branch metadata. Do not change global host configuration.
 2. **List and Filter.** Run `gh pr list --repo HOST/OWNER/REPO --author @me --state open --limit 100 --json number,url,isDraft,labels,createdAt,baseRefName,headRefName`. If results reach the limit, increase it until fewer return, or paginate completely through `gh api --hostname HOST`. Exclude drafts and PRs outside the `main` path. Admit otherwise eligible PRs labeled `noautomerge` for review, risk assessment, CI work, and repairs under the existing ownership and approval rules. A direct base of `main` qualifies. For another base, verify each parent PR by repository, head branch, and actual ancestry until the chain reaches `main`. Use targeted lookups for missing parents, including verified squash-merged parents that need child reconciliation. Exclude production targets and hold ambiguous or unverified chains outside admission. Parent lookup supplies dependency evidence only. Order eligible candidates before enrichment or dispatch; defer checks, reviews, and discussion until admission.
-3. **Exit When Empty.** After complete successful discovery, report no open or eligible PRs, with distinct counts and exclusion reasons as applicable. Disclose unverified stack paths separately from verified exclusions. End without agent definitions, memory, agents, or writes.
+3. **Exit When Empty.** After successful discovery for both authorized paths, report no open or eligible PRs, with distinct counts and exclusion reasons as applicable. Disclose unverified stack paths separately from verified exclusions. End without agent definitions, memory, agents, or writes.
 4. **Admit Candidates.** Only if candidates remain, require a nonempty verified `DEFAULT_BRANCH`, with no assumed fallback, and read `~/.codex/agents/pr-{green,resolve,update,risk,review,review-high}.toml` once. A null default branch is acceptable only on the successful empty path.
+
+Before the empty exit, discover [requested reviews](#requested-reviews) when
+authorized, including when no authored PR qualifies. Keep them outside the
+authored-PR inventory and merge admission gates. Reconsider authorized requested
+work before waiting or settling for exhaustion.
 
 Use [GitHub stack metadata](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests-apis-and-webhooks)
 to verify native membership or confirm a PR can use the individual merge path.
@@ -133,6 +138,37 @@ Follow the canonical [risk guide](../../agents/pr-risk.md) and [review guide](..
 - **Reconcile Open Threads.** If an open finding is already addressed on the current PR, verify the evidence and check for later objections. Reuse a verified substantive reply that still applies, or post and verify one if missing. Resolve that thread and verify resolution. Keep unverified or disputed findings outstanding and continue working toward a supported resolution.
 - **Cover New Dispositions.** Independent review assesses dispositions using accepted prior coverage. Substantive dispositions outside the prior clean review require a formal COMMENT review afterward, even on an unchanged head/LGTM. Follow [Publish or Reuse](../../agents/pr-review.md#publish-or-reuse); no automatic review per thread or solely to change an effort footer. Missing evidence, intent, access, or approval remains a blocker.
 
+### Requested Reviews
+
+Use this path only within the PR or repository scope expressly authorized for
+publication by the user or saved automation prompt. In the verified repository,
+find open, non-draft PRs by other authors that directly request the authenticated
+user (search `user-review-requested:@me`; verify on the PR). Skip PRs already
+reviewed by that user and hold any pending review from that account. A new head
+or a renewed request does not trigger an automatic re-review.
+
+Use spare slots under the same cap and deadlines. Reuse risk routing, independent
+Correctness and Approach, validation, and the usual report. Authored-PR repair,
+finding disposition and merge eligibility gates do not govern admission here.
+Assess existing findings for applicability to the current head.
+
+Before publishing, recheck authorized scope, the direct request, reviewed
+head/base, and absence of pending or submitted reviews from the publishing account.
+The coordinator submits and verifies one native review bound to the reviewed head
+with the report in its body. Use these verdicts in place of the usual COMMENT rule:
+
+- Complete LGTM with no actionable findings: **Approve** (`APPROVE`).
+- Complete review with actionable code findings: **Request changes**
+  (`REQUEST_CHANGES`) with each finding inline. If relying on an existing finding,
+  link that thread from the relevant inline comment and state what you verified.
+
+Report incomplete or stale reviews without submitting. After an uncertain write,
+verify whether it landed before retrying.
+
+For these PRs, publish only the review. Leave repairs, finding resolution, labels,
+checks and merging with the author. Report verified review links and verdicts or
+publication blockers under **Work Completed**, outside the merge inventory.
+
 ### Merge and Reconcile Dependencies
 
 If auto-review denies authorization, stop that action and report the exact reason. Retry only with material new authorization evidence or explicit user reapproval, never merely reword the justification or switch execution paths. Skill eligibility does not override runtime approval.
@@ -199,7 +235,7 @@ Use this concise final format:
    Keep cells short. Use `Unknown` for unverified findings and `—` for verified absence. Put risk explanations outside the Risk cell. Link the verified authoring chat in the PR cell when an author recommendation is pending or the chat supplies context for a decision. Note `noautomerge` as a queue merge hold and any skipped, unreached, or base-reconciliation work in the PR cell and cross-reference intervention items. Name the native stack member and condition holding the stack, or the stack-wide limit or pending request. Merged and remaining counts must reconcile.
 
    Account for every unresolved finding before ending the run. Finish available fixes, refutations, replies, and resolutions within the run limits. If blocked or out of time, keep the finding outstanding and report its link, owner, blocker or limit, and next action. Recheck it on the next run while the PR remains eligible. List decisions requiring the user under Needs Your Intervention.
-5. **Work Completed:** meaningful repairs, dispositions, and reviews not already clear; avoid duplicate decision callouts.
+5. **Work Completed:** meaningful repairs, dispositions, and reviews not already clear. Include requested-review results and blockers. Avoid duplicate decision callouts.
 6. **Settlement:** owned-worker status, checkouts/unpublished work, and validation gaps. Usage requires reliable telemetry; historical reports describe run-time outcomes.
 
 If a delay materially affects the run, add a brief **What Slowed the Queue** note below the remaining-PR table. Name affected PRs, what held them up, and what advanced meanwhile. Include measured duration when available. Distinguish missed dispatch, the five-slot cap (including Approach reservations), unavailable native capacity, unmet prerequisites, and insufficient time.
