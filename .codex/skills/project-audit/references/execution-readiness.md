@@ -16,7 +16,7 @@ Browser use or sensitive access alone does not make a ticket human-assisted; ide
 
 ### Implementation ticket gate
 
-For scope entering supervised execution, map every required step to an approved
+For scope entering execution under an approved project plan, map every required step to an approved
 leaf with an owner, bounded outcome, dependencies, agreed approach constraints,
 and completion evidence. Parent tickets group outcomes and close against their
 required children and acceptance criteria. Move any executable parent work into
@@ -38,7 +38,7 @@ leaf, before executing it. Continue independent approved work.
 
 ### Project and executor checks
 
-1. **Contract and scope.** Trace actionable tickets to approved KRs, phases, and exits; expose uncovered obligations and work without an agreed purpose. Each ticket needs an intended outcome, bounded scope, and meaningful acceptance/validation. Apply the leaf ticket gate above for supervised scope.
+1. **Contract and scope.** Trace actionable tickets to approved KRs, phases, and exits; expose uncovered obligations and work without an agreed purpose. Each ticket needs an intended outcome, bounded scope, and meaningful acceptance/validation. Apply the leaf ticket gate above to approved project scope entering execution.
 2. **Evaluation proof.** Evaluation tickets define a result to establish and the checks, expected results, evidence, and prerequisites that establish it. Do not create a duplicate checklist of implementation work; implementation checks stay with their implementation ticket. Human acceptance remains with its designated person.
 3. **Human checkpoints.** For assisted work, identify the checkpoint, who supplies which decision/input/approval/authentication, when the agent stops and before what action, and what preparation can proceed independently. Human-only work names its owner and concrete action or judgment. Missing owners or unsettled current-phase decisions about intended outcomes, behavior, or scope are gaps, even when listed as human checkpoints; they are not implied agent discretion. A bounded decision task naming the person, question, and required result can itself be ready human work while dependent implementation remains gated.
 4. **Dependencies and access.** Check real prerequisite behavior, order, phase exits, needed tools/access, and approval boundaries from available facts, not ticket status alone. Distinguish missing evidence from a verified blocker. Do not test sensitive access or perform acceptance merely to label work ready.
