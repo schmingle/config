@@ -16,19 +16,21 @@ Browser use or sensitive access alone does not make a ticket human-assisted; ide
 
 ### Implementation ticket gate
 
-For scope entering execution under an approved project plan, map every required step to an approved
-leaf with an owner, bounded outcome, dependencies, agreed approach constraints,
-and completion evidence. Parent tickets group outcomes and close against their
-required children and acceptance criteria. Move any executable parent work into
+For scope entering execution under an approved project plan, map each required
+outcome to an approved leaf with an intended executor, bounded scope, dependencies,
+agreed approach constraints, and completion evidence. The Linear assignee may stay
+blank when the user directs execution. Identify the executor by role and confirm
+who owns the work at dispatch. Name a person in advance when their decision,
+access, or authority is required. Parent tickets group outcomes and close against
+their required children and acceptance criteria. Move executable parent work into
 a leaf through an approved plan change.
 
 - **PR leaf.** Exactly one coherent PR. Verify a saved estimate of **M or smaller**
   and the team's mapping when estimates are numeric. Keep routine implementation,
   tests, CI fixes and review feedback in the PR. The leaf can close on merge once
   its code-level criteria are met.
-- **Non-PR leaf.** One concrete action or decision with an owner and verifiable
-  result. Track separately required deployment, cutover or production verification
-  here. Preserve the action's existing authority and approval checkpoints.
+- **Non-PR leaf.** One concrete action or decision with a verifiable result. Track
+  separately required deployment, cutover or production verification here. Preserve the action's existing authority and approval checkpoints.
 
 Settle material scope, behavior and approach decisions before affected execution.
 Leave routine choices to the executor. Reuse existing tickets that cover the

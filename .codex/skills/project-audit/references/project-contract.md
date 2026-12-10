@@ -28,6 +28,23 @@ approval or explicit instruction, including an authorized supervisor relay.
 4. For explicitly requested project creation, create duplicate-checked tickets covered by approval of the concrete plan; do not request separate approval for each already approved record. Missing tickets for existing KRs, phases, or validation still require a proposed amendment and approval when their creation was not covered. Project-audit recommends these fixes instead of silently designing new work.
 5. For creation/reuse, reorganization, and grooming, preserve active/paused supervision and in-flight ownership. Approval is not proof of settlement. Do not cancel, move, split, or reassign active work behind its owner's back; resolve effects on the current batch through an already authorized supervisor/owner channel, or hold the affected proposal while safe independent work continues. These maintenance rules grant no new lifecycle or messaging authority.
 
+### Ticket tree check
+
+Before any project ticket creation or restructuring, check the exact proposed tree
+for the affected scope:
+
+- Show the resulting ticket hierarchy as a nested list. Link existing IDs and flag
+  additions, moves, closures, and milestone or dependency changes. State what
+  closes each leaf.
+- Check the tree against the approved outcome and the
+  [leaf ticket rule](execution-readiness.md#implementation-ticket-gate). Cover each
+  required outcome in the execution scope once, reusing existing tickets. Each leaf
+  must serve a required outcome. Parents only group work. Keep routine implementation
+  and validation with the PR.
+- Hold affected writes until gaps are resolved. Present the checked tree in the
+  **PLAN CHANGE PROPOSAL** when approval is needed. Reuse approval for the exact
+  change and seek approval for material revisions.
+
 ## Reliable Linear maintenance
 
 1. Verify the workspace/account and unique target; discover supported native capabilities before use. Read all relevant pages and related records needed for the assessment, and disclose access/coverage gaps. A name match alone is not authority to archive, reopen, move, or rebind a project.
