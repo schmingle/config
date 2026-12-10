@@ -12,8 +12,9 @@ and verifies completion. It has no supervision automation.
   before repository or readiness checks, even if Linear is unavailable. Recover
   assignments, deadlines, worktrees, PRs and pending requests. Preserve existing
   workers until authorized transfer. Uncertain ownership holds affected dispatch.
-- Before new dispatch or resumption, verify repository, scope, authority and limits
-  and apply the shared [readiness gate](../SKILL.md#verify-readiness). Scoped read-only
+- Before new dispatch or resumption, verify scope, authority and limits, verify the
+  repository for repository work, and apply the shared [readiness gate](../SKILL.md#verify-readiness).
+  Scoped read-only
   preparation requires verified target, ownership and authority, plus verified
   isolation for repository work.
 - Check completion, attempt authorized unblocks, steer drift and dispatch
@@ -38,9 +39,9 @@ later disproves completion, report what must be reconciled or reopened.
 - The project is blocked only when no useful independent work can proceed. Test early-stop
   claims against the next plausible approved ticket or in-scope alternative. Distinguish required merged or deployed
   behavior from prerequisite source permitting authoring under stacking rules.
-- Resolve routine blockers within authority. Delegate substantial approved discovery or
-  read-only preparation; it authorizes no dependent implementation or amendment.
-  Hold affected paths while independent ready work continues.
+- Resolve routine blockers within authority. Use read-only checks to assess readiness
+  or diagnose stalls. Dispatch substantive discovery or preparation only within an
+  approved leaf. Hold affected paths while independent ready work continues.
 - For user-only blockers, bind the request to its assignment, item and decision. Retain
   its first actionable request timestamp for the shared supervisor. Finish agent preparation first.
   Verify the current owner and deadline before relaying the user's actual answer.
@@ -69,22 +70,18 @@ approval requested; continue independent work.
 - Run at least two concurrent assignments per active project when two approved tasks
   can run together and verified capacity permits. Fill every eligible slot up to five
   with prioritized ready work. Preserve stricter user limits. A cap above five requires
-  user approval. Each writing assignment needs its own verified worktree and clear
-  ownership. Active or unknown execution occupies a slot until verified settled.
+  user approval. Each repository-writing assignment needs its own verified worktree
+  and clear ownership. Active or unknown execution occupies a slot until verified settled.
   A verified settled hold frees the slot. Keep its owner, blocker and resume event
   recorded for follow-up.
   Reductions drain batches unless interruption is requested.
-- Assign distinct prioritized work. Respect priorities, dependencies, ownership and
-  milestone review gates. Confirm each implementation ticket on the shortlist meets
-  the [implementation ticket gate](../../project-audit/references/execution-readiness.md#implementation-ticket-gate)
-  before dispatch and pass the verified evidence to the worker. Reuse current audit
-  evidence and refresh affected coverage when scope, estimates, dependencies, or decisions
-  change. Check prerequisites for each item before it starts.
-  Route unready tickets to bounded discovery or an approval request. Continue independent
-  ready work within the approved scope. Refresh shortlists and dispatch successive batches within
-  standing execution authority without renewed permission. Obtain still-required
-  plan/execution approvals; phase completion neither expands authority nor creates
-  a new approval gate within already-authorized scope.
+- Dispatch only approved, prioritized leaves that pass the
+  [ticket gate](../../project-audit/references/execution-readiness.md#implementation-ticket-gate).
+  Give the worker the ticket, allowed outcome, agreed approach, dependencies,
+  acceptance evidence, and authority. Respect milestone gates and refresh checks
+  affected by changes. Propose splits, missing steps or material approach changes
+  for approval before affected execution. Keep independent approved work moving
+  and reuse standing execution authority for successive ready leaves.
 - Check work being dispatched against active ownership for collisions: shared semantic/test regions, queue-owned
   pending changes and runtime resources. Barrels, generated metadata, mocks and
   fixtures need one owner or serialized edits. Separate worktrees alone do not prove

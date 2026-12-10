@@ -75,10 +75,10 @@ Use [project-audit](../project-audit/SKILL.md) in read-only scope for separate c
 sufficiency and execution readiness verdicts. Reuse verified evidence and refresh
 affected coverage on material changes or uncertainty. Verify the
 [implementation ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
-before dispatch: tickets are M or smaller with verified estimates, clear scope,
-prerequisites and validation. Hold affected work and continue independent approved
-work. Scoped preparation grants no implementation or plan change. Discovery or a
-ready verdict alone grants no execution authority.
+before dispatch. Execute only approved, ready leaves. If a step or material change
+is missing from the plan, surface the proposal for approval and hold affected work.
+Continue independent approved work. Read-only readiness checks and scoped audit
+preparation grant no execution or plan-change authority.
 
 ### Is the Project Done?
 

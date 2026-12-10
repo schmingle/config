@@ -158,7 +158,8 @@ Keep project management in Linear and maintained technical documentation beside 
 #### Track and Edit Tickets
 
 - **Reference tickets by ID.** Include the actual ticket identifier whenever mentioning a ticket, optionally followed by its short title, so Linear can link it automatically. In chat and other formats, link the identifier to the known ticket URL when available; never invent identifiers or links.
-- **Prefer a one-to-one mapping between implementation tickets and PRs.** Split work into scoped tickets or sub-issues as needed, with a clear outcome and validation for each implementation ticket. Parent tickets may track the combined outcome. Preserve coherent, atomic changes and existing work; explain necessary exceptions. Follow the owning workflow's authorization and limits; creating, splitting, or reorganizing tickets in an approved project plan requires approval for that change.
+- **Execute approved leaf tickets in supervised projects.** Each leaf owns exactly one PR or one concrete non-PR outcome. Parents group work. Follow the [readiness gate](skills/project-audit/references/execution-readiness.md#implementation-ticket-gate) for splits, plan changes, and missing steps.
+- **Prefer a one-to-one mapping between implementation tickets and PRs elsewhere.** Split work into scoped tickets or sub-issues as needed, with a clear outcome and validation for each implementation ticket. Parent tickets may track the combined outcome. Preserve coherent, atomic changes and existing work; explain necessary exceptions. Follow the owning workflow's authorization and limits; creating, splitting, or reorganizing tickets in an approved project plan requires approval for that change.
 
 Check the creator before editing a Linear ticket description. For tickets created by
 someone other than me, show me the proposed description change and obtain my explicit

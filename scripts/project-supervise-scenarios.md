@@ -33,6 +33,12 @@ other external actions require the applicable explicit authority.
   ticket within deadline. Verify an early-stop claim and source-versus-merge
   dependency before abandoning work. Approved discovery produces proposals without
   silently authorizing implementation or plan changes. Helpers remain scoped and settle.
+- **One outcome per leaf:** a ticket bundles a staging PR, production cutover
+  and live verification. Propose separate executable leaves, reusing existing
+  coverage, and hold unapproved work. Keep routine tests and review fixes with
+  the one PR. Dispatch an independent approved leaf while the plan change waits.
+  A worker needing a second PR or a material approach change escalates before
+  starting it. An approved non-PR step still needs its own action authority.
 - **Standing execution:** after an authorized batch settles or prerequisites land,
   dispatch the next ready approved tickets without renewed permission. Cite original
   execution authority separately from narrower exception approvals; preserve actual

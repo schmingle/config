@@ -14,6 +14,11 @@ Compare actionable tickets before choosing one; report critical questions withou
 Triage and deliver efficiently with minimal necessary communication. Comment when participant
 input is needed, ownership is redirected, or another meaningful exception warrants an update.
 
+For supervised projects, the [project ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
+and [Linear write rules](../../AGENTS.md#linear-writes-during-supervised-implementation)
+govern all stages. Hold affected implementation pending material decisions or a verified saved
+estimate. Leave non-PR leaves to their owners.
+
 ## Parameters
 
 - `count=20`: Positive integer; separate per-run caps on unique tickets deeply assessed
@@ -243,8 +248,8 @@ before choosing an implementation for a reported bug.
 
 #### Approach and Size
 
-Ignore proposed fixes and any estimates tied to them, including in the ticket description,
-comments, or agent notes. Investigate the reported problem independently using the expected
+For standalone work, ignore proposed fixes and estimates tied to them. For supervised work,
+follow the agreed approach and propose material changes for approval. Investigate the reported problem independently using the expected
 behavior, approved constraints, reproduction steps, and verified evidence. Choose the
 implementation supported by that investigation.
 
@@ -253,8 +258,9 @@ size the complete outcome from the independently chosen approach. If the verifie
 exceeds the ceiling, hold implementation and preserve any user-approved issue estimate
 pending approval. Obtain approval for changes to approved scope or behavior.
 
-The complete outcome must fit **`size` and one or two coherent PRs**. Don't omit essential
-behavior, compatibility, permissions, or test protection to fit. Compare the applicable size directly with `size` using the workflow order. Preserve its assignee.
+Supervised code work requires an approved single-PR leaf. Standalone work can
+use one or two coherent PRs. Both must fit **`size`** without omitting essential
+behavior, compatibility, permissions, or test protection. Compare the applicable size directly with `size` using the workflow order. Preserve its assignee.
 Above `size` is triage-only;
 no automatic children or oversized parent execution. Splits/project changes need approval.
 
@@ -262,7 +268,8 @@ Save a new or changed estimate during triage. Verify the team’s live estimate
 mapping before writing a numeric value. If the connector cannot verify it, use the native
 estimate selector in the authenticated work Chrome profile. Verify the issue, team, and
 saved estimate. If the write cannot be completed or verified, report the assessed size and
-exact write blocker. Continue otherwise eligible implementation using the assessed size.
+exact write blocker. For standalone work, continue otherwise eligible implementation
+using the assessed size.
 
 Before requesting split approval, investigate the complete decomposition. Each implementation
 leaf needs an evidence-supported estimate within `size`, a coherent outcome, dependencies,
@@ -310,7 +317,7 @@ checkouts intact rather than bypassing native protection.
 
 Follow repository isolation/authoring/testing guidance and protected-test approvals. Once
 selected, a new blocker doesn't permit choosing another implementation. Preserve/reuse
-existing branches/PRs; two-PR outcomes share acceptance, feedback timing, and combined validation.
+existing branches/PRs. Standalone two-PR outcomes share acceptance, feedback timing, and combined validation.
 Confirm plan/assignment; new work enters Todo then In Progress, while resumed work keeps
 its lifecycle. Open only review-ready PRs with ticket links, behavior, approach, acceptance,
 and validation. Keep work in progress on the branch.
