@@ -1,6 +1,6 @@
 # Shared project contract and alignment rules
 
-Read this reference when auditing an existing project or making explicitly authorized project changes. Project-audit reconciles verified facts before assessing readiness; explicit audit-only requests remain read-only. The maintenance rules govern only authorized writes. It is guidance, not another executable workflow or permission grant. Linear holds durable project intent, decisions, tickets, and work evidence; chat histories and automation records hold supervision runtime state. Keep no local markers, memory, or repository project-management mirrors. Apply these permissions within each workflow's role and scope, including [project-supervise](../../project-supervise/SKILL.md#rules). Follow the [shared PR ownership model](../../../AGENTS.md#pr-delivery-ownership-in-project-workflows).
+Read this reference when auditing any supported Linear scope or making explicitly authorized project changes. Project-audit reconciles verified facts before assessing readiness; explicit audit-only requests remain read-only. The maintenance rules govern only authorized writes. It is guidance, not another executable workflow or permission grant. Linear holds durable project intent, decisions, tickets, and work evidence; chat histories and automation records hold supervision runtime state. Keep no local markers, memory, or repository project-management mirrors. Apply these permissions within each workflow's role and scope, including [project-supervise](../../project-supervise/SKILL.md#rules). Follow the [shared PR ownership model](../../../AGENTS.md#pr-delivery-ownership-in-project-workflows).
 
 ## Plan and state permissions
 
@@ -12,6 +12,21 @@ approval or explicit instruction, including an authorized supervisor relay.
 1. **The user owns plan changes.** The Linear project and tickets present the approved plan: contract, specifications, goals, decisions, scope, criteria, milestones/phases, ownership, priorities, and dependencies. Only the user may approve changes; agents propose amendments and apply only those specifically approved. Creating, splitting, canceling, consolidating, or moving work changes the plan, including closing duplicates. Description normalization also requires approval even when meaning is preserved. Present changes explicitly as **PLAN CHANGE PROPOSAL**, with current versus proposed content, affected records, reasoning, and material impact. Request approval separately from routine grooming or execution; approval of work alone does not approve a plan amendment. An initial approval must cover the concrete new plan and records to create. Reuse exact previously granted approval without repeated confirmations; an agent or other stakeholder's agreement is not the user's approval.
 2. **Verified state grooming follows the write permissions above.** Where authorized, update statuses only when justified by existing criteria, attach PR/evidence links, record observed blockers and progress, and add meaningful worker comments. Keep routine updates native-first and comments for consequential information absent natively. These writes must not amend specifications or imply a new plan decision. A merged PR does not prove deployment, operational completion, or a designated human's acceptance; retain the distinct remaining obligations.
 3. **Preserve work and boundaries.** Re-read affected records, preserve concurrent edits, relationships, and in-flight ownership, and verify writes. Approval does not establish that active work has settled: resolve effects through an already authorized owner/supervisor channel or hold the affected amendment while safe approved work continues. Audit-only/read-only requests permit no writes. These rules grant no sensitive access probes, implementation, PR pipeline execution, deployment, production mutation, messaging, or lifecycle authority; follow each owning workflow's existing permissions.
+
+## Audit boundaries
+
+Resolve every requested target before claiming full coverage. Verify membership,
+parentage and native dependencies, including canceled, duplicate and completed
+items where relevant. For a milestone, compare the exit criteria with the actual
+ticket set to detect missing or misplaced work. For a parent, traverse required
+children recursively. For a set, retain the original selection and distinguish
+individual results from dependencies between the selected outcomes.
+
+Read containing plans, sibling work and external prerequisites only as needed
+to interpret the target or verify a constraint. A link does not add a deliverable
+or extend permission to groom another record. Identify cross-boundary work and
+its owner. Flag uncertain inclusion, inaccessible records or incomplete pages
+where they affect the verdict. Do not silently omit a requested target.
 
 ## Contract and cohesion
 

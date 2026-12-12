@@ -1,64 +1,114 @@
 ---
 name: project-audit
-description: Groom an existing Linear project to reflect verified reality, then assess contract sufficiency and execution readiness. Recommend the smallest corrections or next execution steps. May be invoked by agents; audit-only requests remain read-only.
+description: Assess a Linear project, milestone, ticket, or ticket set for goal-mode execution. Identify what can start, what needs fixing, and how to prove completion. Reconcile verified state where authorized. Audit-only requests are read-only.
 disable-model-invocation: false
 ---
 
-# Groom and audit a project
+# Audit readiness for goal mode
 
-**Goal:** Ensure the project has a sufficient, concise contract for its intended outcome and is prepared for effective execution by reconciling verified facts, identifying material gaps, and recommending concrete next actions.
+Could a fresh agent deliver the selected outcome from Linear and linked evidence
+without reconstructing previous chats or asking the user to manage execution?
+Identify the smallest changes needed. A readiness verdict grants no authority.
 
-The user owns the plan presented by the Linear project and tickets. Assess and challenge it
-when warranted; agents propose changes and apply only the user's specifically approved amendments.
-During supervised implementation, apply the [manual Linear write gate](../../AGENTS.md#linear-writes-during-supervised-implementation):
-report corrections and proposals to the requesting chat, applying only writes covered by the
-user's approval or explicit instruction. An agent-invoked audit grants no additional write authority.
+## Resolve scope
 
-**Key questions:**
+Accept links, IDs, or unambiguous names in the verified workspace and account.
+Use verified context for omitted details. Ask only when ambiguity changes scope.
 
-1. Is this project ready for work by its intended executors?
-2. Is it organized so work can progress smoothly?
-3. Does it have clear, finite completion criteria so it can be finished and closed?
+| Input | Audit boundary |
+| --- | --- |
+| Project | Approved outcome, decisions, all milestones and full ticket inventory. |
+| Milestone | Verify its project, exit criteria, assigned tickets and coverage of required outcomes. |
+| One ticket | Its acceptance criteria and required descendants. A standalone ticket needs no project contract. |
+| Multiple tickets | Each selected ticket and required descendants, plus combined sequencing, overlaps and shared prerequisites. Count each outcome once. |
 
-May be invoked by a human or agent within the existing task scope. Creating or reviewing this configuration does not invoke it. Read [the shared project contract rules](references/project-contract.md) and [the shared readiness standards](references/execution-readiness.md). Follow the [shared PR ownership model](../../AGENTS.md#pr-delivery-ownership-in-project-workflows). Keep durable project state in Linear, with no local registry or project-management files. An explicit audit-only or read-only request skips writes, assesses the project against verified evidence, and reports factual corrections as recommendations.
+Apply the [scope rules](references/project-contract.md#audit-boundaries).
+Return an assessment for each selected target and one overall verdict. Group
+identical results. Never let an unrelated project gap hold a narrower scope.
 
-1. **Resolve and inspect.** Accept a project URL, ID, or name, or derive a unique project from verified context; clarify only genuine ambiguity. Verify the workspace/account. Initially read the contract, decisions, relevant updates, milestones, ticket inventory, linked evidence, and current execution ownership. On later checks, reuse the previous task context and refresh current Linear and relevant PR evidence to identify changes; expand inspection where changes or uncertain coverage require it. The absence of a new human message does not establish that nothing changed. Separate verified facts from unknowns and disclose coverage or access gaps.
-2. **Groom verified state first.** Follow [plan and state permissions](references/project-contract.md#plan-and-state-permissions): update verified statuses, PR/evidence links, observed blockers, and progress under the existing plan. Never infer deployment or human acceptance from a merged PR. Propose plan amendments, including description normalization, duplicate closures, or reorganizing phase parent tickets into native Linear milestones, and apply only specifically approved amendments; reuse prior approval without asking again. Preserve concurrent edits and in-flight work. Re-read before consequential writes, apply minimal patches, and read back results; unchanged records need no writes.
-   Apply the [ticket tree check](references/project-contract.md#ticket-tree-check)
-   before creating or restructuring tickets.
+## Inspect and reconcile
 
-3. **Audit the resulting project.** First read and apply the [contract rubric](references/contract-quality.md) in order: intention, consequential decisions, results and completion proof, then plan. Assess contract sufficiency independently of the existing ticket inventory. Then use the shared readiness standards to check ticket alignment and coverage, priorities, dependencies and phase exits, milestone alignment under the shared contract rules, acceptance, and each intended executor's fit, access, and checkpoints. Give contract sufficiency and execution readiness separate **Ready**, **Gaps found**, or **Unverified** verdicts. Block readiness only for a material threat to successful execution; wording, organization, or elegance are optional improvements unless they obscure intent or create consequential ambiguity. Human-owned work and the absence of autonomous implementation work are not themselves gaps. Ready means prepared for the remaining work, not currently startable or completed. An unresolved consequential decision is a contract gap; a ready discovery or decision task does not make the whole contract Ready. Identify clearly assessed independent ready work separately.
+Read the [plan and state permissions](references/project-contract.md#plan-and-state-permissions)
+and [PR ownership rules](../../AGENTS.md#pr-delivery-ownership-in-project-workflows).
+Human and agent invocations stay within existing authority. Audit-only or
+read-only means no writes. Under [supervision](../../AGENTS.md#linear-writes-during-supervised-implementation),
+report proposals to the requesting chat and make only explicitly authorized writes.
 
-   Reconcile landed work and list the ordered leaves for the proposed execution
-   scope under the [implementation ticket gate](references/execution-readiness.md#implementation-ticket-gate).
-   Flag missing or bundled steps, material choices and conditional work before
-   recommending execution. Reuse tickets that already cover an outcome.
+Read applicable decisions, updates, tickets, dependencies, PRs, evidence and
+current ownership. Follow pagination. Reuse verified coverage on later checks,
+refreshing live state and revisiting affected areas after changes or uncertainty.
+A quiet chat does not establish unchanged state.
 
-4. **Recommend according to readiness.** If gaps remain, identify the missing decision or concrete plan amendment, its affected work, and the smallest action needed; do not reduce a known question to a vague pending status. Hold affected execution while recommending any clearly assessed independent ready work. If readiness is unverified, identify the evidence or decision needed to establish it. If Ready, recommend the next concrete execution steps in dependency/priority order, with intended executors and human checkpoints. Include meaningful opportunities for agents to reduce human work, separately from readiness defects. Recommend work without performing it or starting another workflow.
+Reconcile verified facts before assessment. Where authorized, groom only
+changed state within scope. Otherwise report corrections. Preserve concurrent
+edits and verify writes. Apply only specifically approved plan amendments.
+Check the [exact ticket tree](references/project-contract.md#ticket-tree-check)
+before creation or restructuring. Verify saved estimates, scope and dependencies
+after authorized edits.
 
-   Name each ticket gap and propose the smallest correction: investigate and size,
-   clarify the approach or checks, or split into coherent PR leaves each M or smaller.
-   Verify saved estimates, scope, and dependencies after any authorized ticket changes.
+## Assess readiness
 
-5. **Report concisely.** State the contract sufficiency and execution readiness verdicts with their material reasons, then identify what can start now, by which intended executor, and what is gated. If none can start within the requesting workflow's scope, say so even when the project is Ready. Report material grooming changes, held proposals, and concrete recommendations with affected ticket links. For each finding or next step, use a nested numbered list of concrete actions or viable options. Distinguish actions to take together from alternatives; order alternatives from most recommended, label the preferred choice **Recommended**, and briefly explain material tradeoffs. Do not invent alternatives to fill the list. For an incremental check with no consequential change, briefly report the unchanged verdicts and evidence checked without repeating the full audit. Keep unresolved blockers visible as numbered lists under **Needs Your Input or Intervention** and **Other Blockers**, with affected work and the exact request or next-action owner/unblock; write **None** when empty. Routine merges and above-ceiling risk alone belong in progress, not blocker lists; preserve all merge safeguards. Suppress repeated unchanged notifications, not pending items in the report. Post project summaries only when the [status update policy](../../AGENTS.md#project-status-updates) permits. Use this format:
+1. Assess intent, scope, technical design and completion proof using the
+   [contract rubric](references/contract-quality.md). Derive required outcomes
+   independently of the current ticket inventory.
+2. Check decomposition, dependencies and autonomy against the
+   [execution standards](references/execution-readiness.md). Reconcile landed
+   work. Map remaining outcomes to ordered leaves, intended executors and
+   checkpoints. Challenge avoidable waits. Identify safe independent work.
+3. Give **contract sufficiency** and **execution readiness** separate verdicts
+   of **Ready**, **Gaps found**, or **Unverified**. A well-defined human step
+   can be ready. A discovery ticket cannot settle an open design decision.
+   Only material defects count. Keep optional improvements separate.
 
-   ```markdown
-   1. [Finding or next step and affected ticket links]
-      1. Recommendation: [Concrete action or option; label Recommended for a preferred choice]
-      2. [Additional action or alternative, when applicable]
-   ```
+## Decide whether to start a goal
 
-   Present each plan amendment separately from routine findings, grooming, and execution asks:
+Apply these in order across the selected scope. Keep independent ready work
+visible even when the overall verdict prevents a full launch.
 
-   ```markdown
-   **PLAN CHANGE PROPOSAL — [Specific change]**
-   - **Change:** [Current → proposed plan; affected project/ticket links]
-   - **Reasoning:** [Evidence, why this is better, and material tradeoffs]
-   - **Impact:** [Effects on scope, acceptance, order/dependencies, ownership, effort, or risk]
-   - **Approval needed:** [Exact amendment for the user to approve before it is applied]
-   ```
+- **Not ready** if either assessment has a confirmed material gap. Name the
+  affected work and smallest correction. Also disclose any missing evidence.
+- **Unverified** if essential evidence or coverage is missing and no known gap
+  already rules out readiness. Say exactly what to check.
+- **Ready with checkpoints** if both assessments are Ready but completion needs
+  a known human action or external dependency outside the agent’s control.
+  Name the owner, trigger, evidence of release and work possible meanwhile.
+- **Ready** if both are Ready and the agent can pursue the remaining outcome
+  autonomously within existing authority.
 
-   Include only material impacts; preserve the current plan while approval is pending.
-   Any approval question must also say **PLAN CHANGE** and name the amendment being approved.
+Always distinguish readiness from what can start now. If nothing can start,
+say why. If all criteria are already proven, report that no goal is needed.
+Do not recommend starting the whole scope just because a subset is executable.
 
-Do not execute tickets, change PRs, run acceptance checks, probe sensitive access, deploy, or mutate production. Do not start supervision, tasks, or automations, create a readiness certificate or audit ledger, or invoke another explicit-only skill.
+## Report
+
+Lead with the linked scope, overall verdict and decisive reason. Keep the two
+underlying verdicts visible in one line. Include only relevant details:
+
+- **Required corrections** with affected IDs, evidence and smallest fixes.
+- **Start now** with executor, first actions in dependency order and useful
+  parallel or stacked work. Identify ready subsets explicitly.
+- **Checkpoints** with exact requests for the user separated from other owners’
+  next actions. Keep pending decisions visible. Routine merges and risk ratings
+  alone are progress. Surface a manual action when it is actually due.
+- **Done when** with observable results and the evidence needed for each.
+- **State changes** with material grooming and any remaining uncertainty.
+
+For unchanged follow-ups, give the verdicts, evidence refreshed and outstanding
+asks without repeating the audit or sending duplicate notifications. Follow
+[project post rules](../../AGENTS.md#project-status-updates) only when authorized.
+
+Separate each proposed amendment from routine corrections and execution asks.
+Preserve the current plan pending approval.
+
+```markdown
+**PLAN CHANGE PROPOSAL — [Specific change]**
+- **Change:** [Current → proposed plan; affected project/ticket links]
+- **Reasoning:** [Evidence, why this is better, and material tradeoffs]
+- **Impact:** [Effects on scope, acceptance, order/dependencies, ownership, effort, or risk]
+- **Approval needed:** [Exact amendment for the user to approve before it is applied]
+```
+
+Include only material impacts; preserve the current plan while approval is pending.
+Any approval question must also say **PLAN CHANGE** and name the amendment being approved.
+
+Do not execute tickets, change PRs, run acceptance checks, probe sensitive access, deploy, or mutate production. Do not create or resume a goal, start supervision, tasks, or automations, create a readiness certificate or audit ledger, or invoke another explicit-only skill.

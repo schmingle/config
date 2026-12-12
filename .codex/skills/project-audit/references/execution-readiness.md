@@ -40,7 +40,7 @@ leaf, before executing it. Continue independent approved work.
 
 ### Project and executor checks
 
-1. **Contract and scope.** Trace actionable tickets to approved KRs, phases, and exits; expose uncovered obligations and work without an agreed purpose. Each ticket needs an intended outcome, bounded scope, and meaningful acceptance/validation. Apply the leaf ticket gate above to approved project scope entering execution.
+1. **Contract and scope.** Trace actionable tickets to the approved outcome and any applicable KRs, phases, and exits; expose uncovered obligations and work without an agreed purpose. Each ticket needs an intended outcome, bounded scope, and meaningful acceptance/validation. Apply the leaf ticket gate above to approved project scope entering execution.
 2. **Evaluation proof.** Evaluation tickets define a result to establish and the checks, expected results, evidence, and prerequisites that establish it. Do not create a duplicate checklist of implementation work; implementation checks stay with their implementation ticket. Human acceptance remains with its designated person.
 3. **Human checkpoints.** For assisted work, identify the checkpoint, who supplies which decision/input/approval/authentication, when the agent stops and before what action, and what preparation can proceed independently. Human-only work names its owner and concrete action or judgment. Missing owners or unsettled current-phase decisions about intended outcomes, behavior, or scope are gaps, even when listed as human checkpoints; they are not implied agent discretion. A bounded decision task naming the person, question, and required result can itself be ready human work while dependent implementation remains gated.
 4. **Dependencies and access.** Check real prerequisite behavior, order, phase exits, needed tools/access, and approval boundaries from available facts, not ticket status alone. Distinguish missing evidence from a verified blocker. Do not test sensitive access or perform acceptance merely to label work ready.
@@ -49,3 +49,45 @@ leaf, before executing it. Continue independent approved work.
 7. **Reducing human work.** Look for meaningful ways to reduce human effort within existing permissions: recommend delegating the whole ticket, agent execution with a specific human checkpoint, or a useful agent-owned portion. Apply any resulting plan amendment only under the [plan approval rule](project-contract.md#plan-and-state-permissions). Prefer a worker when the work fits its scope. State what the agent would do and what remains with the human. Report these as optional improvements, not readiness gaps; avoid unnecessary splits or artificial PRs.
 
 When writing tickets, keep concise execution notes with the ticket's outcome and validation when useful: bucket, prerequisites, human checkpoint/preparation, and material access or authority limits. Do not repeat information already clear in the ticket or supported equivalent records. Record facts and unresolved gaps accurately; a bucket is neither reassignment nor permission to reorganize work.
+
+## Avoidable stalls
+
+For each material dependency, identify the first action it prevents and the
+minimum prerequisite for that action. Check the actual state and owner.
+
+- **Source available** — can the next author build on an open PR under the
+  [stacking rules](../../../AGENTS.md#pr-independence-and-dependency-stacking)?
+  Name the required change, verify ancestry where it exists, and flag overlapping
+  edits. A dependency link alone does not justify a stack.
+- **Merge required** — explain why the change must land first. Check for active
+  review or repair and identify independent work or an authorized recovery path.
+- **Deployment or operational proof required** — distinguish needing a running
+  revision from needing evidence of its behavior. Identify preparation and
+  validation that can proceed before either event.
+- **Human action required** — name the decision or approval and when it is due.
+  Separate a defined future approval from an unresolved choice about what to build.
+
+Flag cycles, stale edges and unnecessary ordering. A credible wait needs an
+active process or an identified next action and owner. Recommend corrections
+without changing dependencies, dispatching workers or starting queues.
+Routine review and CI within an authorized flow need no special checkpoint
+unless an outside action is required.
+
+## Completion evidence
+
+For each applicable criterion, identify the expected result, how to check it,
+what evidence would prove it and who verifies it. Distinguish missing proof
+of finished work from a missing verification plan for future work.
+Inspect existing evidence only. Do not run acceptance checks during an audit.
+
+| Scope | Evidence needed to finish |
+| --- | --- |
+| Implementation ticket | Required behavior verified and the intended PR landed. Include additional obligations only if agreed. |
+| Operational or decision ticket | Recorded action or decision and verification of the specified result. |
+| Parent ticket | Required child outcomes verified and the parent’s combined criteria met. |
+| Ticket set | Each selected outcome and any agreed cross-ticket checks verified. |
+| Milestone | Exit criteria independently verified against the combined result. |
+| Project | Every required key result, completion check and designated acceptance verified. |
+
+A closed ticket or merged PR alone cannot prove deployment, runtime behavior
+or human acceptance. Do not add these obligations to implementation-only work.
