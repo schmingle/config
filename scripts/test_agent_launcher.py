@@ -77,10 +77,10 @@ class RoleSettingsTests(unittest.TestCase):
 
     def test_generic_delegate_ladder_uses_canonical_native_settings(self):
         for role, model, effort in (
-                ('delegate-low', 'gpt-6.1-terra', 'high'),
+                ('delegate-low', 'gpt-6.1-terra', 'low'),
                 ('delegate-medium', 'gpt-6.2-sol', 'medium'),
-                ('delegate-high', 'gpt-6.2-sol', 'high'),
-                ('delegate-xhigh', 'gpt-6.2-sol', 'xhigh')):
+                ('delegate-high', 'gpt-6.2-sol', 'xhigh'),
+                ('delegate-xhigh', 'gpt-6.3-astra', 'medium')):
             with self.subTest(role=role):
                 self.assertIn(role, launcher.NATIVE_ROLES)
                 self.assertNotIn(role, launcher.CLAUDE_ROLES)
@@ -98,7 +98,7 @@ class RoleSettingsTests(unittest.TestCase):
     def test_operations_uses_native_execution_and_task_authorized_capabilities(self):
         settings = launcher.role_settings(launcher.AGENTS, 'operations')
         self.assertEqual(settings['model'], 'gpt-6.1-terra')
-        self.assertEqual(settings['model_reasoning_effort'], 'high')
+        self.assertEqual(settings['model_reasoning_effort'], 'medium')
         self.assertIn('operations', launcher.CODEX_ONLY_ROLES)
         limits = launcher.capabilities('operations')
         self.assertEqual(limits['external_actions'], 'task-authorized')
@@ -110,7 +110,7 @@ class RoleSettingsTests(unittest.TestCase):
         self.assertEqual(set(launcher.CODEX_ONLY_ROLES),
                          set(launcher.APPROACH_ROLES) | set(launcher.CODING_ROLES) | {'operations'})
         for role, model, effort in (
-                ('coding-low', 'gpt-6.1-terra', 'high'),
+                ('coding-low', 'gpt-6.1-terra', 'medium'),
                 ('coding-medium', 'gpt-6.2-sol', 'medium'),
                 ('coding-high', 'gpt-6.2-sol', 'high')):
             with self.subTest(role=role):
@@ -150,20 +150,38 @@ class RoleSettingsTests(unittest.TestCase):
         self.assertEqual(profile['effort'], 'high')
         self.assertNotIn('pr-review-high', tomllib.loads(launcher.shared.PROFILE.read_text())['role_efforts'])
 
+    def test_specialist_budget_limits(self):
+        astra_roles = {'delegate-xhigh', 'pr-review-approach-high', 'review-skill'}
+        for path in launcher.AGENTS.glob('*.toml'):
+            with self.subTest(role=path.stem):
+                settings = tomllib.loads(path.read_text())
+                model, effort = settings['model'], settings['model_reasoning_effort']
+                if path.stem in astra_roles:
+                    self.assertEqual((model, effort), ('gpt-6.3-astra', 'medium'))
+                elif model == 'gpt-6.1-terra':
+                    self.assertIn(effort, ('low', 'medium'))
+                else:
+                    self.assertEqual(model, 'gpt-6.2-sol')
+                    if path.stem != 'delegate-high':
+                        self.assertIn(effort, ('low', 'medium', 'high'))
+        for role, model in [('pr-green', 'gpt-6.2-sol'), ('review-skill', 'gpt-6.3-astra')]:
+            settings = launcher.role_settings(launcher.AGENTS, role)
+            self.assertEqual((settings['model'], settings['model_reasoning_effort']), (model, 'medium'))
+
     def test_approach_role_is_native_analysis_only(self):
-        for role, effort in (
-            ('pr-review-approach', 'medium'),
-            ('pr-review-approach-high', 'high'),
+        for role, model, label in (
+            ('pr-review-approach', 'gpt-6.2-sol', 'GPT-6.2 Sol'),
+            ('pr-review-approach-high', 'gpt-6.3-astra', 'GPT-6.3 Astra'),
         ):
             with self.subTest(role=role):
                 settings = launcher.role_settings(launcher.AGENTS, role)
-                self.assertEqual(settings['model'], 'gpt-6.2-sol')
-                self.assertEqual(settings['model_reasoning_effort'], effort)
+                self.assertEqual(settings['model'], model)
+                self.assertEqual(settings['model_reasoning_effort'], 'medium')
                 self.assertIn('~/.codex/agents/pr-review-approach.md', settings['developer_instructions'])
                 self.assertIn('~/.codex/agents/pr-review.md', settings['developer_instructions'])
                 self.assertIn('reviewer_attribution.py ' + role, settings['developer_instructions'])
                 self.assertEqual(agent_codex.execution(settings)['attribution'],
-                                 f'Approach analysis by GPT-6.2 Sol {effort}.')
+                                 f'Approach analysis by {label} medium.')
                 limits = launcher.capabilities(role)
                 self.assertEqual(limits['provider'], 'codex')
                 self.assertEqual(limits['default_sandbox'], 'read-only')

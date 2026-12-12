@@ -9,17 +9,23 @@
 - Preserve specialized agents' configured models and
   reasoning efforts.
 
-## Routing Principles
+## Subagent Routing and Budget
 
-- Respect explicit model selections.
-- Choose agents based on their responsibilities and the
-  nature of the work.
-- Do not automatically switch to Astra because a task
-  is complex.
-- Increase reasoning effort only when the work warrants
-  it and the applicable workflow permits it.
-- Prefer the simplest approach that reliably achieves
-  the intended outcome.
+Choose the role by its responsibilities. When uncertain, use Sol 6.2 medium.
+Keep the primary conversation on the user's selected model.
+
+- Cap Terra 6.1 at medium.
+- Cap Sol 6.2 at high, except for `delegate-high`, which uses xhigh.
+- Cap Astra 6.3 at medium. Never escalate Astra above medium.
+
+Only `delegate-xhigh`, `pr-review-approach-high`, and `review-skill` may
+automatically use Astra. Select them for their defined assignments.
+A high-risk PR alone does not justify escalating the approach review.
+Identify a concrete architectural concern first.
+
+If a worker struggles, check its context, narrow the question, or
+reconsider the approach before changing roles. Preserve the configured
+model and effort for each role. Do not override them to escalate.
 
 ## Reviewing Model Choices
 

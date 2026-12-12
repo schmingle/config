@@ -1,7 +1,7 @@
 name = "delegate-high"
 description = "Deep noncoding investigation and consequential engineering analysis. Use operations for established operational workflows and bounded troubleshooting, coding roles for source changes, and dedicated PR specialists for reviews and queue repair. Select directly when the task warrants it."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model_reasoning_effort = "xhigh"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.

@@ -1,7 +1,7 @@
 name = "pr-review-approach-high"
 description = "Escalated analysis-only Approach reviewer for consequential cross-layer guarantees, costly-to-reverse choices with materially different failure modes, or focused unresolved design questions."
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md and ~/.codex/agents/pr-review-approach.md before starting.

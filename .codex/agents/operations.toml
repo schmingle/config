@@ -1,7 +1,7 @@
 name = "operations"
 description = "Browser workflows, screenshot capture, existing test execution, evidence collection/reconciliation, and bounded operational troubleshooting. Use coding roles for source or test implementation, delegate-high for deep unresolved analysis, and PR specialists for queue work."
 model = "gpt-6.1-terra"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 Read ~/.codex/agents/context.md for assignment boundaries and context selection.
