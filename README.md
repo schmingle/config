@@ -33,10 +33,10 @@ permissions to the owner (`chmod 600 .codex/AGENTS-PRIVATE.md`), and symlink
 The global instructions explicitly direct agents to load this file if present at
 the start of each task and apply its relevant preferences and account context.
 The general defaults work without private settings. Operational workflows may
-require additional private configuration: [Linear ticket workflow](.codex/skills/linear-ticket/SKILL.md#scope-and-setup)
-requires the documented team, repository, and estimate settings
-in `~/.codex/private/linear-ticket-workflows.json`; it stops if they are missing or
-cannot be verified. An account map alone does not configure that workflow.
+require additional private configuration: [Linear ticket workflow](.codex/skills/linear-ticket/SKILL.md#find-candidates)
+requires `team`, `repository`, and a nonempty `projectId` in
+`~/.codex/private/linear-ticket-workflows.json`. It verifies the project and team
+in the intended workspace before selecting candidates. An account map alone does not configure that workflow.
 
 Codex-managed `.system` skills are excluded by `skills/.gitignore`; runtime state is
 also excluded. Supply your own private writing guide outside this repo; the

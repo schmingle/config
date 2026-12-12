@@ -107,18 +107,19 @@ shared supervisor checks primary sources before endorsing the result.
 
 For each idle owning chat in active scope:
 
-1. Ask, “Are you done with the current block of work?” Wait for the owner’s
-   answer.
-2. If the owner says yes, challenge it to prove completion against every exit
-   criterion, including deployment and live verification where required. Wait
-   for the evidence and verify it. Apply [Is the Project Done?](#is-the-project-done)
-   before endorsing project completion. Treat any gap as unfinished work and send
-   the owner back to close it.
-3. If the owner says no or completion is unproven, ask for the next five concrete
-   tasks in priority order, or all remaining tasks if fewer than five. Ask which
-   can start now and, for each blocked task, what it is waiting for and whether
-   the user can unblock it. Wait for the owner’s list before assigning work.
-4. Tell the owner to start every ready, approved task up to the
+1. Reuse the owner’s current status, evidence, and prioritized work list.
+   Refresh stale or uncertain details. Combine missing questions and the
+   instruction to continue eligible work in one handoff when possible.
+   Do not repeat a pending handoff or wait for answers already verified.
+2. Challenge completion claims against every exit criterion. Independently
+   verify the evidence, including deployment and live verification where
+   required. Apply [Is the Project Done?](#is-the-project-done) before endorsing
+   completion. Send the owner back to close any gaps.
+3. For unfinished or unproven work, establish the owner’s next five concrete
+   tasks in priority order, or all remaining tasks if fewer. Identify which
+   can start now, what each held task needs, and whether the user can help.
+   Resolve missing readiness or authority before assigning affected tasks.
+4. Direct the owner to start every ready, approved task up to the
    [project concurrency limit](references/project-chat.md#keep-pushing-toward-completion).
    Expect at least two assignments when two approved tasks can run together and
    verified capacity permits. Ask what can proceed in parallel while a dependency

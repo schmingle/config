@@ -20,6 +20,19 @@ Hold affected implementation pending material decisions or a verified saved esti
 Leave non-PR leaves to their owners. During supervision, the
 [Linear write rules](../../AGENTS.md#linear-writes-during-supervised-implementation) govern all stages.
 
+## Permissions
+
+- Leave ticket descriptions unchanged unless the user explicitly requests a specific edit.
+  Use permitted comments for participant-facing updates; put implementation decisions and
+  validation details in the PR. Keep Codex chat links, approval provenance, and workflow
+  bookkeeping in chat or private checkpoints, not Linear.
+- Honor read-only/report-only limits. Normal runs authorize Linear assessment/updates,
+  eligible stale cancellations, and one ticket's implementation/commits/pushes/PR
+  handoff. Exclude merging, auto-merge, deployment, production writes, project creation/
+  reorganization, email/SMS/Slack messages,
+  and automation changes. Readiness/silence isn't
+  authorization; follow applicable approvals.
+
 ## Parameters
 
 - `count=20`: Positive integer; separate per-run caps on unique tickets deeply assessed
@@ -424,16 +437,6 @@ Retry up to 2 times.
 
 ## Rules
 
-- Leave ticket descriptions unchanged unless the user explicitly requests a specific edit.
-  Use permitted comments for participant-facing updates; put implementation decisions and
-  validation details in the PR. Keep Codex chat links, approval provenance, and workflow
-  bookkeeping in chat or private checkpoints, not Linear.
-- Honor read-only/report-only limits. Normal runs authorize Linear assessment/updates,
-  eligible stale cancellations, and one ticket's implementation/commits/pushes/PR
-  handoff. Exclude merging, auto-merge, deployment, production writes, project creation/
-  reorganization, email/SMS/Slack messages,
-  and automation changes. Readiness/silence isn't
-  authorization; follow applicable approvals.
 - `count` limits assessed tickets and, separately, changed tickets—not API calls. Count
   each deeply read ticket once across ownership/triage/delegates, including holds and parents.
   Metadata-only refreshes consume no assessment slots. Delegate briefs include remaining budgets, `size`, and expected
