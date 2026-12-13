@@ -54,6 +54,16 @@ When writing tickets, keep concise execution notes with the ticket's outcome and
 
 For each material dependency, identify the first action it prevents and the
 minimum prerequisite for that action. Check the actual state and owner.
+Distinguish authoring, testing, publication, merge and deployment. Follow each
+dependency chain beyond the first open PR. Identify which changes can proceed
+independently, which can stack and which can be prepared locally. For a claimed
+implementation stop, require a concrete technical or authorization constraint
+that prevents further work even against the upstream branch. Verify relevant
+CI and release ordering before assuming a separate deployment is required.
+If the plan permits progress, name the next action under Start now. An agent
+stopping early does not itself fail the plan. If the plan imposes a material
+avoidable wait, report a delivery efficiency gap and propose the smallest safe
+correction. Preserve existing holds pending any required approval.
 
 - **Source available** — can the next author build on an open PR under the
   [stacking rules](../../../AGENTS.md#pr-independence-and-dependency-stacking)?

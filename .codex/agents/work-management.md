@@ -157,9 +157,22 @@ Do not apply `noautomerge` without my explicit approval for that PR or a clearly
 
 Optimize safe delivery to the default branch with minimal waiting, conflict repair, repeated CI, and re-review. Prefer independent PRs when they can be authored and integrated independently.
 
+Separate prerequisites for authoring, testing, publishing, merging and deploying.
+When upstream source is available, continue approved downstream implementation
+through successive stacked PRs without waiting for earlier PRs to land. Keep
+independent work separate. Apply each hold only at the step it governs.
+If publication must wait, prepare and test locally where authorized. If a merge
+must wait, verify the hold will be enforced before queue handoff. Preserve
+explicit plan constraints and propose any needed sequencing change.
+
+The merge queue owns integration and revalidation after handoff. Where configured,
+the Release Train handles deployment order. Verify the relevant CI and release
+guarantees at the step that relies on them, including automatic production effects
+before queue handoff. A deployment-only dependency does not require stacking.
+
 When PR2 must not merge before PR1, stack PR2 on PR1 to enforce that dependency. Establish actual branch ancestry and set PR2's GitHub base to PR1's branch; draft status, comments, descriptions, and Linear dependencies alone are insufficient. This verified dependency is sufficient reason to stack without a separate stacking request.
 
-Stack when the child requires a concrete API, schema, or behavior absent from current main. For repeated changes to the same semantic or test region, prefer authoring from landed main when the expected wait is short; a short stack may instead enforce deliberate integration order when repeated reconciliation would be costly and waiting would materially delay useful authoring. Identify the dependency or concrete overlap and ordering benefit; file overlap, ticket order, and shared rollout plans alone are insufficient. Both cases require actual ancestry and the corresponding GitHub base.
+Stack when the child requires a concrete API, schema, or behavior absent from current main. For overlapping changes without a source dependency, stack when deliberate integration order avoids costly reconciliation and waiting would materially delay useful authoring. Identify the dependency or concrete overlap and ordering benefit; file overlap, ticket order, and shared rollout plans alone are insufficient. Both cases require actual ancestry and the corresponding GitHub base.
 
 Reassess these reasons when splitting or extracting a PR; do not inherit its source branch automatically. Use the fewest justified ordering edges. In supervised projects, the owning project chat chooses justified stacks and directs assigned authors before they open PRs. In other workflows, authors choose justified stacks before opening PRs. A child can open ready while its parent is open. Converting existing ready PRs into a new integration stack requires a concrete scoped proposal and approval. Preserve queue ownership after readiness.
 
