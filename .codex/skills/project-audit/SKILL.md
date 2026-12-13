@@ -12,6 +12,15 @@ Identify the smallest changes needed. A readiness verdict grants no authority.
 
 ## Resolve scope
 
+Resolve the [completion level](../../agents/work-management.md#completion-levels)
+before evaluating readiness. State the target with the verdict. Apply both
+assessments and the completion evidence below to outcomes required through
+that level. Report later gaps separately unless they affect the target.
+If a higher-level prerequisite prevents completion, identify it as a checkpoint
+when well defined. Name what would release it without soliciting that action.
+If nothing applies at this level, report that no goal is needed at this level
+and identify any remaining work.
+
 Accept links, IDs, or unambiguous names in the verified workspace and account.
 Use verified context for omitted details. Ask only when ambiguity changes scope.
 

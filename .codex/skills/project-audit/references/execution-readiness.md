@@ -75,6 +75,11 @@ unless an outside action is required.
 
 ## Completion evidence
 
+Use the [completion levels](../../../agents/work-management.md#completion-levels)
+to select applicable outcomes, including individual checks within a mixed ticket.
+Assess whether each has a credible way to prove it. Apply the full table for
+closure. Reaching a narrower goal can leave tickets and projects open.
+
 For each applicable criterion, identify the expected result, how to check it,
 what evidence would prove it and who verifies it. Distinguish missing proof
 of finished work from a missing verification plan for future work.

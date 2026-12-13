@@ -123,6 +123,10 @@ plan or ticket specification, or editing someone else's ticket description.
 Do not change pins without a request. Distinguish implementation, deployment,
 and operational acceptance. Link tickets by their actual IDs.
 
+For delivery goals, supervision and readiness audits, use the shared
+[completion levels](agents/work-management.md#completion-levels). Default to
+L1 when the user gives no target. Carry the target into handoffs.
+
 ### Verify Before Implementing
 
 Follow [ticket verification](agents/work-management.md#verify-before-implementing)

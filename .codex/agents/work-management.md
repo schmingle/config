@@ -31,6 +31,39 @@ disregard evidence or change recorded priorities without approval.
 
 Keep project management in Linear and maintained technical documentation beside the code.
 
+### Completion levels
+
+Use the requested level or its plain-language equivalent for delivery goals,
+supervised work and readiness audits. Default to L1 when unspecified. Respect
+explicit outcomes and existing commitments. Levels are cumulative where applicable.
+
+| Target | Evidence required |
+| --- | --- |
+| L1 Code complete | Required code merged, CI passing and required pre-production checks or rehearsals passed. |
+| L2 Deployed | L1 plus the intended changes live in production with deployment health checks passing. |
+| L3 Verified | L2 plus production acceptance criteria demonstrated and evidence recorded, including any required human acceptance. |
+
+Every ticket needs a concrete outcome and a way to prove it. Infer the level
+from the work, including non-PR steps. A rehearsal contributes to L1, a production
+rollout to L2 and live acceptance to L3. Standalone investigations and decisions
+finish on their own evidence. No level fields or repeated definitions are needed.
+For a production change, the parent or project defines success in production
+directly or through linked acceptance work.
+
+Map required child outcomes and dependencies to the target. Stop at that level.
+Close tickets and projects only against their own full criteria. Report which
+target was reached and what remains open. Never count exhausted options as success.
+
+A level grants no permissions. Preserve approval gates and check automatic
+production effects before merging. Do not initiate or request higher-level work
+to reach a lower target. If a higher-level prerequisite prevents completion,
+continue independent work, then report the unmet target and exact dependency
+without asking for a release. If no work applies at the chosen level, say so.
+
+A formal audit is optional unless the user requires one. Always check applicable
+prerequisites and permissions before acting. Preserve required plan and ticket
+structure checks before changes to Linear.
+
 ### Linear Tickets
 
 #### Verify Before Implementing

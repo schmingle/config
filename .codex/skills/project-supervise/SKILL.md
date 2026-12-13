@@ -9,6 +9,12 @@ disable-model-invocation: true
 One shared supervisor keeps multiple projects moving. Each existing project chat
 owns its context, worker coordination and execution.
 
+Apply the shared [completion levels](../../agents/work-management.md#completion-levels)
+before dispatch, follow-up and escalation. Pass the target to project chats
+and workers. Stop advancing a target once reached and report remaining scope.
+Use the full project completion check only for project completion or closure.
+Do not treat a lower-level stop as a reason to dispatch higher-level work.
+
 ## Parameters
 
 For shared supervision, omitted options reuse saved values or the defaults on
@@ -71,8 +77,10 @@ report it and continue independent authorized work.
 
 ### Verify Readiness
 
-Use [project-audit](../project-audit/SKILL.md) in read-only scope for separate contract
-sufficiency and execution readiness verdicts. Reuse verified evidence and refresh
+For explicitly assigned work, check prerequisites directly. Run a read-only
+[project-audit](../project-audit/SKILL.md) when requested and require a pass
+only when the user makes it a gate. Preserve automatic discovery criteria.
+Reuse verified evidence and refresh
 affected coverage on material changes or uncertainty. Verify the
 [implementation ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
 before dispatch. Execute only approved, ready leaves. If a step or material change
