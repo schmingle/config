@@ -161,7 +161,9 @@ my explicit approval.
 ### PR independence and dependency stacking
 
 Follow [stacking rules](agents/work-management.md#pr-independence-and-dependency-stacking).
-Obtain approval before converting existing ready PRs into a new integration stack.
+Stacking never requires approval, including for existing review-ready PRs.
+Prefer stacking when it keeps dependent work moving. Split implementation
+across PRs freely within the approved outcome, scope and acceptance criteria.
 
 ### Project status updates
 

@@ -65,8 +65,8 @@ execution contract for every assignment.
 Take the first approved, ready leaf within ownership. Work on one active leaf
 at a time. Check its prerequisites, agreed approach and current
 [readiness evidence](../../project-audit/references/execution-readiness.md#implementation-ticket-gate).
-Deliver only that leaf's one PR or concrete non-PR outcome. Propose a separate
-leaf for a second PR or new operational outcome. Propose an amendment for a
+Deliver the approved leaf. Split or stack PRs for the same outcome without
+approval. Propose a separate leaf for a new operational outcome. Propose an amendment for a
 material approach change. Hold the affected action until approved.
 If evidence is missing or affected by a changed scope, estimate, dependency, or
 decision, hold the item and ask the parent to refresh it. Respect milestone

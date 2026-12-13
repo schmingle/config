@@ -279,11 +279,12 @@ size the complete outcome from the independently chosen approach. If the verifie
 exceeds the ceiling, hold implementation and preserve any user-approved issue estimate
 pending approval. Obtain approval for changes to approved scope or behavior.
 
-Code work in an approved project plan requires an approved single-PR leaf. Other work can
-use one or two coherent PRs. Both must fit **`size`** without omitting essential
+Code work in an approved project plan requires an approved implementation leaf.
+Split or stack PRs without approval within the same outcome. The combined work
+must fit **`size`** without omitting essential
 behavior, compatibility, permissions, or test protection. Compare the applicable size directly with `size` using the workflow order. Preserve its assignee.
 Above `size` is triage-only;
-no automatic children or oversized parent execution. Splits/project changes need approval.
+no automatic children or oversized parent execution. Ticket splits and plan changes need approval.
 
 Save a new or changed estimate during triage. Verify the team’s live estimate
 mapping before writing a numeric value. If the connector cannot verify it, use the native
@@ -338,7 +339,7 @@ checkouts intact rather than bypassing native protection.
 
 Follow repository isolation/authoring/testing guidance and protected-test approvals. Once
 selected, a new blocker doesn't permit choosing another implementation. Preserve/reuse
-existing branches/PRs. Where allowed, two-PR outcomes share acceptance, feedback timing, and combined validation.
+existing branches/PRs. Multi-PR outcomes share acceptance, feedback timing, and combined validation.
 Confirm plan and assignment. Apply the automatic ticket and parent transitions when work starts. Open only review-ready PRs with ticket links, behavior, approach, acceptance,
 and validation. Keep work in progress on the branch.
 

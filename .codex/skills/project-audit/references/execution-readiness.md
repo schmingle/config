@@ -25,10 +25,10 @@ access, or authority is required. Parent tickets group outcomes and close agains
 their required children and acceptance criteria. Move executable parent work into
 a leaf through an approved plan change.
 
-- **PR leaf.** Exactly one coherent PR. Verify a saved estimate of **M or smaller**
+- **PR leaf.** One coherent outcome across one or more PRs. Verify a combined saved estimate of **M or smaller**
   and the team's mapping when estimates are numeric. Keep routine implementation,
-  tests, CI fixes and review feedback in the PR. The leaf can close on merge once
-  its code-level criteria are met.
+  tests, CI fixes and review feedback with the relevant PRs. The leaf can close
+  once all required changes land and its code-level criteria are met.
 - **Non-PR leaf.** One concrete action or decision with a verifiable result. Use a
   separate ticket only for a distinct outcome that needs an owner. Keep routine
   validation and evidence from automatic releases in existing acceptance criteria.
@@ -102,7 +102,7 @@ Inspect existing evidence only. Do not run acceptance checks during an audit.
 
 | Scope | Evidence needed to finish |
 | --- | --- |
-| Implementation ticket | Required behavior verified and the intended PR landed. Include additional obligations only if agreed. |
+| Implementation ticket | Required behavior verified and all required changes landed. Include additional obligations only if agreed. |
 | Operational or decision ticket | Recorded action or decision and verification of the specified result. |
 | Parent ticket | Required child outcomes verified and the parent’s combined criteria met. |
 | Ticket set | Each selected outcome and any agreed cross-ticket checks verified. |

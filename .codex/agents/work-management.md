@@ -112,7 +112,7 @@ before proposing the ticket sequence. This alone does not require a full audit.
 #### Track and Edit Tickets
 
 - **Reference tickets by ID.** Include the actual ticket identifier whenever mentioning a ticket, optionally followed by its short title, so Linear can link it automatically. In chat and other formats, link the identifier to the known ticket URL when available; never invent identifiers or links.
-- **Execute approved project plans through leaf tickets.** Each leaf owns exactly one PR or one concrete non-PR outcome. Parents group work. Follow the [readiness gate](../skills/project-audit/references/execution-readiness.md#implementation-ticket-gate) for splits, plan changes, and missing steps.
+- **Execute approved project plans through leaf tickets.** Each leaf owns one concrete outcome. It can span multiple PRs. Parents group work. Follow the [readiness gate](../skills/project-audit/references/execution-readiness.md#implementation-ticket-gate) for splits, plan changes, and missing steps.
 - **Prefer a one-to-one mapping between implementation tickets and PRs elsewhere.** Split work into scoped tickets or sub-issues as needed, with a clear outcome and validation for each implementation ticket. Parent tickets may track the combined outcome. Preserve coherent, atomic changes and existing work; explain necessary exceptions. Follow the owning workflow's authorization and limits; creating, splitting, or reorganizing tickets in an approved project plan requires approval for that change.
 
 #### Linear content and status
@@ -174,7 +174,9 @@ Do not apply `noautomerge` without my explicit approval for that PR or a clearly
 
 #### PR independence and dependency stacking
 
-Optimize safe delivery to the default branch with minimal waiting, conflict repair, repeated CI, and re-review. Prefer independent PRs when they can be authored and integrated independently.
+Optimize safe delivery to the default branch with minimal waiting, conflict repair, repeated CI, and re-review. Prefer stacking over waiting when an earlier change enables progress. Keep unrelated work parallel.
+
+Stacking, restacking and splitting an implementation across PRs never require approval in themselves, including after review starts. A one-PR plan is a default, not a fixed limit. Keep the same ticket when the outcome, scope, behavior, acceptance criteria and explicit constraints are unchanged. Seek approval for changes to those commitments or the Linear plan itself. Assess the whole outcome against size and risk rules.
 
 Separate prerequisites for authoring, testing, publishing, merging and deploying.
 When upstream source is available, continue approved downstream implementation
@@ -192,7 +194,7 @@ When PR2 must not merge before PR1, stack PR2 on PR1 to enforce that dependency.
 
 Stack when the child requires a concrete API, schema, or behavior absent from current main. For overlapping changes without a source dependency, stack when deliberate integration order avoids costly reconciliation and waiting would materially delay useful authoring. Identify the dependency or concrete overlap and ordering benefit; file overlap, ticket order, and shared rollout plans alone are insufficient. Both cases require actual ancestry and the corresponding GitHub base.
 
-Reassess these reasons when splitting or extracting a PR; do not inherit its source branch automatically. Use the fewest justified ordering edges. In supervised projects, the owning project chat chooses justified stacks and directs assigned authors before they open PRs. In other workflows, authors choose justified stacks before opening PRs. A child can open ready while its parent is open. Converting existing ready PRs into a new integration stack requires a concrete scoped proposal and approval. Preserve queue ownership after readiness.
+Reassess these reasons when splitting or extracting a PR; do not inherit its source branch automatically. Use the fewest justified ordering edges. Project owners or standalone authors choose the stack. Open ready children while parents are open. For ready PRs, coordinate changes through the queue owner and revalidate affected diffs and checks after restacking.
 
 Before exceeding three open PRs in a chain, check for unnecessary edges or separable shared foundations. When a stack is deeper than five open PRs, suggest an audit to see whether it can be split or flattened. Depth alone does not require approval. An explicitly requested linear stack applies only to its requested scope.
 
