@@ -136,10 +136,13 @@ approval requested; continue independent work.
   handed-off completion, or when no useful execution or credible wait remains.
   Runtime subagent capacity is separate from the approved project assignment cap.
 
-At L2 or L3 only, off hours, the user authorizes a separate queue chat when project-ready PRs have
-materially new actionable work or a verified unblock. Resolve the repository's saved,
-user-approved queue automation and current bounded invocation; use its timezone/window
-and parameters, not remembered defaults. If authority or target is unclear, report it.
+### Queue runs
+
+At every level, the owning project chat (including standalone `project-work`)
+must keep PR Merge Queue moving whenever a ready PR needs review, repair or
+merge. Use the saved, user-approved invocation and limits at any time, even
+during scheduled hours or on weekends. Never wait for the next scheduled run.
+If authority or target is unclear, report it.
 This is the normal repository-wide queue, including the user's other eligible PRs.
 Respect current user queue stops and scoped holds; a fresh chat resets no authority.
 
@@ -150,9 +153,14 @@ that project ID and `environment: {type: "worktree"}` for a separate queue chat 
 the approved invocation. Require verified repository/worktree isolation before work.
 Retain all queue risk/review/ownership/merge safeguards.
 Record the returned ID and triggering PR revisions/result here; reconcile uncertain
-creation before retrying. Admission is best effort, not an atomic lock. Do not
-relaunch unchanged held work each tick, commandeer project workers, or change the
-queue automation, schedule or limits. The queue remains responsible for its pipeline.
+creation before retrying. Admission is best effort, not an atomic lock.
+
+Keep implementing and stacking while the queue runs. When it ends, check
+the remaining PRs and launch again immediately if actionable work remains.
+For a pending external check or explicit hold that prevents further queue
+work, recheck when progress is possible. Avoid repeating identical runs on
+unchanged holds. Preserve worker ownership, automation, schedule and limits.
+The queue remains responsible for its pipeline.
 
 ## Controls and Reporting
 

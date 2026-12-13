@@ -162,8 +162,8 @@ reply is still pending, retain the open handoff and follow it at the next check.
   owner when a verified event, pending result, due check, deadline or cleanup can
   advance. When paused, limit
   the handoff to authorized monitoring or settlement. Deduplicate by event and
-  owner state. The project chat owns workers and, at L2 or L3, the
-  [off-hours queue handoff](references/project-chat.md#keep-pushing-toward-completion).
+  owner state. The project chat owns workers and [queue runs](references/project-chat.md#queue-runs)
+  at every level. If it stops at handoff, direct it to continue through merge.
 - Verify direct human authorization and destination before cross-chat sends. Hold
   affected dispatch if ownership or scope is uncertain. Preserve active assignments
   and open decisions during transitions. Identify the originating shared chat and

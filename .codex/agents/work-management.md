@@ -39,15 +39,13 @@ explicit outcomes and existing commitments. Levels are cumulative where applicab
 
 | Target | Evidence required |
 | --- | --- |
-| L1 Code complete | All required implementation PRs locally validated, review-ready and handed to the merge queue. |
-| L2 Deployed | L1 plus the required changes merged and live in production with deployment health checks passing. |
+| L1 Code complete | All required implementation PRs merged into the repository’s default branch. |
+| L2 Deployed | L1 plus the required changes live in production with deployment health checks passing. |
 | L3 Verified | L2 plus production acceptance criteria demonstrated and evidence recorded, including any required human acceptance. |
 
-For implementation, L1 ends at handoff. Verify the PR links, ready state,
-correct bases and author checks. An eligible open PR counts immediately,
-including a stacked PR. Do not wait for a queue run, hosted CI, review approval
-or merge. Drafts, local branches and closed unmerged PRs do not count.
-Already landed work counts. The queue owns review, CI repairs and merging.
+Verify that each required change reached the default branch, including through
+a stack or a replacement PR. Already landed work counts. Handoff, approval,
+mergeability and merging into an unmerged parent are intermediate states.
 
 Every ticket needs a concrete outcome and a way to prove it. Standalone
 investigations, decisions and explicitly scoped non-PR work finish on their
@@ -170,7 +168,8 @@ Do not apply `noautomerge` without my explicit approval for that PR or a clearly
 #### PR delivery ownership in project workflows
 
 1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with ticket and dependency links. Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
-2. **The PR merge queue owns ready PRs.** At L1, hand off and move on without starting or monitoring a queue run, including the off-hours supervision path. At higher levels, follow queue outcomes as needed. The existing automation handles risk assessment, review, finding resolution, CI and conflict repair, final review, and merging under its policy, excluding drafts and treating `noautomerge` as a merge hold. After readiness, the owning project chat reports downstream issues. The queue may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat) for advice and owns repair implementation. Other workflows consume its outcomes; queue execution uses the scheduled automation or an explicit invocation. Only at L2 or L3 may owning project chats use standing authorization to launch a separate off-hours queue chat under the [supervision protocol](../skills/project-supervise/references/project-chat.md#keep-pushing-toward-completion), using the existing user-approved bounded invocation and verified repository. This may process the user's repository-wide eligible PRs. Preserve the queue's admission, risk, review, ownership and merge gates; change neither its saved automation nor its schedule. Explicit direct user requests remain normal overrides.
+2. **The owning project chat drives progress through merge at every level.** As soon as a ready PR needs review, repair or merge, monitor an active same-repository queue run or start one immediately under the [queue protocol](../skills/project-supervise/references/project-chat.md#queue-runs). This is standing authorization for a separate queue chat at any time on any day using the approved repository-wide invocation. Continue other work in parallel. Recheck outstanding PRs when a run ends and restart for remaining actionable work.
+   The queue owns risk assessment, review, CI and conflict repairs, finding resolution and merging. It may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat). Preserve admission, ownership and merge gates, draft exclusions and `noautomerge` holds. Explicit user directions take precedence.
 3. **The shared supervisor owns oversight.** Check progress and plan alignment, steer the owning project chat within scope, and raise blockers to the user. The project chat handles worker coordination. Distinguish authored PRs from queue work, deployment, and operational acceptance. Follow the owning workflows for those actions.
 
 #### PR independence and dependency stacking

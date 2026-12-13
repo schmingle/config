@@ -16,9 +16,9 @@ Resolve the [completion level](../../agents/work-management.md#completion-levels
 before evaluating readiness. State the target with the verdict. Apply all three
 assessments and the completion evidence below to outcomes required through
 that level. Report later gaps separately unless they affect the target.
-At L1, assess whether every implementation PR can be locally validated and
-submitted for review, including on a stack. Later CI, review, merge or rollout
-work alone does not create an L1 checkpoint.
+At L1, assess the path through review, CI and merge to the default branch,
+including stacks. Routine queue processing needs no manual checkpoint.
+Deployment and live acceptance belong to later levels.
 If a higher-level prerequisite prevents completion, identify it as a checkpoint
 when well defined. Name what would release it without soliciting that action.
 If no work applies at this level, verify that conclusion, give all three

@@ -16,7 +16,9 @@ Reach the outcome in as few steps as reasonably possible. Implement, test locall
 
 Apply [delivery planning](../../agents/work-management.md#delivery-planning). Reuse pipeline evidence at the requested level. Before waiting or reporting progress exhausted, check all remaining in-scope work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
 
-At L1, implementation ends when all required PRs are [handed to the queue](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows). Verify the PR links, bases and ready status. Do not start or monitor queue runs or wait for hosted CI, review or merge. Leave repairs and merging to the queue. At L2 and L3, follow outcomes as needed. Complete any in-scope non-PR outcomes at the requested level against their own criteria.
+At every level, [drive PR Merge Queue through merge](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows). Whenever a ready PR needs review, repair or merge, monitor the active run for this repository or start one immediately, any day or time. Recheck after each run and relaunch for outstanding actionable PRs while continuing implementation and stacking. Leave repairs and merging to the queue.
+
+L1 requires verifying all required changes are merged into the default branch, including the full stack. Complete non-PR outcomes against their own criteria.
 
 Minimize context consumption. Prefer targeted reads, incremental checks and evidence links. Avoid repeating completed investigations or importing extensive logs into this chat.
 

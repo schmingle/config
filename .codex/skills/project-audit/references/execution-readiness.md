@@ -89,10 +89,11 @@ unless an outside action is required.
 
 Use the [completion levels](../../../agents/work-management.md#completion-levels)
 to select applicable outcomes, including individual checks within a mixed ticket.
-For L1 implementation, look for a path to review-ready queue handoff.
-Verify completed handoffs from PR state, base and local validation evidence.
-A stack awaiting review or a merge decision can already satisfy L1.
-Use the table below for full closure, which can remain pending after handoff.
+For L1 implementation, assess whether all required changes can reach the
+default branch through the queue. Identify concrete merge barriers without
+requiring completed merges for readiness. For completed work, verify the
+entire stack landed. Use the table below for full closure, which can remain
+pending after merge.
 
 For each applicable criterion, identify the expected result, how to check it,
 what evidence would prove it and who verifies it. Distinguish missing proof
