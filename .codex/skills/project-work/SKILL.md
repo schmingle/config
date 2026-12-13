@@ -12,7 +12,13 @@ Use Linear as the source of truth. Apply [automatic ticket and parent status tra
 
 Act as coordinator. Delegate substantial execution tasks to fresh subagents without inherited conversation history. Give each a compact assignment and require concise results with supporting evidence. Reuse subagents for related follow-ups. Handle lightweight work directly.
 
-Reach the outcome in as few steps as reasonably possible. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
+Apply [supervised delivery](../../agents/work-management.md#supervised-delivery).
+Reuse agreed assumptions and risk tolerance in dispatches. Surface any new
+material assumptions separately from facts before changing course. If an
+operational step looks avoidable, propose the faster complete path before
+changing the approved plan. Do not invent a wait or silently omit cleanup.
+
+Pursue the fastest complete outcome at the requested level. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
 
 Apply [delivery planning](../../agents/work-management.md#delivery-planning). Reuse pipeline evidence at the requested level. Before waiting or declaring a blocker, evaluate prerequisite PRs, splitting or restacking existing PRs, alternative implementations and independent work. Pursue viable in-scope options without asking for stacking approval. Coordinate ready PR changes with the queue. If a material scope change is needed, propose it promptly and continue unaffected work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
 

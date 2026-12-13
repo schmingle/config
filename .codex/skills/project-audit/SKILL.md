@@ -68,8 +68,9 @@ after authorized edits.
    work. Map remaining outcomes to ordered leaves, intended executors and
    checkpoints. Challenge avoidable waits. Identify safe independent work.
 3. Evaluate [delivery efficiency](references/delivery-efficiency.md) against
-   the simplest safe alternative. Challenge checks and waits already covered
-   by the delivery pipeline. Require a concrete simplification for each
+   the fastest complete alternative. Apply the supervised efficiency test
+   even when every checkpoint has an owner. Challenge checks and waits
+   already covered by the delivery pipeline. Require a concrete simplification for each
    material efficiency finding.
 4. Give **contract sufficiency**, **execution readiness** and
    **delivery efficiency** separate verdicts
@@ -98,8 +99,11 @@ Do not recommend starting the whole scope just because a subset is executable.
 
 ## Report
 
-Lead with the linked scope, overall verdict and decisive reason. Keep all three
-underlying verdicts visible in one line. Include only relevant details:
+Lead with the linked scope. Before the verdict, briefly separate material
+assumptions from verified facts under [supervised delivery](../../agents/work-management.md#supervised-delivery).
+Omit this only when no assumptions affect the verdict or recommendation.
+Give the overall verdict and decisive reason. Keep all three underlying
+verdicts visible in one line. Include only relevant details:
 
 - **Required corrections** with affected IDs, evidence and smallest fixes.
 - **Start now** with executor, first actions in dependency order and useful

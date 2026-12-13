@@ -29,6 +29,28 @@ before applying SQL, stack a dedicated table drop after removing all access,
 including implicit reads. Check whether other consumers deploy separately.
 Require a specific gap in automated evidence to justify extra verification.
 
+## Supervised efficiency test
+
+For supervised scopes only, apply [supervised delivery](../../../agents/work-management.md#supervised-delivery).
+Compare time to the full outcome against a path with no manual intervention.
+Challenge every required extra deployment, pre-merge wait, pause, cutover,
+activation, manual verification and temporary compatibility layer.
+
+For each material exception, show what breaks without it, who is exposed,
+likelihood, consequence and recovery cost, and why code or existing automation
+cannot handle it more cheaply. Charge the plan for coordination, delay and
+cleanup. A named operator or documented procedure alone proves no necessity.
+Preserve real safety constraints and user decisions. Distinguish a required
+sequence from incidental deployments the pipeline handles itself.
+
+Give delivery efficiency **Gaps found** if a materially faster viable path
+preserves correctness, acceptance and cleanup, or an avoidable control costs
+more than the harm it prevents. Name the alternative. If decisive evidence
+is missing, use **Unverified** unless a gap is already established. Never
+assume uninterrupted service is required or that irreversible harm is acceptable.
+
+## Verdict for all scopes
+
 Mark **Gaps found** when a simpler safe alternative materially reduces delay,
 complexity or maintenance. For each finding, state the current constraint,
 smallest simplification, benefit and residual risk. Obtain approval before

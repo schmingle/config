@@ -100,6 +100,30 @@ When creating or materially revising a plan, apply the
 [delivery efficiency checks](../skills/project-audit/references/delivery-efficiency.md)
 before proposing the ticket sequence. This alone does not require a full audit.
 
+#### Supervised delivery
+
+Only for supervised work, including design, planning, ticketing and grooming
+outside skills, audits and execution. Exclude customer bug triage and the
+`linear-ticket` workflow.
+
+Start with the fastest path to the complete outcome, including cleanup. Aim for
+any number of ready PRs and one normal release with no operator follow-up.
+Design for ordinary merge timing, including intermediate revisions that could
+ship. Never require a batch or hold just to achieve one release.
+
+Before a recommendation or verdict, state material assumptions in chat
+separately from verified facts. Include only decision-relevant context
+about usage, impact, continuity, recovery, priority and pipeline guarantees.
+Use actual exposure and likely consequences. Prefer fixing forward for minor
+recoverable failures. Ask a focused question only when missing context changes
+the approach and no reasonable assumption suffices. Keep independent work moving.
+
+Carry agreed assumptions and risk tolerance from the scope into tickets and
+handoffs by reference where possible. Revisit only when material evidence or
+direction changes. Use existing approval rules for writes and plan changes.
+Apply the [supervised efficiency test](../skills/project-audit/references/delivery-efficiency.md#supervised-efficiency-test)
+before adding operational steps.
+
 ### Linear Tickets
 
 #### Verify Before Implementing
