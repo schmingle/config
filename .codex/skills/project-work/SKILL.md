@@ -1,10 +1,12 @@
 ---
 name: project-work
-description: Work through one or more Linear tickets, one or more milestones, or a project to the requested completion level. Defaults to L1. Explicit invocation only.
+description: Requires an explicit Linear scope of tickets, milestones or a project. Defaults to L1 (Code complete). Explicit invocation only.
 disable-model-invocation: true
 ---
 
-Complete the requested Linear scope through the requested [completion level](../../agents/work-management.md#completion-levels). Accept one or more tickets, one or more milestones, or a project by ID, link or unambiguous name. Include required child tickets within scope. Default to L1 (Code complete). Accept L2 (Deployed) or L3 (Verified).
+Require an explicit Linear scope of one or more tickets, one or more milestones, or a project by ID, link or unambiguous name. If the scope is missing or ambiguous, ask before starting. Include required child tickets within scope.
+
+Complete that scope through the requested [completion level](../../agents/work-management.md#completion-levels). Default to L1 (Code complete) when the level is omitted. Accept L2 (Deployed) or L3 (Verified).
 
 Use Linear as the source of truth. Follow the approved plan. Verify relevant prerequisites before execution. Do not run project-audit unless explicitly requested, including when resuming from a pause.
 
