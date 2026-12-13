@@ -1,65 +1,23 @@
 ---
 name: project-work
-description: Execute a bounded batch of approved Linear project tickets in the current project chat, without supervision. Explicit invocation only.
+description: Work through one or more Linear tickets, one or more milestones, or a project to the requested completion level. Defaults to L1. Explicit invocation only.
 disable-model-invocation: true
 ---
 
-# Project Work
+Complete the requested Linear scope through the requested [completion level](../../agents/work-management.md#completion-levels). Accept one or more tickets, one or more milestones, or a project by ID, link or unambiguous name. Include required child tickets within scope. Default to L1 (Code complete). Accept L2 (Deployed) or L3 (Verified).
 
-Use the current chat for a single batch. Follow the shared
-[implementation ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
-and [plan permissions](../project-audit/references/project-contract.md#plan-and-state-permissions).
+Use Linear as the source of truth. Follow the approved plan. Verify relevant prerequisites before execution. Do not run project-audit unless explicitly requested, including when resuming from a pause.
 
-## Parameters
+Act as coordinator. Delegate substantial execution tasks to fresh subagents without inherited conversation history. Give each a compact assignment and require concise results with supporting evidence. Reuse subagents for related follow-ups. Handle lightweight work directly.
 
-- `count=5` caps distinct leaf tickets taken on during the run. Accept a positive
-  integer via `count=N` or plain language. Reject invalid or conflicting counts
-  before dispatch. The cap does not set concurrency.
-- Optional project, milestone, or ticket IDs/links narrow the batch. A named ticket
-  list is the full selection boundary. If more named tickets qualify than the cap
-  allows, report the remainder as next work.
+Maximize code completion before deployment. Keep making progress through independent work, PR preparation and justified dependency stacking. Use the existing PR merge queue and invoke it when necessary under the [queue rules](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows).
 
-## Flow
+Minimize context consumption. Prefer targeted reads, incremental checks and evidence links. Avoid repeating completed investigations or importing extensive logs into this chat.
 
-```mermaid
-flowchart TD
-    A[Resolve project and approved scope] --> B[Select ready leaf tickets]
-    B -->|Ready work| C[Execute within the batch cap]
-    C --> D[Report]
-    B -->|None ready| D
-    A -->|Unclear scope or authority| D
-```
+For temporary dependencies, wait and recheck at sensible intervals. Continue other productive work whenever possible.
 
-- **Resolve scope.** Verify the Linear workspace, project contract, and current
-  authorized milestone. Use an explicit target first, then the unambiguous project
-  in this chat. If scope or authority is unclear, ask only for the missing decision
-  after checking available records. Invocation authorizes the in-scope batch within
-  existing safeguards. New milestone entry, plan amendments, manual Linear writes,
-  deployment, and production actions require applicable separate authority.
-- **Select ready leaves.** Check live tickets, dependencies, acceptance evidence,
-  and existing chat, worker, branch, and PR ownership as applicable. Use dependency
-  order and then project priority. Skip work owned elsewhere or already in the merge
-  queue. Report why explicitly named tickets cannot start. Select only approved leaves
-  that pass the shared gate. A prerequisite outside the selection may block work.
-- **Execute.** Work directly or delegate leaves in parallel after checking dependencies,
-  overlapping code or tests, and shared runtime state. Sequence conflicts. Give each
-  leaf one verified owner and each repository assignment a dedicated isolated worktree.
-  Reuse suitable in-flight work owned by this chat. Each leaf delivers
-  one PR or one concrete non-PR outcome. Propose a missing leaf or material scope or
-  approach change before taking the affected action. Keep approved independent work
-  moving. Recheck dependencies as work settles and take eligible work up to `count`.
-- **Report.** Hand review-ready PRs to the existing merge queue under
-  [shared PR ownership](../../AGENTS.md#pr-delivery-ownership-in-project-workflows).
-  Verify non-PR outcomes against their criteria. Report ticket links, PRs or result
-  evidence, exact blockers, and next eligible work. End once the batch has been handed
-  to the queue, verified, or blocked, and no eligible work can advance within the cap.
-  Work stays in this chat and creates no supervision schedule or cross-chat handoff.
+At L1, do not initiate or request production deployments, release trains or production verification. At any level, preserve approval requirements. If a higher-level prerequisite prevents completion, exhaust independent work and report the remaining dependency.
 
-## Completion Check
+Report meaningful progress and actionable blockers concisely.
 
-Before ending the turn, check your work.
-
-- **Done.** Verify selected outcomes and account for each selected or explicitly named ticket.
-- **Great.** Link the evidence and surface only decisions or blockers that affect progress.
-
-Resume the first actionable gap and recheck once within the original scope and batch cap.
+Stop when the requested level is achieved or no authorized work or credible wait remains. Distinguish target reached from progress exhausted. Preserve full ticket acceptance criteria.
