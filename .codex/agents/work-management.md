@@ -26,7 +26,7 @@ disregard evidence or change recorded priorities without approval.
 3. **Labels track ongoing workstreams.** Use labels such as Foundation, Recruiting, Security, and Ops for continuing categories of work. Tickets can carry these labels without belonging to a project. Use a project when a finite initiative emerges within a workstream.
 4. **Pins reflect current focus.** The user generally focuses on one or two big rocks at a time. Keep roughly two or three major priorities pinned in Codex; use Linear to track the rest. Do not change pins without a request.
 5. **Make switching easy.** Keep each project's current state, next action, blockers, consequential decisions, and important links easy to find. A fresh Codex chat should be able to recover the project contract and work evidence from Linear; workflow runtime state may live in native chats and automations.
-6. **Maintain state; preserve the approved plan.** Follow the shared [plan and state permissions](../skills/project-audit/references/project-contract.md#plan-and-state-permissions): reconcile verified statuses, PR links, evidence, and observed blockers within the owning workflow's write authority, including the [supervised implementation gate](#linear-writes-during-supervised-implementation). Changes to the approved project contract or ticket specifications require human approval. Reuse concrete approvals already given. Prefer native fields and integrations, reserving comments for significant outcomes, exceptions, or decisions needing attention. Distinguish implementation, deployment, and operational acceptance; never infer human acceptance from implementation progress. Unchanged records need no writes. Project posts follow the [status update policy](#project-status-updates).
+6. **Preserve the approved plan.** Apply [Linear content and status](#linear-content-and-status) in ordinary chats, skills, delegated work and automations. Distinguish implementation, deployment and operational acceptance.
 7. **Keep shared status updates quick to read.** Follow the project status update policy below for project posts. For other external status updates, aim for a five-second scan and at most 30 seconds to read, leading with the outcome, blocker, or next action and linking supporting detail. These limits do not apply to useful shared supervisor or project-chat replies and worker execution reports, which may be detailed when useful, or to project contracts, ticket specifications, and PR descriptions requiring sufficient context.
 
 Keep project management in Linear and maintained technical documentation beside the code.
@@ -115,10 +115,15 @@ before proposing the ticket sequence. This alone does not require a full audit.
 - **Execute approved project plans through leaf tickets.** Each leaf owns exactly one PR or one concrete non-PR outcome. Parents group work. Follow the [readiness gate](../skills/project-audit/references/execution-readiness.md#implementation-ticket-gate) for splits, plan changes, and missing steps.
 - **Prefer a one-to-one mapping between implementation tickets and PRs elsewhere.** Split work into scoped tickets or sub-issues as needed, with a clear outcome and validation for each implementation ticket. Parent tickets may track the combined outcome. Preserve coherent, atomic changes and existing work; explain necessary exceptions. Follow the owning workflow's authorization and limits; creating, splitting, or reorganizing tickets in an approved project plan requires approval for that change.
 
-Check the creator before editing a Linear ticket description. For tickets created by
-someone other than me, show me the proposed description change and obtain my explicit
-approval before editing.
-Follow the [supervised Linear write rules](#linear-writes-during-supervised-implementation) during supervised work.
+#### Linear content and status
+
+- Follow the [writing guide](writer.md#guide-location) for Linear content. Keep projects and tickets concise, clear and simple. Prefer lists for steps, criteria and related items.
+- Default to append-only content. Show the proposed change and destination and get my approval before editing any description, revising existing text, changing a plan or restructuring work, regardless of author. Approval to implement does not authorize rewriting the plan.
+- Use a new comment for a material update. Skip routine progress chatter. Show me the exact final text and destination of every Linear comment, reply or project post and wait for my explicit approval before publishing. Changed text or destination needs fresh approval. Approval to post never amends the plan. A schedule, workflow or silence cannot approve a post.
+- During authorized execution, the owner keeps ticket status current automatically. Reuse integration updates, check current state before writing, change only the status and verify the result. Respect read-only requests, explicit holds and concurrent work. Avoid duplicate writes and regressions.
+  - When actual work starts, mark the ticket **In Progress** and check every ancestor. Mark each unstarted ancestor In Progress without regressing more advanced ones. Planning, audit and assignment alone do not start work.
+  - When implementation enters review, mark the implementation ticket **In Review**. A single child's review does not advance the parent.
+  - Mark a ticket **Done** only when its own criteria are met and all children, if any, are Done. Check the complete child list even when working directly on a parent. After completion, apply the same test up the hierarchy until a requirement is unmet or unverified. Never infer project completion from ticket status alone.
 
 #### Close Tickets
 
@@ -126,16 +131,11 @@ Assess ticket closure against the ticket’s own criteria using [existing delive
 
 ### Linear writes during supervised implementation
 
-Agents primarily implement the approved tickets and deliver PRs. Include ticket identifiers
-and links in PRs and rely on Linear's integrations for routine linking and status tracking.
-Manual creation or editing of tickets/projects, meaningful plan changes, ticket comments,
-and project updates require the user's approval or explicit instruction covering that action.
-This includes manual status and link edits. Instructions may come from the user in chat or
-an automation, or be relayed within that same authorized scope. A relay cannot grant additional
-authority. A generic supervision invocation alone does not authorize these writes.
-Record findings and proposals in the owning project chat for the shared supervisor
-while continuing independent approved implementation. Other workflows retain their
-explicitly authorized scope.
+Use the [automatic ticket transitions](#linear-content-and-status) during supervised
+implementation. The owning chat coordinates status with workers and PR integrations.
+Include ticket IDs and links in PRs. All other manual Linear writes need explicit
+authority covering the action. Relays preserve the original scope and approval
+requirements. Keep proposals in chat and continue independent approved work.
 
 ### Pull Requests
 
@@ -198,7 +198,7 @@ Before exceeding three open PRs in a chain, check for unnecessary edges or separ
 
 ### Project status updates
 
-These rules govern authorized posts; cadence alone does not authorize publication.
+Apply [publication approval](#linear-content-and-status) to every post, including urgent updates. Cadence never authorizes publication.
 
 1. **Batch meaningful changes.** Publish routine project status updates at most once every two hours, measured from the last published project update, including exceptions. Count a later edit timestamp only when it represents a meaningful published revision. Post only meaningful accumulated changes to project progress, outlook, or next action; unchanged runs skip posting even after two hours. Do not bypass this cadence by editing an existing status update or substituting project comments.
 2. **Keep exceptions narrow.** Only a genuinely urgent project risk or verified project completion may justify an immediate post. Do not repeat unchanged exceptions. Routine blockers, questions, pauses, stops, resumes, handoffs, worker dispatches, checkpoints, or individual PR/CI changes do not bypass the cadence. Record requests for human input promptly in the owning project chat so the shared supervisor can raise them. Use the relevant ticket when the owning workflow permits, without an extra project post.
@@ -243,4 +243,4 @@ Apply these directions:
 2. **Always include Key Decisions.** State explicitly if none have been identified. Treat decided choices as constraints and propose changes before departing from them. Keep assumptions and open decisions visibly distinct from commitments.
 3. **Separate results from proof.** KRs describe what must become true. Completion validation explains how to demonstrate it. Use user stories for capabilities and appropriate operational, recovery, reconciliation, or performance checks for other outcomes.
 4. **Make phases govern execution.** Represent each phase with a native Linear milestone, named for its intended end state or specific initiative. Preserve its core intention and exit condition so assigned tickets can be checked for alignment. Parent tickets group scoped initiatives needing subtasks; do not use them as phase containers. Identify meaningful dependencies and parallel work.
-5. **Maintain one current contract.** Refresh the description when approved goals, decisions, or approach change. Use native milestones and tickets for detailed tracking. Keep current progress, next actions, blockers, and requests for the user in the records permitted by the owning workflow. The latest published project update is a concise summary under the reporting policy, with supporting evidence in linked records.
+5. **Maintain one current contract.** When goals, decisions or approach change, propose any needed description edit for approval. Use native milestones and tickets for detailed tracking. Keep current progress, next actions, blockers, and requests for the user in the records permitted by the owning workflow. The latest published project update is a concise summary under the reporting policy, with supporting evidence in linked records.

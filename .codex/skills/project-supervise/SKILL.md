@@ -112,7 +112,7 @@ person after accounting for stacking, automated checks and release ordering.
    missing, keep the project open and advance the next approved step. Request
    final acceptance only when the other requirements are satisfied. If required,
    verify and cite the designated human’s acceptance in the owning chat before
-   declaring Done. Closure and other Linear writes require separate authority.
+   declaring Done. Apply [automatic ticket and parent transitions](../../agents/work-management.md#linear-content-and-status). Project closure and other writes require separate authority.
 
 ### Keep Pushing Toward Completion
 

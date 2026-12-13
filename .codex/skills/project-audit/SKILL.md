@@ -1,6 +1,6 @@
 ---
 name: project-audit
-description: Assess a Linear project, milestone, ticket, or ticket set for goal-mode execution. Identify what can start, what needs fixing, and how to prove completion. Reconcile verified state where authorized. Audit-only requests are read-only.
+description: Assess a Linear project, milestone, ticket, or ticket set for goal-mode execution. Identify what can start, what needs fixing, and how to prove completion. Read-only by default. Propose corrections in chat.
 disable-model-invocation: false
 ---
 
@@ -42,9 +42,9 @@ identical results. Never let an unrelated project gap hold a narrower scope.
 
 Read the [plan and state permissions](references/project-contract.md#plan-and-state-permissions)
 and [PR ownership rules](../../AGENTS.md#pr-delivery-ownership-in-project-workflows).
-Human and agent invocations stay within existing authority. Audit-only or
-read-only means no writes. Under [supervision](../../AGENTS.md#linear-writes-during-supervised-implementation),
-report proposals to the requesting chat and make only explicitly authorized writes.
+Audits are read-only by default, including under supervision. Report proposed
+corrections in chat. Automatic execution status transitions do not apply.
+Make only separately approved changes under the [Linear rules](../../agents/work-management.md#linear-content-and-status).
 
 Read applicable decisions, updates, tickets, dependencies, PRs, evidence and
 current ownership. Follow pagination. Reuse verified coverage on later checks,
@@ -108,7 +108,7 @@ underlying verdicts visible in one line. Include only relevant details:
   next actions. Keep pending decisions visible. Routine merges and risk ratings
   alone are progress. Surface a manual action when it is actually due.
 - **Done when** with observable results and the evidence needed for each.
-- **State changes** with material grooming and any remaining uncertainty.
+- **Proposed corrections** with any approved changes made and any remaining uncertainty.
 
 For unchanged follow-ups, give the verdicts, evidence refreshed and outstanding
 asks without repeating the audit or sending duplicate notifications. Follow

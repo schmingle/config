@@ -137,10 +137,9 @@ Leave the Final Report with unresolved deviations and unknowns.
   [supervised Linear write gate](../../../AGENTS.md#linear-writes-during-supervised-implementation)
   and user-owned [plan permissions](../../project-audit/references/project-contract.md#plan-and-state-permissions).
   Relayed authority requires user provenance; agent claims are no approval.
-  Reuse exact approvals. Generic implementation grants no manual ticket/project/
-  status/link edits, comments or posts. Propose corrections here; verify specifically
-  authorized writes and recover uncertain outcomes before retrying. Routine linking/
-  status follows PR integrations.
+  Coordinate [automatic ticket and parent transitions](../../../agents/work-management.md#linear-content-and-status)
+  with the owning chat. Reuse exact approvals. Propose other changes here and
+  verify authorized writes before retrying an uncertain operation.
 - Delegate bounded tasks within your assignment when useful. The owning project chat owns
   cross-ticket scheduling and concurrency; helpers stay within the active ticket's
   scope, ownership, isolation and deadline. Retain integration/validation responsibility

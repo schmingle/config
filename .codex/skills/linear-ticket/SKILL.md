@@ -11,23 +11,25 @@ disable-model-invocation: true
 
 Find work for the current user, handle staleness, and deliver one bounded outcome.
 Compare actionable tickets before choosing one; report critical questions without an interview.
-Triage and deliver efficiently with minimal necessary communication. Comment when participant
+Triage and deliver efficiently with minimal necessary communication. Propose a comment when participant
 input is needed, ownership is redirected, or another meaningful exception warrants an update.
 
 When executing an approved project plan, apply the
 [project ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate).
 Hold affected implementation pending material decisions or a verified saved estimate.
-Leave non-PR leaves to their owners. During supervision, the
-[Linear write rules](../../AGENTS.md#linear-writes-during-supervised-implementation) govern all stages.
+Leave non-PR leaves to their owners. The
+[Linear content and status rules](../../agents/work-management.md#linear-content-and-status) govern all stages, including automated runs.
+During supervision, also apply the [supervised write limits](../../agents/work-management.md#linear-writes-during-supervised-implementation).
 
 ## Permissions
 
-- Leave ticket descriptions unchanged unless the user explicitly requests a specific edit.
-  Use permitted comments for participant-facing updates; put implementation decisions and
+- Preview the exact comment and destination for approval before every post,
+  including required questions, handoffs and cancellation notices. Keep drafts
+  in chat pending approval. Only actual publication starts a response window.
+  Continue independent work. Keep implementation decisions and
   validation details in the PR. Keep Codex chat links, approval provenance, and workflow
   bookkeeping in chat or private checkpoints, not Linear.
-- Honor read-only/report-only limits. Normal runs authorize Linear assessment/updates,
-  eligible stale cancellations, and one ticket's implementation/commits/pushes/PR
+- Honor read-only/report-only limits. Normal runs authorize assessment, permitted triage updates and one ticket's implementation/commits/pushes/PR
   handoff. Exclude merging, auto-merge, deployment, production writes, project creation/
   reorganization, email/SMS/Slack messages,
   and automation changes. Readiness/silence isn't
@@ -140,7 +142,7 @@ A ticket-specific human request, acknowledgement, or commitment is
   explicit commitment, current investigation, then responsibility for the affected area. If multiple intended owners
   remain tied, choose the first named in the original human request, not an agent summary or
   generated offer. Exclude incidental mentions, reviewers, FYIs, and people who declined.
-  When an intended owner is established, set and verify one assignee, then post one Linear comment; FYI-mention
+  When an intended owner is established, set and verify one assignee, then propose one Linear comment. FYI-mention
   the other intended owners using verified native mentions, except the user posting it.
   Add those owners as subscribers through a supported interface, preserving existing subscribers,
   and verify the result. Mentioning alone isn't subscription proof; report unavailable or
@@ -157,12 +159,12 @@ explicit handoff. Reconcile verified superseding handoffs first; otherwise, if t
 active or no takeover signal exists, stop and omit the ticket. Age, silence, or routine PR activity alone
 doesn't establish dropped work. Investigate credible signals and later human handoffs without
 overwriting ownership from weak inference. For a plausible takeover, confirm work remains relevant and
-  inspect discussion, PRs, and project/worker activity. Post one Linear handoff offer in the
+  inspect discussion, PRs, and project/worker activity. Propose one Linear handoff offer in the
   user's voice: "Are you still working on this? I can take it if not. Unless you'd prefer to
-  keep it, I'll pick it up after [date/time]." Mention the owner and set a deadline two business
-  days after publication (Monday–Friday, preserving local time in America/Chicago).
+  keep it, I'll pick it up in two business days." Mention the owner. Calculate the deadline
+  two business days from the original server publication time (Monday–Friday, preserving local time in America/Chicago).
   On a later normal run, after that deadline, recheck replies, assignment, and activity; only
-  then assign to the user and comment on the handoff if no objection or competing activity.
+  then assign to the user and propose a handoff comment if no objection or competing activity.
   A clear earlier acceptance permits immediate handoff.
   Don't reset the window or duplicate offers. No new schedules or waiting for replies.
 
@@ -186,16 +188,18 @@ aren't competing ownership. Assignment changes don't override scope, size, or re
 
 Compare a prioritized shortlist before selecting work. Use metadata to rank candidates and
 deeply assess enough to make a sound choice, starting with likely ready user-owned tickets.
-Treat `count` as a ceiling. Reserve assessment slots for required parents and a change
-slot for likely implementation before discretionary writes on other tickets. Give assessed
+Reserve assessment and change slots for the likely implementation ticket and its
+eligible ancestors before discretionary writes. Status propagation respects direct
+project membership and both `count` limits. Report skipped transitions and why.
+Give assessed
 tickets a disposition and keep unassessed inventory queued. Check relevant attachments, dependencies,
 PRs, access, intended behavior, size, and verification. Finish obtainable checks that could
 change selection or unblock delivery. Human-prepared work needs no prior workflow triage.
 Use these dispositions.
 
-- **Stale:** Apply the age policy, recheck, post a first-person reasoned comment, then set
-  native Canceled. Distinguish stale/unprioritized from fixed; invite reopening with current
-  impact/example. Verify both writes and reconcile partial failures before retrying.
+- **Stale:** Apply the age policy and recheck. Propose cancellation and a first-person
+  comment distinguishing stale work from a fix and inviting reopening. Obtain approval
+  for both actions before posting and setting Canceled. Verify both writes and reconcile partial failures before retrying.
 - **Actionable:** Ready or safe for Review-and-clarify. Technical uncertainty may proceed
   with safe defaults, clarification questions, or a material approach-difference notice.
 - **Hold.** Identify the specific requirement, prerequisite, access issue, or authorization
@@ -217,21 +221,20 @@ human instruction; preserve genuine STOP/keep-open directions. Creation age sets
 not proof of a fix:
 
 - **Under 4 weeks (28 days):** Normal triage.
-- **4 to under 12 weeks:** Lean toward cancellation for resolved, superseded, abandoned,
+- **4 to under 12 weeks:** Lean toward proposing cancellation for resolved, superseded, abandoned,
   or unprioritized need. Ask the user once in this chat if uncertainty could change the result.
-- **12 weeks (84 days) or older:** Default to cancellation unless the bounded check finds
+- **12 weeks (84 days) or older:** Default to proposing cancellation unless the bounded check finds
   meaningful persisting impact, renewed demand, active commitment, or a live dependency.
   Cite ticket-specific retention evidence and continue triage. An active project, related product
   interest, or an unanswered agent question alone is insufficient; apply the stale default once
   required ownership/relevance checks pass rather than inventing an indefinite hold.
 
-For a participant demand-confirmation question published under existing comment authority
+For a participant demand-confirmation question published with user approval
 on an old request, allow **five calendar days from its original ticket server publication**.
 User-directed demand decisions stay in chat and require an answer or explicit direction. Edits and reruns preserve the deadline;
 an open window takes precedence over age-based cancellation. At expiry, recheck replies
 and relevance. If demand remains unconfirmed and there is no persisting impact, active
-commitment, live dependency, or explicit keep-open direction, post a brief reason, invite
-reopening with current requirements, and cancel within the existing ownership rules.
+commitment, live dependency, or explicit keep-open direction, follow the Stale approval process above.
 Missing access or an unverifiable deadline requires investigation, not cancellation.
 
 Unknown creation time blocks age-based cancellation; missing access/ownership isn't
@@ -319,9 +322,9 @@ Continue until a review-ready handoff, a concrete blocker that prevents further 
 or a reached limit. If no candidate qualifies, state the comparison coverage and reason.
 
 Before implementing, trace the reported case through relevant acceptance behavior to surface
-likely questions, policy conflicts, and material approach differences. Post an optional start
+likely questions, policy conflicts, and material approach differences. Propose an optional start
 comment only for meaningful information to the ticket creator; required participant questions
-are posted even when directed elsewhere. Combine relevant approach details and questions.
+need approval even when directed elsewhere. Combine relevant approach details and questions.
 Native status records routine starts.
 Ask user-directed questions/approvals in this chat. State the choice,
 recommendation, and whether safe work can proceed or affected work needs an answer.
@@ -336,11 +339,10 @@ checkouts intact rather than bypassing native protection.
 Follow repository isolation/authoring/testing guidance and protected-test approvals. Once
 selected, a new blocker doesn't permit choosing another implementation. Preserve/reuse
 existing branches/PRs. Where allowed, two-PR outcomes share acceptance, feedback timing, and combined validation.
-Confirm plan/assignment; new work enters Todo then In Progress, while resumed work keeps
-its lifecycle. Open only review-ready PRs with ticket links, behavior, approach, acceptance,
+Confirm plan and assignment. Apply the automatic ticket and parent transitions when work starts. Open only review-ready PRs with ticket links, behavior, approach, acceptance,
 and validation. Keep work in progress on the branch.
 
-For Review-and-clarify, publish participant questions before implementation.
+For Review-and-clarify, obtain approval and post questions before dependent implementation.
 Submit independently ready work immediately. Keep changes that depend on an
 answer on the branch until validated against feedback or a permitted safe
 default. Do not automatically apply or remove `noautomerge` for clarification.
@@ -354,7 +356,7 @@ scope, or unsafe unknowns still require approval before affected work.
 
 While feedback is pending, finish authorized safe work and keep the appropriate active ticket
 status. Report once safe work is complete or a limit is reached. At queue handoff, request review
-under repository policy and move to In Review. Post a delivery comment only when it conveys
+under repository policy and move to In Review. Propose a delivery comment only when it conveys
 meaningful new information to the ticket creator; PR readiness, CI and review handoff alone
 do not qualify. PR review follows the user's review workflow; never imply the creator is asked
 to review unless explicitly requested. The merge queue owns eligible PRs: observe/report without
@@ -455,9 +457,8 @@ Retry up to 2 times.
   offers/completion; stale cancellation reasons and reopening invitations; the first
   implementation update with the approach and known participant questions; and ready delivery.
   Apply creator relevance to optional start and ready-delivery comments as specified above;
-  required participant questions remain mandatory. Add a useful later PR link by editing
-  the initial implementation comment when one exists. Route other
-  proposed comments to the user here and await explicit instruction before publishing.
+  required participant questions still need approval. Use native PR links.
+  Never edit an earlier comment to append progress.
   Speak on the user's behalf in their voice, naturally and conversationally, following the
   [canonical writing guide](../../agents/writer.md#guide-location). Keep internal dialogue
   between the user and the agent out of ticket comments.

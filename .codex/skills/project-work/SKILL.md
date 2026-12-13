@@ -8,7 +8,7 @@ Require an explicit Linear scope of one or more tickets, one or more milestones,
 
 Complete that scope through the requested [completion level](../../agents/work-management.md#completion-levels). Default to L1 (Code complete) when the level is omitted. Accept L2 (Deployed) or L3 (Verified).
 
-Use Linear as the source of truth. Follow the approved plan. Verify relevant prerequisites before execution. Do not run project-audit unless explicitly requested, including when resuming from a pause.
+Use Linear as the source of truth. Apply [automatic ticket and parent status transitions](../../agents/work-management.md#linear-content-and-status) throughout execution. Keep proposed updates in chat until approved. Follow the approved plan. Verify relevant prerequisites before execution. Do not run project-audit unless explicitly requested, including when resuming from a pause.
 
 Act as coordinator. Delegate substantial execution tasks to fresh subagents without inherited conversation history. Give each a compact assignment and require concise results with supporting evidence. Reuse subagents for related follow-ups. Handle lightweight work directly.
 

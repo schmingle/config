@@ -126,8 +126,11 @@ stacking, handoffs, or status updates, read the relevant sections of the
 [work management guide](agents/work-management.md) before acting. Resolve
 this guide under the installed Codex home. These rules also apply outside skills.
 
-Get approval before creating projects, reorganizing work, changing an approved
-plan or ticket specification, or editing someone else's ticket description.
+Keep Linear content append-only by default. Get my approval before creating
+projects, reorganizing work, changing plans or editing any description.
+Preview each comment or post with its destination and wait for my approval.
+Follow [Linear content and status rules](agents/work-management.md#linear-content-and-status)
+in all workflows. Keep projects and tickets concise and use lists for related items.
 Do not change pins without a request. Distinguish implementation, deployment,
 and operational acceptance. Link tickets by their actual IDs.
 
@@ -143,8 +146,9 @@ Confirm scope, acceptance criteria, and intent before changing behavior.
 
 ### Linear writes during supervised implementation
 
-Manual Linear writes require explicit authorization covering the action.
-Supervision alone grants none. Apply the [full write rules](agents/work-management.md#linear-writes-during-supervised-implementation).
+Apply the [automatic ticket transitions](agents/work-management.md#linear-content-and-status)
+during authorized work. Supervision grants no other write authority.
+Follow the [full write rules](agents/work-management.md#linear-writes-during-supervised-implementation).
 
 ### PR delivery ownership in project workflows
 
