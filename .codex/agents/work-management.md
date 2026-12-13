@@ -78,6 +78,18 @@ checks with implementation. Remove redundant steps, tickets and handoffs.
 Leave review and integration to the queue and deployment sequencing to the
 normal release pipeline.
 
+When planning, grooming or executing, check what CI, the queue and each
+release path already guarantee. Express dependencies as source or commit
+order when the pipeline enforces the required runtime sequence. Account for
+consumers that deploy independently. Distinguish what merging triggers from
+what a subsequent release does.
+
+For validation, status and closure, reuse evidence that covers the relevant
+revision, environment and result. Refresh changing gates and investigate
+only remaining gaps. Ask for human verification only where required or
+where automation cannot establish the outcome and a person is needed.
+Propose removing redundant approved criteria before changing them.
+
 Default to one direct release with functionality enabled. Only the user
 initiates controlled rollouts or discretionary holds. Do not introduce manual
 checkpoints, rollout phases, feature flags or configuration switches to delay
@@ -112,7 +124,7 @@ Follow the [supervised Linear write rules](#linear-writes-during-supervised-impl
 
 #### Close Tickets
 
-Assess ticket closure against the ticket’s own criteria. Use merged PRs as implementation evidence and keep the ticket open while additional criteria remain unmet.
+Assess ticket closure against the ticket’s own criteria using [existing delivery evidence](#delivery-planning). Use merged PRs as implementation evidence and keep the ticket open while additional criteria remain unmet.
 
 ### Linear writes during supervised implementation
 
@@ -153,7 +165,7 @@ code generation, or browser downloads; perform the smallest preparation needed f
 correctness and required validation. State performed and deferred validation accurately.
 Follow the owning workflow's queue handoff without duplicating its qualification work.
 
-Do not apply `noautomerge` without my explicit approval for that PR or a clearly scoped set of PRs. The [linear-ticket clarification hold](../skills/linear-ticket/SKILL.md#select-and-deliver) is standing approval for that workflow only.
+Do not apply `noautomerge` without my explicit approval for that PR or a clearly scoped set of PRs.
 
 #### PR delivery ownership in project workflows
 

@@ -4,6 +4,9 @@ Start from the supplied goal, scope, constraints, decisions, approvals, source
 locations, and expected result. Use supplied evidence when sufficient; the brief
 is a starting point, not an exhaustive context package or a limit on investigation.
 
+For sequencing, risk or verification decisions, apply the repository’s delivery
+guidance and [delivery rules](work-management.md#delivery-planning).
+
 Select and read the instructions and evidence relevant to your task. Applicable
 repository, domain, testing, and authorization guidance remains mandatory. Trace
 callers, dependencies, history, tickets, and linked sources when uncertainty,

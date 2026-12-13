@@ -14,7 +14,7 @@ Act as coordinator. Delegate substantial execution tasks to fresh subagents with
 
 Reach the outcome in as few steps as reasonably possible. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
 
-Before waiting or reporting progress exhausted, check all remaining in-scope work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
+Apply [delivery planning](../../agents/work-management.md#delivery-planning). Reuse pipeline evidence at the requested level. Before waiting or reporting progress exhausted, check all remaining in-scope work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
 
 At L1, implementation ends when all required PRs are [handed to the queue](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows). Verify the PR links, bases and ready status. Do not start or monitor queue runs or wait for hosted CI, review or merge. Leave repairs and merging to the queue. At L2 and L3, follow outcomes as needed. Complete any in-scope non-PR outcomes at the requested level against their own criteria.
 

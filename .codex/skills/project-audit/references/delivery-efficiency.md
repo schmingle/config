@@ -24,9 +24,10 @@ a recommendation.
    and data integrity. Speculative harm alone cannot justify added controls.
 
 For example, a reversible change with no users or shared effects normally ships
-directly. A table removal may require older writers to retire before the SQL
-runs. Check what the release pipeline orders before turning that into a wait
-to write, submit or merge the migration.
+directly. If the release pipeline verifies retirement of the only consumers
+before applying SQL, stack a dedicated table drop after removing all access,
+including implicit reads. Check whether other consumers deploy separately.
+Require a specific gap in automated evidence to justify extra verification.
 
 Mark **Gaps found** when a simpler safe alternative materially reduces delay,
 complexity or maintenance. For each finding, state the current constraint,

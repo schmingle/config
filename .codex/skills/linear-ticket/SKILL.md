@@ -262,6 +262,10 @@ before choosing an implementation for a reported bug.
 
 #### Approach and Size
 
+Apply [delivery planning](../../agents/work-management.md#delivery-planning)
+when sizing, splitting and implementing tickets. Keep routine pipeline work
+out of ticket dependencies.
+
 Outside approved project plans, ignore proposed fixes and estimates tied to them. Within an approved plan,
 follow the agreed approach and propose material changes for approval. Investigate the reported problem independently using the expected
 behavior, approved constraints, reproduction steps, and verified evidence. Choose the
@@ -336,13 +340,11 @@ Confirm plan/assignment; new work enters Todo then In Progress, while resumed wo
 its lifecycle. Open only review-ready PRs with ticket links, behavior, approach, acceptance,
 and validation. Keep work in progress on the branch.
 
-For Review-and-clarify, publish participant questions before implementation. When safe work
-is reviewable, open it ready with `noautomerge` applied at creation. If the tool cannot
-create the PR with the label, keep the work on the branch and report the blocker. Verify
-the label, record why it was applied, and link the PR in the comment if useful.
-
-Remove only the clarification hold applied by this workflow, after applying substantive
-feedback or a documented safe default and validating the result. The default is allowed
+For Review-and-clarify, publish participant questions before implementation.
+Submit independently ready work immediately. Keep changes that depend on an
+answer on the branch until validated against feedback or a permitted safe
+default. Do not automatically apply or remove `noautomerge` for clarification.
+A documented safe default for participant questions is allowed
 after **48 hours from the questions' original ticket server publication**. Edits, reruns,
 and other PRs don't reset the window. User-directed questions go in this chat and require
 an answer or explicit direction before releasing affected work to the queue. Chat silence

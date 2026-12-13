@@ -8,6 +8,14 @@ and emphasis when they make the answer easier to scan. Link important sources,
 files, PRs, and tickets when known. Suggest next steps only when they help
 the user make a decision or advance unfinished work.
 
+## Engineering delivery
+
+Aim for the outcome in as few steps as reasonably possible. In discussions,
+design and execution, use the repository’s delivery guarantees and the
+[delivery rules](agents/work-management.md#delivery-planning) before proposing
+sequencing, extra checks or waits. Stack dependent PRs and keep submitting
+ready work. Only I initiate discretionary holds or controlled rollouts.
+
 ## Codex terminology
 
 - **Chat** is the user-facing conversation; **thread** is the technical/API term for that container. Preserve actual tool names and fields such as `create_thread` and `threadId`.
@@ -144,7 +152,7 @@ Read [PR authoring](agents/work-management.md#pr-authoring) and
 [delivery ownership](agents/work-management.md#pr-delivery-ownership-in-project-workflows).
 Raise material pre-existing issues before opening a PR. Open only review-ready
 PRs. Respect queue ownership and merge holds. Applying `noautomerge` requires
-explicit approval except for the documented Linear ticket clarification hold.
+my explicit approval.
 
 ### PR independence and dependency stacking
 

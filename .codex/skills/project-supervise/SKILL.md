@@ -93,6 +93,9 @@ preparation grant no execution or plan-change authority.
 Run this check before declaring completion, recommending or applying closure,
 or requesting final acceptance. The owning project chat assembles evidence. The
 shared supervisor checks primary sources before endorsing the result.
+Reuse [delivery evidence](../../agents/work-management.md#delivery-planning)
+for covered criteria. Before escalating a stop, identify what still needs a
+person after accounting for stacking, automated checks and release ordering.
 
 1. Read the current approved Linear contract, including goals, exit criteria,
    decisions, all milestones, and the complete paginated ticket inventory.
@@ -159,7 +162,7 @@ reply is still pending, retain the open handoff and follow it at the next check.
   owner when a verified event, pending result, due check, deadline or cleanup can
   advance. When paused, limit
   the handoff to authorized monitoring or settlement. Deduplicate by event and
-  owner state. The project chat owns workers and the
+  owner state. The project chat owns workers and, at L2 or L3, the
   [off-hours queue handoff](references/project-chat.md#keep-pushing-toward-completion).
 - Verify direct human authorization and destination before cross-chat sends. Hold
   affected dispatch if ownership or scope is uncertain. Preserve active assignments

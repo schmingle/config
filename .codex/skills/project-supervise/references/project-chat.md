@@ -136,7 +136,7 @@ approval requested; continue independent work.
   handed-off completion, or when no useful execution or credible wait remains.
   Runtime subagent capacity is separate from the approved project assignment cap.
 
-Off hours, the user authorizes a separate queue chat when project-ready PRs have
+At L2 or L3 only, off hours, the user authorizes a separate queue chat when project-ready PRs have
 materially new actionable work or a verified unblock. Resolve the repository's saved,
 user-approved queue automation and current bounded invocation; use its timezone/window
 and parameters, not remembered defaults. If authority or target is unclear, report it.

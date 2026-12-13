@@ -68,7 +68,8 @@ after authorized edits.
    work. Map remaining outcomes to ordered leaves, intended executors and
    checkpoints. Challenge avoidable waits. Identify safe independent work.
 3. Evaluate [delivery efficiency](references/delivery-efficiency.md) against
-   the simplest safe alternative. Require a concrete simplification for each
+   the simplest safe alternative. Challenge checks and waits already covered
+   by the delivery pipeline. Require a concrete simplification for each
    material efficiency finding.
 4. Give **contract sufficiency**, **execution readiness** and
    **delivery efficiency** separate verdicts
