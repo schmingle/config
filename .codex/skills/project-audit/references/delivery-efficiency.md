@@ -1,19 +1,18 @@
 # Delivery efficiency
 
 Starting from the required outcome, actual usage and constraints, sketch the
-simplest safe path independently of the proposed ticket sequence. Compare it
-with the plan. Keep this comparison internal unless it changes a recommendation.
+path with the fewest reasonable steps independently of the proposed sequence.
+Recommend combining or removing steps that do not advance the outcome or
+address a concrete requirement. Keep the comparison internal unless it changes
+a recommendation.
 
-1. **Code completeness.** What can safely merge and pass pre-production checks
-   before the first required production deployment? Identify avoidable waits.
-2. **Rollout simplicity.** Start with one direct release with functionality enabled.
-   For each extra stage or control, identify the failure it prevents and why
-   the simpler release cannot address it. Apply the shared
-   [delivery planning rules](../../../agents/work-management.md#delivery-planning).
-   For controls requiring explicit approval, verify both the need and the
-   user's approval of that design. A pending design decision is a contract
-   gap. If approval evidence is unclear, mark the affected assessment Unverified.
-   A defined future approval to deploy remains a checkpoint.
+1. **Code completeness.** Can each implementation PR reach the queue as soon
+   as it is locally validated and review-ready? Challenge any plan that waits
+   for CI, review, merge or production before submitting independent or stacked PRs.
+2. **Rollout simplicity.** Assume normal delivery with functionality enabled.
+   Flag agent-imposed holds, activation switches and extra rollout stages.
+   Respect user-requested controls and apply real technical requirements only
+   where needed under the [planning rules](../../../agents/work-management.md#delivery-planning).
 3. **Dependency necessity.** For each required wait, identify what must exist
    first and why. Distinguish needing code, a merge, a running revision or live
    proof. Preserve approval gates and real compatibility constraints.
@@ -25,8 +24,9 @@ with the plan. Keep this comparison internal unless it changes a recommendation.
    and data integrity. Speculative harm alone cannot justify added controls.
 
 For example, a reversible change with no users or shared effects normally ships
-directly. If existing writers still depend on a table, verifying their retirement
-before dropping it is justified even when the new feature has no users.
+directly. A table removal may require older writers to retire before the SQL
+runs. Check what the release pipeline orders before turning that into a wait
+to write, submit or merge the migration.
 
 Mark **Gaps found** when a simpler safe alternative materially reduces delay,
 complexity or maintenance. For each finding, state the current constraint,

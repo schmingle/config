@@ -12,18 +12,18 @@ Use Linear as the source of truth. Follow the approved plan. Verify relevant pre
 
 Act as coordinator. Delegate substantial execution tasks to fresh subagents without inherited conversation history. Give each a compact assignment and require concise results with supporting evidence. Reuse subagents for related follow-ups. Handle lightweight work directly.
 
-Maximize code completion before deployment. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
+Reach the outcome in as few steps as reasonably possible. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
 
 Before waiting or reporting progress exhausted, check all remaining in-scope work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
 
-Use the existing PR merge queue and invoke it when necessary under the [queue rules](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows).
+At L1, implementation ends when all required PRs are [handed to the queue](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows). Verify the PR links, bases and ready status. Do not start or monitor queue runs or wait for hosted CI, review or merge. Leave repairs and merging to the queue. At L2 and L3, follow outcomes as needed. Complete any in-scope non-PR outcomes at the requested level against their own criteria.
 
 Minimize context consumption. Prefer targeted reads, incremental checks and evidence links. Avoid repeating completed investigations or importing extensive logs into this chat.
 
-For temporary dependencies, wait and recheck at sensible intervals. Continue other productive work whenever possible.
+For temporary dependencies that prevent reaching the requested level, wait and recheck at sensible intervals. Continue other productive work whenever possible.
 
 At L1, do not initiate or request production deployments, release trains or production verification. At any level, preserve approval requirements. If a higher-level prerequisite prevents completion, exhaust independent work and report the remaining dependency.
 
-Report meaningful progress and actionable blockers concisely.
+Report meaningful progress and actionable blockers concisely. Link the submitted PRs and summarize local checks.
 
 Stop when the requested level is achieved or no authorized work or credible wait remains. Distinguish target reached from progress exhausted. Preserve full ticket acceptance criteria.

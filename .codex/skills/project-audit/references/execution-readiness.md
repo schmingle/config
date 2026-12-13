@@ -29,8 +29,10 @@ a leaf through an approved plan change.
   and the team's mapping when estimates are numeric. Keep routine implementation,
   tests, CI fixes and review feedback in the PR. The leaf can close on merge once
   its code-level criteria are met.
-- **Non-PR leaf.** One concrete action or decision with a verifiable result. Track
-  separately required deployment, cutover or production verification here. Preserve the action's existing authority and approval checkpoints.
+- **Non-PR leaf.** One concrete action or decision with a verifiable result. Use a
+  separate ticket only for a distinct outcome that needs an owner. Keep routine
+  validation and evidence from automatic releases in existing acceptance criteria.
+  Preserve applicable approvals.
 
 Settle material scope, behavior and approach decisions before affected execution.
 Leave routine choices to the executor. Reuse existing tickets that cover the
@@ -87,8 +89,10 @@ unless an outside action is required.
 
 Use the [completion levels](../../../agents/work-management.md#completion-levels)
 to select applicable outcomes, including individual checks within a mixed ticket.
-Assess whether each has a credible way to prove it. Apply the full table for
-closure. Reaching a narrower goal can leave tickets and projects open.
+For L1 implementation, look for a path to review-ready queue handoff.
+Verify completed handoffs from PR state, base and local validation evidence.
+A stack awaiting review or a merge decision can already satisfy L1.
+Use the table below for full closure, which can remain pending after handoff.
 
 For each applicable criterion, identify the expected result, how to check it,
 what evidence would prove it and who verifies it. Distinguish missing proof

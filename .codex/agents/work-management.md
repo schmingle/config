@@ -39,16 +39,21 @@ explicit outcomes and existing commitments. Levels are cumulative where applicab
 
 | Target | Evidence required |
 | --- | --- |
-| L1 Code complete | Required code merged, CI passing and required pre-production checks or rehearsals passed. |
-| L2 Deployed | L1 plus the intended changes live in production with deployment health checks passing. |
+| L1 Code complete | All required implementation PRs locally validated, review-ready and handed to the merge queue. |
+| L2 Deployed | L1 plus the required changes merged and live in production with deployment health checks passing. |
 | L3 Verified | L2 plus production acceptance criteria demonstrated and evidence recorded, including any required human acceptance. |
 
-Every ticket needs a concrete outcome and a way to prove it. Infer the level
-from the work, including non-PR steps. A rehearsal contributes to L1, a production
-rollout to L2 and live acceptance to L3. Standalone investigations and decisions
-finish on their own evidence. No level fields or repeated definitions are needed.
-For a production change, the parent or project defines success in production
-directly or through linked acceptance work.
+For implementation, L1 ends at handoff. Verify the PR links, ready state,
+correct bases and author checks. An eligible open PR counts immediately,
+including a stacked PR. Do not wait for a queue run, hosted CI, review approval
+or merge. Drafts, local branches and closed unmerged PRs do not count.
+Already landed work counts. The queue owns review, CI repairs and merging.
+
+Every ticket needs a concrete outcome and a way to prove it. Standalone
+investigations, decisions and explicitly scoped non-PR work finish on their
+own evidence. Keep rollout and live acceptance at L2 and L3 respectively.
+For production changes, define success once on the parent, project or linked
+acceptance work.
 
 Map required child outcomes and dependencies to the target. Stop at that level.
 Close tickets and projects only against their own full criteria. Report which
@@ -66,17 +71,20 @@ structure checks before changes to Linear.
 
 ### Delivery planning
 
-At every completion level, maximize what can safely merge before production.
-Prefer one direct release with functionality enabled. Make reasonable,
-reversible assumptions and proceed. Justify extra stages with concrete
-dependencies or credible risks to actual users, shared systems or data.
+Achieve the requested outcome in as few steps as reasonably possible.
+Make reasonable, reversible decisions and proceed. Keep independent work parallel
+and stack dependent PRs as soon as prerequisite source exists. Bundle routine
+checks with implementation. Remove redundant steps, tickets and handoffs.
+Leave review and integration to the queue and deployment sequencing to the
+normal release pipeline.
 
-Do not add feature flags, configuration switches, dark launches or progressive
-rollouts without both a demonstrated need and explicit user approval. The same
-rule applies to repurposing existing controls to defer activation.
-
-Favor direct implementation for unused features. Check for existing consumers and
-shared effects before assuming zero exposure. Preserve required safety gates.
+Default to one direct release with functionality enabled. Only the user
+initiates controlled rollouts or discretionary holds. Do not introduce manual
+checkpoints, rollout phases, feature flags or configuration switches to delay
+activation unless the user requests them. Apply real technical
+dependencies at the step they constrain. A migration, infrastructure change
+or eventual production deployment alone is no reason to delay submission.
+Respect existing approvals, explicit holds and repository requirements.
 
 When creating or materially revising a plan, apply the
 [delivery efficiency checks](../skills/project-audit/references/delivery-efficiency.md)
@@ -150,7 +158,7 @@ Do not apply `noautomerge` without my explicit approval for that PR or a clearly
 #### PR delivery ownership in project workflows
 
 1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with ticket and dependency links. Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
-2. **The PR merge queue owns ready PRs.** The existing automation handles risk assessment, review, finding resolution, CI and conflict repair, final review, and merging under its policy, excluding drafts and treating `noautomerge` as a merge hold. After readiness, the owning project chat reports downstream issues. The queue may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat) for advice and owns repair implementation. Other workflows consume its outcomes; queue execution uses the scheduled automation or an explicit invocation. The user also authorizes owning project chats to launch a separate off-hours queue chat under the [supervision protocol](../skills/project-supervise/references/project-chat.md#keep-pushing-toward-completion), using the existing user-approved bounded invocation and verified repository. This may process the user's repository-wide eligible PRs. Preserve the queue's admission, risk, review, ownership and merge gates; change neither its saved automation nor its schedule. Explicit direct user requests remain normal overrides.
+2. **The PR merge queue owns ready PRs.** At L1, hand off and move on without starting or monitoring a queue run, including the off-hours supervision path. At higher levels, follow queue outcomes as needed. The existing automation handles risk assessment, review, finding resolution, CI and conflict repair, final review, and merging under its policy, excluding drafts and treating `noautomerge` as a merge hold. After readiness, the owning project chat reports downstream issues. The queue may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat) for advice and owns repair implementation. Other workflows consume its outcomes; queue execution uses the scheduled automation or an explicit invocation. Only at L2 or L3 may owning project chats use standing authorization to launch a separate off-hours queue chat under the [supervision protocol](../skills/project-supervise/references/project-chat.md#keep-pushing-toward-completion), using the existing user-approved bounded invocation and verified repository. This may process the user's repository-wide eligible PRs. Preserve the queue's admission, risk, review, ownership and merge gates; change neither its saved automation nor its schedule. Explicit direct user requests remain normal overrides.
 3. **The shared supervisor owns oversight.** Check progress and plan alignment, steer the owning project chat within scope, and raise blockers to the user. The project chat handles worker coordination. Distinguish authored PRs from queue work, deployment, and operational acceptance. Follow the owning workflows for those actions.
 
 #### PR independence and dependency stacking
@@ -165,10 +173,9 @@ If publication must wait, prepare and test locally where authorized. If a merge
 must wait, verify the hold will be enforced before queue handoff. Preserve
 explicit plan constraints and propose any needed sequencing change.
 
-The merge queue owns integration and revalidation after handoff. Where configured,
-the Release Train handles deployment order. Verify the relevant CI and release
-guarantees at the step that relies on them, including automatic production effects
-before queue handoff. A deployment-only dependency does not require stacking.
+Where configured, the Release Train handles deployment order. Do not duplicate
+sequencing it already enforces. If a merge directly triggers deployment and
+bypasses a required prerequisite, address that constraint at merge time.
 
 When PR2 must not merge before PR1, stack PR2 on PR1 to enforce that dependency. Establish actual branch ancestry and set PR2's GitHub base to PR1's branch; draft status, comments, descriptions, and Linear dependencies alone are insufficient. This verified dependency is sufficient reason to stack without a separate stacking request.
 
