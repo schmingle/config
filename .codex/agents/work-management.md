@@ -64,6 +64,24 @@ A formal audit is optional unless the user requires one. Always check applicable
 prerequisites and permissions before acting. Preserve required plan and ticket
 structure checks before changes to Linear.
 
+### Delivery planning
+
+At every completion level, maximize what can safely merge before production.
+Prefer one direct release with functionality enabled. Make reasonable,
+reversible assumptions and proceed. Justify extra stages with concrete
+dependencies or credible risks to actual users, shared systems or data.
+
+Do not add feature flags, configuration switches, dark launches or progressive
+rollouts without both a demonstrated need and explicit user approval. The same
+rule applies to repurposing existing controls to defer activation.
+
+Favor direct implementation for unused features. Check for existing consumers and
+shared effects before assuming zero exposure. Preserve required safety gates.
+
+When creating or materially revising a plan, apply the
+[delivery efficiency checks](../skills/project-audit/references/delivery-efficiency.md)
+before proposing the ticket sequence. This alone does not require a full audit.
+
 ### Linear Tickets
 
 #### Verify Before Implementing

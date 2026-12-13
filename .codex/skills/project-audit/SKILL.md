@@ -13,13 +13,13 @@ Identify the smallest changes needed. A readiness verdict grants no authority.
 ## Resolve scope
 
 Resolve the [completion level](../../agents/work-management.md#completion-levels)
-before evaluating readiness. State the target with the verdict. Apply both
+before evaluating readiness. State the target with the verdict. Apply all three
 assessments and the completion evidence below to outcomes required through
 that level. Report later gaps separately unless they affect the target.
 If a higher-level prerequisite prevents completion, identify it as a checkpoint
 when well defined. Name what would release it without soliciting that action.
-If nothing applies at this level, report that no goal is needed at this level
-and identify any remaining work.
+If no work applies at this level, verify that conclusion, give all three
+verdicts and distinguish any remaining work beyond the target.
 
 Accept links, IDs, or unambiguous names in the verified workspace and account.
 Use verified context for omitted details. Ask only when ambiguity changes scope.
@@ -64,7 +64,11 @@ after authorized edits.
    [execution standards](references/execution-readiness.md). Reconcile landed
    work. Map remaining outcomes to ordered leaves, intended executors and
    checkpoints. Challenge avoidable waits. Identify safe independent work.
-3. Give **contract sufficiency** and **execution readiness** separate verdicts
+3. Evaluate [delivery efficiency](references/delivery-efficiency.md) against
+   the simplest safe alternative. Require a concrete simplification for each
+   material efficiency finding.
+4. Give **contract sufficiency**, **execution readiness** and
+   **delivery efficiency** separate verdicts
    of **Ready**, **Gaps found**, or **Unverified**. A well-defined human step
    can be ready. A discovery ticket cannot settle an open design decision.
    Only material defects count. Keep optional improvements separate.
@@ -74,14 +78,14 @@ after authorized edits.
 Apply these in order across the selected scope. Keep independent ready work
 visible even when the overall verdict prevents a full launch.
 
-- **Not ready** if either assessment has a confirmed material gap. Name the
+- **Not ready** if any assessment has a confirmed material gap. Name the
   affected work and smallest correction. Also disclose any missing evidence.
 - **Unverified** if essential evidence or coverage is missing and no known gap
   already rules out readiness. Say exactly what to check.
-- **Ready with checkpoints** if both assessments are Ready but completion needs
+- **Ready with checkpoints** if all three assessments are Ready but completion needs
   a known human action or external dependency outside the agent’s control.
   Name the owner, trigger, evidence of release and work possible meanwhile.
-- **Ready** if both are Ready and the agent can pursue the remaining outcome
+- **Ready** if all three are Ready and the agent can pursue the remaining outcome
   autonomously within existing authority.
 
 Always distinguish readiness from what can start now. If nothing can start,
@@ -90,7 +94,7 @@ Do not recommend starting the whole scope just because a subset is executable.
 
 ## Report
 
-Lead with the linked scope, overall verdict and decisive reason. Keep the two
+Lead with the linked scope, overall verdict and decisive reason. Keep all three
 underlying verdicts visible in one line. Include only relevant details:
 
 - **Required corrections** with affected IDs, evidence and smallest fixes.
