@@ -68,7 +68,8 @@ after authorized edits.
    work. Map remaining outcomes to ordered leaves, intended executors and
    checkpoints. Challenge avoidable waits. Identify safe independent work.
 3. Evaluate [delivery efficiency](references/delivery-efficiency.md) against
-   the fastest complete alternative. Apply the supervised efficiency test
+   the simplest viable solution, then its fastest complete delivery path.
+   Apply the supervised efficiency test
    even when every checkpoint has an owner. Challenge checks and waits
    already covered by the delivery pipeline. Require a concrete simplification for each
    material efficiency finding.

@@ -112,6 +112,10 @@ Inspect prior attempts, logs, commits, and discussion before fixing or retrying.
 
 **Formatting and lint.** The queue has standing approval to apply, commit, and push formatting and lint fixes that preserve intended behavior and scope. If runtime approval is denied, stop the affected action and report the exact reason under **Needs Your Intervention**.
 
+Before adding a guard or compatibility path, check for an affected consumer
+and consider removing the obsolete path. Respect accepted tradeoffs unless
+new evidence invalidates them. Use the existing review and scope rules.
+
 Keep routine repairs in the queue. Ask the user before a fix materially changes the agreed plan, intended behavior, scope, or an agreed design, introduces significant risk to permissions, sensitive data, migrations, compatibility, or recovery, or triggers an existing approval requirement. Honor stops, declines, and applicable prior approvals. Batch decisions by PR with the proposed change, why, impact, and recommendation. Keep blocked work outstanding and continue independent work.
 
 #### Consult the Authoring Chat

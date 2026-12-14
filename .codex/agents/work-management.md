@@ -69,7 +69,16 @@ structure checks before changes to Linear.
 
 ### Delivery planning
 
-Achieve the requested outcome in as few steps as reasonably possible.
+Apply [engineering judgment](../AGENTS.md#engineering-judgment) before sizing
+or sequencing work. Separate the desired result and binding constraints from
+the suggested design. Check what the platform already guarantees and where it
+falls short. Compare the simplest viable option with the proposed approach,
+including operation and eventual removal. Surface material tradeoffs early.
+Before adding custom coordination, a flag, a wait or a drain, identify the
+specific failure the simpler path leaves exposed. For cutovers, check which
+versions can actually overlap and what work or data needs protection.
+Apply this throughout delivery without adding a reporting step.
+
 Make reasonable, reversible decisions and proceed. Keep independent work parallel
 and stack dependent PRs as soon as prerequisite source exists. Bundle routine
 checks with implementation. Remove redundant steps, tickets and handoffs.
@@ -84,8 +93,10 @@ what a subsequent release does.
 
 For validation, status and closure, reuse evidence that covers the relevant
 revision, environment and result. Refresh changing gates and investigate
-only remaining gaps. Ask for human verification only where required or
-where automation cannot establish the outcome and a person is needed.
+only remaining gaps. Prefer fixing forward for minor recoverable failures.
+When a decision needs human judgment, prefer a quick user check over
+building a test harness for a one-off decision. Never substitute judgment for
+required factual proof.
 Propose removing redundant approved criteria before changing them.
 
 Default to one direct release with functionality enabled. Only the user
@@ -114,9 +125,8 @@ ship. Never require a batch or hold just to achieve one release.
 Before a recommendation or verdict, state material assumptions in chat
 separately from verified facts. Include only decision-relevant context
 about usage, impact, continuity, recovery, priority and pipeline guarantees.
-Use actual exposure and likely consequences. Prefer fixing forward for minor
-recoverable failures. Ask a focused question only when missing context changes
-the approach and no reasonable assumption suffices. Keep independent work moving.
+Ask a focused question only when missing context changes the approach and
+no reasonable assumption suffices. Keep independent work moving.
 
 Carry agreed assumptions and risk tolerance from the scope into tickets and
 handoffs by reference where possible. Revisit only when material evidence or

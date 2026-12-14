@@ -269,10 +269,12 @@ Apply [delivery planning](../../agents/work-management.md#delivery-planning)
 when sizing, splitting and implementing tickets. Keep routine pipeline work
 out of ticket dependencies.
 
-Outside approved project plans, ignore proposed fixes and estimates tied to them. Within an approved plan,
-follow the agreed approach and propose material changes for approval. Investigate the reported problem independently using the expected
-behavior, approved constraints, reproduction steps, and verified evidence. Choose the
-implementation supported by that investigation.
+Evaluate proposed fixes as hypotheses unless explicitly required. Check the
+reported problem independently against expected behavior, constraints,
+reproduction steps and verified evidence. Check native capabilities before
+sizing custom work. Reassess estimates tied to discarded proposals.
+Keep speculative requirements out of acceptance criteria. Follow the approved
+plan and propose material changes for approval before departing from it.
 
 Verify and use a separate issue estimate set or explicitly approved by the user. Otherwise,
 size the complete outcome from the independently chosen approach. If the verified scope

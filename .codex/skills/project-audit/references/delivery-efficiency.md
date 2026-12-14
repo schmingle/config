@@ -1,7 +1,16 @@
 # Delivery efficiency
 
-Starting from the required outcome, actual usage and constraints, sketch the
-path with the fewest reasonable steps independently of the proposed sequence.
+Evaluate the solution before its delivery sequence. Derive the simplest path
+from the outcome, actual usage and constraints. Check whether native behavior
+already meets the need. For custom mechanisms, compatibility and verification
+steps, identify what would fail without them and who would be affected.
+Challenge inherited requirements as well as new ones.
+
+For retirement, distinguish disposable fixtures from active consumers, shared
+state and durable work. If discarding isolated test work has no lasting impact,
+challenge drains and compatibility layers. Check that the plan removes what
+was introduced and preserves shared resources and required approvals.
+
 Recommend combining or removing steps that do not advance the outcome or
 address a concrete requirement. Keep the comparison internal unless it changes
 a recommendation.
@@ -56,5 +65,6 @@ complexity or maintenance. For each finding, state the current constraint,
 smallest simplification, benefit and residual risk. Obtain approval before
 amending an approved plan. Mark **Unverified** if missing evidence could
 change the verdict and no material gap is established. Otherwise mark **Ready**.
-Justified staging can pass. Keep minor improvements advisory. Report unsafe
-omissions under contract or readiness.
+A fully specified, executable plan can still fail on complexity.
+Keep minor improvements advisory. Report unsafe omissions under contract
+or readiness.

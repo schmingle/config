@@ -65,6 +65,9 @@ execution contract for every assignment.
 Take the first approved, ready leaf within ownership. Work on one active leaf
 at a time. Check its prerequisites, agreed approach and current
 [readiness evidence](../../project-audit/references/execution-readiness.md#implementation-ticket-gate).
+If native behavior or a smaller change meets the outcome, flag any conflict
+with the agreed approach before building custom tooling. Clean up temporary
+artifacts you own and report outstanding cleanup to the parent.
 Deliver the approved leaf. Split or stack PRs for the same outcome without
 approval. Propose a separate leaf for a new operational outcome. Propose an amendment for a
 material approach change. Hold the affected action until approved.

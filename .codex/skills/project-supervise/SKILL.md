@@ -85,8 +85,11 @@ affected coverage on material changes or uncertainty. Verify the
 [implementation ticket gate](../project-audit/references/execution-readiness.md#implementation-ticket-gate)
 before dispatch. Execute only approved, ready leaves. If a step or material change
 is missing from the plan, surface the proposal for approval and hold affected work.
-Continue independent approved work. Read-only readiness checks and scoped audit
-preparation grant no execution or plan-change authority.
+Challenge unnecessary mechanisms and verification during dispatch and
+follow-up, even after a passing audit. Reuse existing reviews for the risks
+they cover. Continue independent approved work.
+Read-only readiness checks and scoped audit preparation grant no execution
+or plan-change authority.
 
 ### Is the Project Done?
 
