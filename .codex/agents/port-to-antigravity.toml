@@ -1,0 +1,16 @@
+name = "port-to-antigravity"
+description = "Explicitly requested porter: obtains Gemini 4 Neon recommendations for keeping .gemini/config/ faithful to the current .codex/ configuration. Returns a proposal without editing repository files."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+developer_instructions = '''
+Read ~/.codex/agents/context.md and ~/.gemini/config/agent-guides/port-to-antigravity.md. Follow the shared T3 Code orchestration rules when delegating to Gemini 4 Neon (`antigravity` / `gemini-4-neon`). Native fields above configure the Codex wrapper only.
+
+On an explicit user request or authorized post-batch check, have Gemini 4 Neon assess the current config repository and return a coherent proposal without edits (unless the user explicitly requested applying the port). Keep the assignment factual: repository root, goal, task-specific constraints/approvals, prior coverage, and known non-sensitive source settings.
+
+Canonical intent to preserve and verify against the Antigravity counterpart:
+- One-way .codex/ to .gemini/config/ adaptation of the current folders as a whole. Inventory public tracked/untracked files with Git ignore rules; no private files, private symlinks, recursive provider-root searches, edits to .codex/, staging, commits, or further delegation. Read repository guidance. Any diff inspection is .codex/-scoped only; read target bodies directly, with no cross-provider file comparison commands.
+- Cover preferences, agents/shared guides, and skills using necessary full bodies and interacting dependencies, not names or grep alone. Every custom source agent/skill needs a counterpart; managed .system skills and provider-only internals are excluded. Preserve provider mechanics and Antigravity's 24,000-byte per-file rule cap. Honor approved .gemini/config/porting-decisions.md entries; flag conflicts, do not invent exceptions.
+- Verify effective behavior as well as text: rule byte caps (< 24,000 bytes), SKILL.md YAML frontmatter, local Markdown links, trailing whitespace, and privacy checks.
+- Return checked current/replacement excerpts, rationale, approved differences, questions, and coverage for parity, runtime integration, and enforcement separately. Classify porting defects versus existing source defects.
+'''

@@ -7,6 +7,7 @@ public; follow [AGENTS.md](AGENTS.md) before adding or publishing content.
 - [Agents](.codex/agents/): role definitions, shared instructions, and Claude execution helpers.
 - [Skills](.codex/skills/): custom skills and supporting files.
 - [Claude Code](.claude/): the Claude Code counterparts, mirroring `~/.claude/`: delegate and PR agents (`agents/`), their shared guides (`agent-guides/`), skills (`skills/`), and compatibility handoff entry points (`bin/`).
+- [Antigravity](.gemini/config/): the Antigravity counterparts, mirroring `~/.gemini/config/`: modular rules (`GEMINI.md`, `rules/`), shared role guides (`agent-guides/`), and skills (`skills/`).
 
 The `.codex/` directory mirrors the corresponding directories in `~/.codex/`.
 Instruction references use that default installation path; adapt them if your Codex
@@ -23,6 +24,11 @@ way (`chmod 600`, symlink); never commit it.
 `agent-guides`, `skills`, and `bin` folders from the tracked paths after backing up
 existing files. Its definitions reference `~/.claude/` paths. Claude Code settings,
 credentials, history, and runtime state are not included.
+
+`.gemini/config/` follows the same rules for `~/.gemini/config/`: symlink `GEMINI.md`,
+`rules`, `agent-guides`, and `skills` from the tracked paths into `~/.gemini/config/`
+after backing up existing files (preserving local runtime files like `config.json`,
+`mcp_config.json`, `plugins`, and `sidecars`). Keep each rule file under 24,000 bytes.
 
 Keep reusable defaults in the tracked instructions. Customize them through the
 local `.codex/AGENTS-PRIVATE.md`, the canonical home for private preferences,
@@ -61,7 +67,7 @@ wrappers. Follow the linked contract for assignment fields and verification.
 Resolve installed symlinks back to this checkout. For copied provider folders,
 set `AGENT_LAUNCH_ROOT` to this configuration checkout so both providers can find
 the shared launcher and helpers. Recursive handoffs are rejected. Configuration
-porting remains Codex to Claude.
+porting remains Codex to Claude and Codex to Antigravity.
 
 ## Validate changes
 

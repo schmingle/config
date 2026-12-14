@@ -23,12 +23,13 @@ small, sufficient starting brief with known decisions and approvals; let them se
 applicable instructions and gather more evidence without waiting for the coordinator
 to supply everything. Required guidance and role-specific coverage still apply.
 
-## Optional Claude porting
+## Optional Claude and Antigravity porting
 
-Run [port-to-claude](.codex/agents/port-to-claude.toml) only when explicitly
-requested. Codex rule, agent, and skill changes do not require a Claude port or
-porter review before delivery or committing. Follow the agent's instructions when
-porting is requested.
+Run [port-to-claude](.codex/agents/port-to-claude.toml) or
+[port-to-antigravity](.codex/agents/port-to-antigravity.toml) only when explicitly
+requested. Codex rule, agent, and skill changes do not require a Claude or Antigravity
+port or porter review before delivery or committing. Follow the agent's instructions
+when porting is requested.
 
 ## What belongs here
 

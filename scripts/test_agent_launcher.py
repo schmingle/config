@@ -108,7 +108,7 @@ class RoleSettingsTests(unittest.TestCase):
     def test_coding_roles_use_native_settings_and_writable_task_capabilities(self):
         self.assertEqual(launcher.CODING_ROLES, ('coding-low', 'coding-medium', 'coding-high'))
         self.assertEqual(set(launcher.CODEX_ONLY_ROLES),
-                         set(launcher.APPROACH_ROLES) | set(launcher.CODING_ROLES) | {'operations'})
+                         set(launcher.APPROACH_ROLES) | set(launcher.CODING_ROLES) | {'operations', 'port-to-antigravity'})
         for role, model, effort in (
                 ('coding-low', 'gpt-6.1-terra', 'medium'),
                 ('coding-medium', 'gpt-6.2-sol', 'medium'),

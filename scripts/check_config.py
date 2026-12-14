@@ -56,7 +56,7 @@ def validate_capabilities(agents):
         else:
             check(limits['approval_policy'] == limits['approvals_reviewer'] == 'provider-native',
                   role + ': preserve native provider permissions')
-    for role in ('pr-risk', 'port-to-claude', *APPROACH_ROLES):
+    for role in ('pr-risk', 'port-to-claude', 'port-to-antigravity', *APPROACH_ROLES):
         check(not capabilities(role)['source_writes'] and capabilities(role)['external_actions'] == 'none',
               role + ': generic analysis must not write or publish')
     for role in CODING_ROLES:

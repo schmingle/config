@@ -57,11 +57,13 @@ ROLE_CAPABILITIES = {
                        'requires_network_reads': False, 'approval_policy': 'on-request', 'external_actions': 'task-authorized'},
     'port-to-claude': {'provider': 'claude', 'default_sandbox': 'read-only', 'source_writes': False,
                       'requires_network_reads': False, 'approval_policy': 'provider-native', 'external_actions': 'none'},
+    'port-to-antigravity': {'provider': 'codex', 'default_sandbox': 'read-only', 'source_writes': False,
+                           'requires_network_reads': False, 'approval_policy': 'never', 'external_actions': 'none'},
 }
 # Counterpart availability is separate from a role's write authority and attribution.
 APPROACH_ROLES = ('pr-review-approach', 'pr-review-approach-high')
 CODING_ROLES = ('coding-low', 'coding-medium', 'coding-high')
-CODEX_ONLY_ROLES = APPROACH_ROLES + CODING_ROLES + ('operations',)
+CODEX_ONLY_ROLES = APPROACH_ROLES + CODING_ROLES + ('operations', 'port-to-antigravity')
 NATIVE_ROLES = tuple(role for role, limits in ROLE_CAPABILITIES.items() if limits['provider'] == 'codex')
 CLAUDE_ROLES = tuple(role for role, limits in ROLE_CAPABILITIES.items() if limits['provider'] == 'claude')
 READ_ONLY_ROLES = tuple(role for role, limits in ROLE_CAPABILITIES.items() if not limits['source_writes'])
