@@ -107,6 +107,8 @@ For a non-PR leaf, verify the authorized outcome and record its evidence.
 Discovery or planning yields findings or a decision proposal within the leaf;
 its approval grants no implementation or plan-change authority. For a PR leaf,
 complete implementation and meaningful local validation on the branch. Open only review-ready PRs with ticket/dependency links.
+Follow [review readiness and merge holds](../../../agents/work-management.md#review-readiness-and-merge-holds)
+before handoff. Keep merge-only holds eligible for queue review.
 Choose checks for concrete correctness questions. Record what each check proves,
 the tested revision, and its evidence link. When code or the integration base changes,
 inspect the relevant delta. Reuse applicable validation evidence and rerun affected

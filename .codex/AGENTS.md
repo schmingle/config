@@ -209,8 +209,9 @@ Follow the [full write rules](agents/work-management.md#linear-writes-during-sup
 Read [PR authoring](agents/work-management.md#pr-authoring) and
 [delivery ownership](agents/work-management.md#pr-delivery-ownership-in-project-workflows).
 Raise material pre-existing issues before opening a PR. Open only review-ready
-PRs. Respect queue ownership and merge holds. Applying `noautomerge` requires
-my explicit approval.
+PRs. Keep review moving during established merge holds with `noautomerge`.
+Follow [review readiness and merge holds](agents/work-management.md#review-readiness-and-merge-holds)
+and respect queue ownership. Only I initiate discretionary holds.
 
 ### PR independence and dependency stacking
 

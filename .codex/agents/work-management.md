@@ -197,7 +197,23 @@ code generation, or browser downloads; perform the smallest preparation needed f
 correctness and required validation. State performed and deferred validation accurately.
 Follow the owning workflow's queue handoff without duplicating its qualification work.
 
-Do not apply `noautomerge` without my explicit approval for that PR or a clearly scoped set of PRs.
+#### Review readiness and merge holds
+
+1. Keep unfinished work on the branch. Keep an existing PR in draft only
+   while incomplete or unsafe to expose to review or review-triggered workflows.
+   Reassess it as soon as that condition clears. Drafts skip the merge queue.
+2. Submit review-ready work promptly. Pending CI, review or a stacked parent
+   alone requires neither a draft nor a label. Let normal merge ordering apply.
+3. When review is safe but merging must wait for an explicit user hold or an
+   established prerequisite that normal merge gates do not enforce, the author
+   may apply `noautomerge` without further approval. Record the reason and
+   release condition. Verify the label before handoff, using a temporary draft
+   if needed to apply it safely. Ready the PR immediately for queue review,
+   CI and repairs. Only the user can initiate a discretionary hold.
+
+The label governs this queue. It does not prevent other merge paths or
+review-triggered workflows. Verify any necessary protection separately.
+Preserve existing holds and remove a label only with authority to release it.
 
 #### PR delivery ownership in project workflows
 

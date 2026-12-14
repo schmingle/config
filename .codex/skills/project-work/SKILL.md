@@ -22,6 +22,11 @@ Do not invent a wait or silently omit cleanup.
 
 Pursue the fastest complete outcome at the requested level. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
 
+Apply [review readiness and merge holds](../../agents/work-management.md#review-readiness-and-merge-holds)
+to each PR independently, including on resumption. Have the author ready
+completed drafts promptly. Use `noautomerge` for established merge-only
+holds so the queue can review and repair the stack in parallel.
+
 Apply [delivery planning](../../agents/work-management.md#delivery-planning). Reuse pipeline evidence at the requested level. Before waiting or declaring a blocker, evaluate prerequisite PRs, splitting or restacking existing PRs, alternative implementations and independent work. Pursue viable in-scope options without asking for stacking approval. Coordinate ready PR changes with the queue. If a material scope change is needed, propose it promptly and continue unaffected work. If a step must wait, name what prevents authoring, testing or publishing it now. A pending merge, deployment or production check alone is insufficient. Continue every authorized step up to the actual hold.
 
 At every level, [drive PR Merge Queue through merge](../../agents/work-management.md#pr-delivery-ownership-in-project-workflows). Whenever a ready PR needs review, repair or merge, monitor the active run for this repository or start one immediately, any day or time. Recheck after each run and relaunch for outstanding actionable PRs while continuing implementation and stacking. Leave repairs and merging to the queue.
