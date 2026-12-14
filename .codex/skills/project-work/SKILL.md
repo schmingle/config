@@ -28,10 +28,14 @@ L1 requires verifying all required changes are merged into the default branch, i
 
 Minimize context consumption. Prefer targeted reads, incremental checks and evidence links. Avoid repeating completed investigations or importing extensive logs into this chat.
 
-For temporary dependencies that prevent reaching the requested level, wait and recheck at sensible intervals. Continue other productive work whenever possible.
+Follow [idle waits](../../AGENTS.md#idle-waits) for temporary dependencies,
+including queue and release waits. Once productive work runs out, hand off
+predictably long waits immediately, otherwise by 10 idle minutes. Carry
+the scope, completion level and remaining authorized step into the same-chat
+check. Recheck queue ownership before starting another run.
 
 At L1, do not initiate or request production deployments, release trains or production verification. At any level, preserve approval requirements. If a higher-level prerequisite prevents completion, exhaust independent work and report the remaining dependency.
 
 Report meaningful progress and actionable blockers concisely. Link the submitted PRs and summarize local checks.
 
-Stop when the requested level is achieved or no authorized work or credible wait remains. Distinguish target reached from progress exhausted. Preserve full ticket acceptance criteria.
+End the turn after a verified scheduled handoff. Finish the task when the requested level is achieved or no authorized work or credible wait remains. Distinguish target reached from progress exhausted. Preserve full ticket acceptance criteria.

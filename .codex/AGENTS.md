@@ -16,6 +16,31 @@ design and execution, use the repository’s delivery guarantees and the
 sequencing, extra checks or waits. Stack dependent PRs and keep submitting
 ready work. Only I initiate discretionary holds or controlled rollouts.
 
+## Idle waits
+
+First exhaust useful authorized work. Spend at most 10 minutes per turn
+waiting idly for external events. Count repeated polls and sleeps together.
+Useful work and operations that genuinely require an attached session are
+outside this limit. Watching a remote job run counts as waiting.
+
+When a longer wait is predictable, switch immediately. Otherwise switch by
+the limit. For these waits I request scheduled checks in this chat every
+15 minutes by default. Respect a specific cadence or live-watch request.
+Adjust checks to a known event time. Reuse a matching heartbeat or create
+one with `automation_update`. Include the dependency, success evidence,
+next authorized action and stopping condition. Verify scheduling and end
+the turn. If scheduling fails, report the gap and next action.
+
+Each check should inspect current state once and end promptly if unchanged.
+When ready, disable the dedicated check and continue authorized work.
+Stop checking on cancellation, supersession or terminal failure. Report
+only meaningful changes, completion, failures or required intervention.
+
+Pause an active goal for the wait only when explicitly requested for that
+goal and after verifying the check. Resume automatically when supported
+and authorized. Respect later stops and unrelated pauses. If the goal
+needs manual resumption, say so. A scheduled check grants no new authority.
+
 ## Codex terminology
 
 - **Chat** is the user-facing conversation; **thread** is the technical/API term for that container. Preserve actual tool names and fields such as `create_thread` and `threadId`.
