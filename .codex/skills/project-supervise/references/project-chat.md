@@ -145,14 +145,24 @@ If authority or target is unclear, report it.
 This is the normal repository-wide queue, including the user's other eligible PRs.
 Respect current user queue stops and scoped holds; a fresh chat resets no authority.
 
-Before launch, inspect recent native chats for an active same-repository queue run;
-link/monitor it rather than adding another prompt. Resolve inspection errors or hold.
-Otherwise verify the saved project is a Git repository and use `create_thread` with
-that project ID and `environment: {type: "worktree"}` for a separate queue chat carrying
-the approved invocation. Require verified repository/worktree isolation before work.
-Retain all queue risk/review/ownership/merge safeguards.
-Record the returned ID and triggering PR revisions/result here; reconcile uncertain
-creation before retrying. Admission is best effort, not an atomic lock.
+Before launch, check recent chats and available automation run history for
+an active queue for the same repository. Link and monitor an existing run.
+Resolve inspection errors or uncertain launch results before trying again.
+Admission is best effort, not an atomic lock.
+
+1. Verify the repository and find the saved PR Merge Queue automation in
+   its project. Check the saved prompt, target and limits against the approved
+   invocation. Stop the launch if the match is missing or ambiguous.
+2. Prefer the platform's run-now action with the saved automation's ID.
+   Leave the schedule unchanged. A disabled timer alone does not revoke
+   authorized on-demand runs. Respect explicit pauses and stops.
+3. Only if the platform lacks a run-now action, start a separate queue chat
+   in the verified project with an isolated worktree and the approved prompt.
+   Never bypass a permission denial or policy restriction. Report the access
+   needed and continue independent work.
+4. Verify that the run started, link its chat and record the triggering PRs
+   and revisions here. Verify worktree isolation before repository work.
+   Preserve all queue safeguards and check the result when the run ends.
 
 Keep implementing and stacking while the queue runs. When it ends, check
 the remaining PRs and launch again immediately if actionable work remains.
