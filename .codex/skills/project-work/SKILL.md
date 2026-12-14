@@ -36,6 +36,34 @@ check. Recheck queue ownership before starting another run.
 
 At L1, do not initiate or request production deployments, release trains or production verification. At any level, preserve approval requirements. If a higher-level prerequisite prevents completion, exhaust independent work and report the remaining dependency.
 
-Report meaningful progress and actionable blockers concisely. Link the submitted PRs and summarize local checks.
+## Progress reports
+
+In this chat, give a short, self-contained report every 10 minutes during
+active work, immediately when a new blocker arises, and at handoff or
+completion. Batch routine worker updates. Skip unchanged reports during
+passive waits. Keep the idle check schedule and Linear posting rules separate.
+
+**Status**
+
+1. Lead with the target and percentage achieved. Show the fraction of agreed
+   deliverables that meet the requested level, counting each once even if
+   split across PRs. For L1, count required code only once merged into the
+   default branch. Explain scope changes. If the total is unknown, report
+   verified counts until a percentage is defensible.
+2. Summarize work in progress separately, including what passed locally,
+   submitted PR links, what happens next and any waits such as CI or the
+   merge queue. Say whether independent work can continue.
+
+**Blockers**
+
+3. List every outstanding action only the user can take, what it holds up
+   and the exact decision needed. Link or include the full approval details.
+   Write “None” when no user action is needed.
+
+Number all list items in one sequence across both sections. Continue from
+the last Status number, with no letter prefixes. Keep open blocker numbers
+stable across reports so the user can reply by number alone. Leave gaps
+when items close and never reuse a blocker number for a different decision.
+A reference by number does not waive any required explicit confirmation.
 
 End the turn after a verified scheduled handoff. Finish the task when the requested level is achieved or no authorized work or credible wait remains. Distinguish target reached from progress exhausted. Preserve full ticket acceptance criteria.
