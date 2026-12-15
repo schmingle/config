@@ -42,6 +42,15 @@ predictably long waits immediately, otherwise by 10 idle minutes. Carry
 the scope, completion level and remaining authorized step into the same-chat
 check. Recheck queue ownership before starting another run.
 
+At L2 and L3, minimize elapsed time to deployment and verification. Before
+waiting for a scheduled release, check whether a live or newly started rollout
+already includes the required changes. Follow it through verification if so.
+Otherwise compare the next scheduled release with faster supported options,
+including manual dispatch. Pursue the fastest authorized path. If it needs
+approval, recommend it promptly with the scope, tradeoffs and time saved.
+Recheck when circumstances change and replace obsolete scheduled checks.
+Keep independent work moving. Avoid duplicate or competing deployments.
+
 At L1, do not initiate or request production deployments, release trains or production verification. At any level, preserve approval requirements. If a higher-level prerequisite prevents completion, exhaust independent work and report the remaining dependency.
 
 ## Progress reports
