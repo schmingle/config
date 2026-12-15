@@ -145,7 +145,7 @@ before adding operational steps.
 
 #### Track and Edit Tickets
 
-- **Reference tickets by ID.** Include the actual ticket identifier whenever mentioning a ticket, optionally followed by its short title, so Linear can link it automatically. In chat and other formats, link the identifier to the known ticket URL when available; never invent identifiers or links.
+- **Reference tickets by ID.** For PRs, branches and commits, follow [PR authoring](#pr-authoring). Elsewhere, include the actual ticket identifier whenever mentioning a ticket, optionally followed by its short title, so Linear can link it automatically. In chat and other formats, link the identifier to the known ticket URL when available; never invent identifiers or links.
 - **Execute approved project plans through leaf tickets.** Each leaf owns one concrete outcome. It can span multiple PRs. Parents group work. Follow the [readiness gate](../skills/project-audit/references/execution-readiness.md#implementation-ticket-gate) for splits, plan changes, and missing steps.
 - **Prefer a one-to-one mapping between implementation tickets and PRs elsewhere.** Split work into scoped tickets or sub-issues as needed, with a clear outcome and validation for each implementation ticket. Parent tickets may track the combined outcome. Preserve coherent, atomic changes and existing work; explain necessary exceptions. Follow the owning workflow's authorization and limits; creating, splitting, or reorganizing tickets in an approved project plan requires approval for that change.
 
@@ -157,7 +157,7 @@ before adding operational steps.
 - During authorized execution, the owner keeps ticket status current automatically. Reuse integration updates, check current state before writing, change only the status and verify the result. Respect read-only requests, explicit holds and concurrent work. Avoid duplicate writes and regressions.
   - When actual work starts, mark the ticket **In Progress** and check every ancestor. Mark each unstarted ancestor In Progress without regressing more advanced ones. Planning, audit and assignment alone do not start work.
   - When implementation enters review, mark the implementation ticket **In Review**. A single child's review does not advance the parent.
-  - Mark a ticket **Done** only when its own criteria are met and all children, if any, are Done. Check the complete child list even when working directly on a parent. After completion, apply the same test up the hierarchy until a requirement is unmet or unverified. Never infer project completion from ticket status alone.
+  - Mark a ticket **Done** only when its own criteria are met and every child is Done or otherwise closed with no outstanding required work. Check the complete child list even when working directly on a parent. After completion, apply the same test up the hierarchy until a requirement is unmet or unverified. Never infer project completion from ticket status alone.
 
 #### Close Tickets
 
@@ -167,7 +167,7 @@ Assess ticket closure against the ticket’s own criteria using [existing delive
 
 Use the [automatic ticket transitions](#linear-content-and-status) during supervised
 implementation. The owning chat coordinates status with workers and PR integrations.
-Include ticket IDs and links in PRs. All other manual Linear writes need explicit
+Apply [PR authoring](#pr-authoring) to Linear links. All other manual Linear writes need explicit
 authority covering the action. Relays preserve the original scope and approval
 requirements. Keep proposals in chat and continue independent approved work.
 
@@ -175,8 +175,18 @@ requirements. Keep proposals in chat and continue independent approved work.
 
 #### PR authoring
 
-For every PR tied to a Linear ticket, start the title with the ticket ID and a
-colon. Use `<ticket ID>: <summary>`.
+**Link PRs only to PR-only tickets.** Check each ticket’s full acceptance
+criteria, even when the current goal stops at merge. Link only when merging
+the PR completes the ticket and every child is Done or otherwise closed.
+For multiple PRs, link only the one that completes the work unless the
+integration reliably waits for all required merges. For eligible tickets,
+use `<ticket ID>: <summary>` and link the ticket in the PR description.
+
+If deployment, verification, acceptance, other implementation or child work
+remains after merge, omit that ticket’s ID and URL from the branch, commits,
+PR title and description. Do not attach the PR to it in Linear. Describe the
+work in the PR and pair the ticket ID with the PR URL in the chat handoff.
+Use only references known to leave the ticket open.
 
 Check the affected code for material pre-existing issues before editing and as
 they surface during implementation. For issues outside the approved scope, batch
@@ -217,7 +227,7 @@ Preserve existing holds and remove a label only with authority to release it.
 
 #### PR delivery ownership in project workflows
 
-1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with ticket and dependency links. Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
+1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with dependency links and only the ticket links allowed by [PR authoring](#pr-authoring). Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
 2. **The owning project chat drives progress through merge at every level.** As soon as a ready PR needs review, repair or merge, monitor an active same-repository queue run or start one immediately under the [queue protocol](../skills/project-supervise/references/project-chat.md#queue-runs). This is standing authorization for a separate queue chat at any time on any day using the approved repository-wide invocation. Continue other work in parallel. Recheck outstanding PRs when a run ends and restart for remaining actionable work.
    The queue owns risk assessment, review, CI and conflict repairs, finding resolution and merging. It may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat). Preserve admission, ownership and merge gates, draft exclusions and `noautomerge` holds. Explicit user directions take precedence.
 3. **The shared supervisor owns oversight.** Check progress and plan alignment, steer the owning project chat within scope, and raise blockers to the user. The project chat handles worker coordination. Distinguish authored PRs from queue work, deployment, and operational acceptance. Follow the owning workflows for those actions.
