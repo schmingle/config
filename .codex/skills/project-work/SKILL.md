@@ -22,7 +22,7 @@ Do not invent a wait or silently omit cleanup.
 
 Pursue the fastest complete outcome at the requested level. Implement, test locally and submit each PR as soon as it is review-ready. Keep independent PRs moving in parallel. When code or merge order depends on an open PR, [stack each new PR](../../agents/work-management.md#pr-independence-and-dependency-stacking) on its immediate prerequisite as soon as the source is available. Validate it, open it for CI and review when ready, and keep going down the chain.
 
-Apply [PR authoring](../../agents/work-management.md#pr-authoring) before naming branches or linking Linear tickets. Pass the same rule to workers.
+Pass the [PR authoring rules](../../agents/work-management.md#pr-authoring) to workers before branch creation. Link every implementation ticket and use `Related to` for parent context.
 Apply [review readiness and merge holds](../../agents/work-management.md#review-readiness-and-merge-holds)
 to each PR independently, including on resumption. Have the author ready
 completed drafts promptly. Use `noautomerge` for established merge-only

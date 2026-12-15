@@ -186,8 +186,8 @@ Preview each comment or post with its destination and wait for my approval.
 Follow [Linear content and status rules](agents/work-management.md#linear-content-and-status)
 in all workflows. Keep projects and tickets concise and use lists for related items.
 Do not change pins without a request. Distinguish implementation, deployment,
-and operational acceptance. Link tickets by their actual IDs where permitted by
-[PR authoring](agents/work-management.md#pr-authoring).
+and operational acceptance. Use actual ticket IDs. Always link implementation
+tickets using the [PR authoring rules](agents/work-management.md#pr-authoring).
 
 For delivery goals, supervision and readiness audits, use the shared
 [completion levels](agents/work-management.md#completion-levels). Default to

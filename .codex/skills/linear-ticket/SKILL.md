@@ -342,7 +342,9 @@ checkouts intact rather than bypassing native protection.
 Follow repository isolation/authoring/testing guidance and protected-test approvals. Once
 selected, a new blocker doesn't permit choosing another implementation. Preserve/reuse
 existing branches/PRs. Multi-PR outcomes share acceptance, feedback timing, and combined validation.
-Confirm plan and assignment. Apply the automatic ticket and parent transitions when work starts. Follow [PR authoring](../../agents/work-management.md#pr-authoring) for ticket links and branch names. Open only review-ready PRs with behavior, approach, acceptance,
+Confirm plan and assignment. Apply the automatic ticket and parent transitions when work starts. Follow [PR authoring](../../agents/work-management.md#pr-authoring) before naming the branch.
+Always link the implementation ticket in the PR description. Use `Refs` when work remains after merge.
+Open only review-ready PRs with behavior, approach, acceptance,
 and validation. Keep work in progress on the branch.
 
 For Review-and-clarify, obtain approval and post questions before dependent implementation.

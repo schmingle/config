@@ -175,18 +175,23 @@ requirements. Keep proposals in chat and continue independent approved work.
 
 #### PR authoring
 
-**Link PRs only to PR-only tickets.** Check each ticket’s full acceptance
-criteria, even when the current goal stops at merge. Link only when merging
-the PR completes the ticket and every child is Done or otherwise closed.
-For multiple PRs, link only the one that completes the work unless the
-integration reliably waits for all required merges. For eligible tickets,
-use `<ticket ID>: <summary>` and link the ticket in the PR description.
+**Always link a PR to each Linear ticket it implements.** Choose the
+[Linear relationship](https://linear.app/docs/github#magic-words) separately
+for each ticket in the PR description. Use the actual ticket ID and judge
+completion against the full ticket, even when the current goal stops at merge.
 
-If deployment, verification, acceptance, other implementation or child work
-remains after merge, omit that ticket’s ID and URL from the branch, commits,
-PR title and description. Do not attach the PR to it in Linear. Describe the
-work in the PR and pair the ticket ID with the PR URL in the chat handoff.
-Use only references known to leave the ticket open.
+1. Use `Fixes ABC-123` only when this merge satisfies every acceptance
+   criterion and all children are Done or otherwise closed.
+2. Use `Refs ABC-123` when deployment, verification, acceptance, another PR
+   or any other work remains. This allows progress updates without closing
+   the ticket on merge. Use it for intermediate PRs and when unsure.
+3. Use `Related to ABC-123` for parent tickets and context only. This links
+   the PR without changing the ticket’s status.
+
+For non-closing links, keep ticket IDs out of branch names and PR titles
+and avoid closing keywords in commits or elsewhere in the PR. Use a
+descriptive title. For closing links, retain `<ticket ID>: <summary>`.
+Put the relationship in the description, not a PR comment or chat alone.
 
 Check the affected code for material pre-existing issues before editing and as
 they surface during implementation. For issues outside the approved scope, batch
@@ -227,7 +232,7 @@ Preserve existing holds and remove a label only with authority to release it.
 
 #### PR delivery ownership in project workflows
 
-1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with dependency links and only the ticket links allowed by [PR authoring](#pr-authoring). Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
+1. **Project workers own authoring.** The worker completes and validates the change against the approved ticket and project plan, then opens it ready for review with dependency links and the Linear relationships defined in [PR authoring](#pr-authoring). Opening an eligible PR hands it to the merge queue. Only the assigned author creates, edits, pushes, or readies a PR before handoff.
 2. **The owning project chat drives progress through merge at every level.** As soon as a ready PR needs review, repair or merge, monitor an active same-repository queue run or start one immediately under the [queue protocol](../skills/project-supervise/references/project-chat.md#queue-runs). This is standing authorization for a separate queue chat at any time on any day using the approved repository-wide invocation. Continue other work in parallel. Recheck outstanding PRs when a run ends and restart for remaining actionable work.
    The queue owns risk assessment, review, CI and conflict repairs, finding resolution and merging. It may [consult the authoring chat](../skills/pr-merge-queue/SKILL.md#consult-the-authoring-chat). Preserve admission, ownership and merge gates, draft exclusions and `noautomerge` holds. Explicit user directions take precedence.
 3. **The shared supervisor owns oversight.** Check progress and plan alignment, steer the owning project chat within scope, and raise blockers to the user. The project chat handles worker coordination. Distinguish authored PRs from queue work, deployment, and operational acceptance. Follow the owning workflows for those actions.

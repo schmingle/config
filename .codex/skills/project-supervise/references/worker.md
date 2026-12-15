@@ -106,8 +106,9 @@ directions and the original deadline retain their scope. Tool approvals use nati
 For a non-PR leaf, verify the authorized outcome and record its evidence.
 Discovery or planning yields findings or a decision proposal within the leaf;
 its approval grants no implementation or plan-change authority. For a PR leaf,
-complete implementation and meaningful local validation on the branch. Open only review-ready PRs with dependency links. Follow
-[PR authoring](../../../agents/work-management.md#pr-authoring) for ticket links and branch names.
+complete implementation and meaningful local validation on the branch. Open only review-ready PRs with dependency links.
+Link each implementation ticket following [PR authoring](../../../agents/work-management.md#pr-authoring).
+Use `Refs` when work remains after merge.
 Follow [review readiness and merge holds](../../../agents/work-management.md#review-readiness-and-merge-holds)
 before handoff. Keep merge-only holds eligible for queue review.
 Choose checks for concrete correctness questions. Record what each check proves,
